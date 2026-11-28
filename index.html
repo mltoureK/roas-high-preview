@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=adpos20">
+<link rel="stylesheet" href="styles.css?v=tour22">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -136,7 +136,12 @@
             <div class="launch-content">
               <h3 tabindex="-1">Download Multilogin for your computer.</h3>
               <p>Choose Windows, macOS or Linux. Then install the app and sign in with the account you just created.</p>
-              <img class="signup-download-screen" src="assets/signup-download-app.png" width="1540" height="1114" alt="Actual Multilogin Download app screen after email verification, with Windows, macOS and Linux download options">
+              <div class="os-preview">
+                <img class="signup-download-screen" src="assets/signup-download-app.png" width="1540" height="1114" alt="Actual Multilogin Download app screen after email verification, with Windows, macOS and Linux download options">
+                <button type="button" class="os-hit" style="--os-left:8.7%" data-next="appinstalled" aria-label="Preview Windows installation"></button>
+                <button type="button" class="os-hit" style="--os-left:36.8%" data-next="appinstalled" aria-label="Preview macOS installation"></button>
+                <button type="button" class="os-hit" style="--os-left:65%" data-next="appinstalled" aria-label="Preview Linux installation"></button>
+              </div>
               <p class="signup-demo-note">Choose your computer to preview the next step. This demo won’t download anything.</p>
               <div class="download-os-choices"><button type="button" class="btn" data-next="appinstalled">Windows →</button><button type="button" class="btn" data-next="appinstalled">macOS →</button><button type="button" class="btn" data-next="appinstalled">Linux →</button></div>
               <p style="margin-top:18px;font-size:14px"><a href="https://multilogin.com/help/install-and-set-up-multilogin-desktop-app/" target="_blank" rel="noopener noreferrer">Need help installing? Open Multilogin’s official guide ↗</a></p>
@@ -186,7 +191,7 @@
               <div class="workspace-screenshot-scroll" aria-label="Multilogin toolbar preview" tabindex="0">
                 <div class="workspace-screenshot" id="workspace-screenshot">
                   <img id="workspace-toolbar-image" src="assets/workspace-toolbar-closed.png" width="2880" height="600" alt="Multilogin dashboard with the M account menu at the top right">
-                  <button type="button" class="real-avatar-hit" id="open-workspace-menu" aria-label="Open account menu" aria-expanded="false"><span class="click-coach" aria-hidden="true">Account menu ↑</span></button>
+                  <button type="button" class="real-avatar-hit" id="open-workspace-menu" aria-label="Open account menu" aria-expanded="false"><b aria-hidden="true">M ▾</b><span class="click-coach" aria-hidden="true">Account menu ↑</span></button>
                   <button type="button" class="real-workspace-hit" id="select-real-workspace" data-next="setup" aria-label="Select ROAS HIGH workspace" hidden><span class="click-coach" aria-hidden="true">Choose workspace ↑</span></button>
                 </div>
               </div>
@@ -321,18 +326,19 @@
           <section class="launch-card" data-screen="account-overview" hidden>
             <div class="sim-bar"><h3 tabindex="-1">Account Overview</h3><small>Setup preview</small></div>
             <div class="launch-content">
-              <p>Your Page and phone are confirmed in this sample workspace. Next, preview payment setup.</p>
+              <p>Studio North already has a confirmed Page and phone. In your own account, review any checks still open.</p>
               <div class="overview-capture"><img class="account-overview-image" src="assets/ads-account-overview.png?v=10" width="2050" height="1252" alt="Studio North sample account with Page and phone confirmed."><button class="payment-image-hit" type="button" data-next="payment-location" aria-label="Add payment method from screenshot"></button></div>
-              <div class="overview-explanation">
-                <p><strong>Connect your business Page.</strong> This example shows the completed state. Choose a setup path to see how to get there.</p><button type="button" class="btn" data-next="page-settings">Open Page settings →</button>
-                <p><strong>Add your payment method.</strong> This pays for your ads through Meta.</p>
-                <p><strong>Verify your phone.</strong> Phone verification is complete in this demo.</p>
-              </div>
-              <p class="signup-demo-note">Illustrative demo · Page and phone shown as confirmed.</p>
+              <p><button type="button" class="btn-subtle" data-next="page-settings">Need to connect a Page?</button></p>
               <button class="btn" type="button" data-next="payment-location">Add payment method →</button>
             </div>
           </section>
-<section class="launch-card" data-screen="payment-location" hidden><div class="sim-bar"><h3 tabindex="-1">Review location and currency</h3><small>Payment preview</small></div><div class="launch-content"><p>These are example settings from the screenshot. Check your business location, currency and time zone in your own account before continuing.</p><div class="payment-shot location-shot"><img class="payment-step-image" src="assets/payment-location.png" alt="Review location and currency in the supplied Meta screenshot"><button type="button" class="location-next-hit" data-next="payment-methods" aria-label="Next on payment screenshot"><span aria-hidden="true">↓</span></button></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><button class="btn" type="button" data-next="payment-methods">Next →</button></div></section><section class="launch-card" data-screen="payment-methods" hidden><div class="sim-bar"><h3 tabindex="-1">Choose a payment method</h3><small>Payment preview</small></div><div class="launch-content"><p>This screenshot shows the available choices for the example region. Tap a highlighted payment row to see what to prepare. On a small screen, swipe across the screenshot if needed.</p><aside class="virtual-card-callout" aria-label="Optional virtual card guide"><div><strong>Need a virtual card?</strong><p>Explore Adpos USA card options before adding a card to Meta.</p></div><button type="button" class="btn" id="explore-virtual-card">Explore USA virtual cards →</button></aside><div class="payment-shot-scroll"><div class="payment-shot methods-shot"><img class="payment-step-image" src="assets/payment-methods.png" alt="Payment choices. Select a highlighted row."><button type="button" class="payment-row-hit payment-row-0" data-payment-choice="Debit or credit card" aria-label="Debit or credit card" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-1" data-payment-choice="PayPal" aria-label="PayPal" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-2" data-payment-choice="Online banking" aria-label="Online banking" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-3" data-payment-choice="Stablecoin (USDC)" aria-label="Stablecoin (USDC)" aria-pressed="false"><span aria-hidden="true">←</span></button></div></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><div id="payment-demo-status" class="payment-info-box" role="status" tabindex="-1">Tap a payment method in the screenshot to see the next step.</div><a class="btn" href="#request">Get setup details</a></div></section>          <div class="guide-foot" id="guide-foot" hidden><button type="button" class="btn-subtle" id="previous">← Back</button></div>
+<section class="launch-card" data-screen="payment-location" hidden><div class="sim-bar"><h3 tabindex="-1">Review location and currency</h3><small>Payment preview</small></div><div class="launch-content"><p>These are example settings from the screenshot. Check your business location, currency and time zone in your own account before continuing.</p><div class="payment-shot location-shot"><img class="payment-step-image" src="assets/payment-location.png" alt="Review location and currency in the supplied Meta screenshot"><button type="button" class="location-next-hit" data-next="payment-methods" aria-label="Next on payment screenshot"><span aria-hidden="true">↓</span></button></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><button class="btn" type="button" data-next="payment-methods">Next →</button></div></section><section class="launch-card" data-screen="payment-methods" hidden><div class="sim-bar"><h3 tabindex="-1">Choose a payment method</h3><small>Payment preview</small></div><div class="launch-content"><aside class="virtual-card-callout" aria-label="Optional virtual card guide"><button type="button" class="btn" id="explore-virtual-card">Explore USA virtual cards →</button></aside><div class="payment-shot-scroll"><div class="payment-shot methods-shot"><img class="payment-step-image" src="assets/payment-methods.png" alt="Payment choices. Select a highlighted row."><button type="button" class="payment-row-hit payment-row-0" data-payment-choice="Debit or credit card" aria-label="Debit or credit card" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-1" data-payment-choice="PayPal" aria-label="PayPal" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-2" data-payment-choice="Online banking" aria-label="Online banking" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-3" data-payment-choice="Stablecoin (USDC)" aria-label="Stablecoin (USDC)" aria-pressed="false"><span aria-hidden="true">←</span></button></div></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><div id="payment-demo-status" hidden class="payment-info-box" role="status" tabindex="-1"></div><button class="btn" id="finish-tour" type="button" data-next="complete" hidden>Finish walkthrough →</button></div></section>
+          <section class="launch-card" data-screen="complete" hidden>
+            <div class="sim-bar"><h3 tabindex="-1">Walkthrough complete</h3></div>
+            <div class="launch-content"><p>You opened the Studio North workspace, reviewed its account setup and explored <strong id="finished-method"></strong>.</p>
+            <p>In your own workspace, check your Page access and add your payment method in Meta before publishing an ad.</p>
+            <button type="button" class="btn" data-next="workspace">Replay from Play ↻</button></div>
+          </section>          <div class="guide-foot" id="guide-foot" hidden><button type="button" class="btn-subtle" id="previous">← Back</button></div>
         </div>
       </div>
     </div>
@@ -475,10 +481,10 @@
 <dialog id="adpos-dialog" class="adpos-dialog" aria-labelledby="adpos-title">
   <header class="adpos-heading">
     <div><h2 id="adpos-title">Explore Adpos virtual cards</h2><p>Interactive example · All card details and balances are illustrative.</p></div>
-    <button type="button" id="close-adpos">Close ×</button>
+    <button type="button" id="back-adpos" hidden>← Back</button><button type="button" id="close-adpos">Close ×</button>
   </header>
   <div class="adpos-body">
-    <p>Open the card’s three-dot settings to explore automatic top-ups, manual funding and withdrawals.</p>
+    <div id="adpos-dashboard"><p>Choose <strong>Create Card</strong> to explore the USA card. For an existing card, open the three-dot menu.</p>
     <div class="adpos-scroll">
       <div class="adpos-capture">
         <img src="assets/adpos-cards-demo.png" width="1691" height="915" alt="Sample Adpos card dashboard for Studio North">
@@ -496,6 +502,7 @@
       <button type="button" data-adpos-view="topup">Top-up</button>
       <button type="button" data-adpos-view="withdrawal">Withdrawal</button>
     </div>
+    </div>
     <section id="adpos-detail" class="payment-info-box" hidden tabindex="-1" aria-labelledby="adpos-detail-title">
       <h3 id="adpos-detail-title"></h3>
       <p id="adpos-detail-copy"></p>
@@ -503,9 +510,7 @@
         <div class="adpos-scroll"><div class="adpos-create-capture">
           <img src="assets/adpos-create-demo.png" width="1688" height="860" alt="Adpos Create Standard Card choices: two Hong Kong card options, one United States option, and Contact AM.">
           <a class="adpos-choice-hit" href="https://share.adpos.io/JxqN9j" target="_blank" rel="noopener noreferrer sponsored" style="left:51.54%" data-country="usa" aria-label="Create USA card — continue in Adpos (referral link, opens new tab)"><span aria-hidden="true">↓</span></a>
-        </div></div><div class="adpos-shortcuts" aria-label="Card options">
-          <button type="button" class="adpos-usa-choice" data-adpos-choice="us553" aria-pressed="false">USA card · 553363 →</button>
-        </div><p id="adpos-choice-note" role="status">Choose a card option to see what to check before continuing.</p>
+        </div></div>
       </div>
       <div class="adpos-form-capture"><img id="adpos-detail-image" alt=""><span id="adpos-detail-arrow" aria-hidden="true">←</span></div>
       <p>Screenshot preview · Make changes in your own Adpos account.</p>
@@ -515,6 +520,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=adpos20" defer></script>
+<script src="demo.js?v=tour22" defer></script>
 </body>
 </html>

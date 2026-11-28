@@ -24,6 +24,7 @@ const stepHints = {
   'ads-manager': 'Your workspace is open. Explore the ad account menu, or go back to replay.'
 };
 for (const panel of panels) {
+  if (panel.dataset.screen === 'complete') continue;
   const hint = document.createElement('p');
   hint.className = 'demo-next-hint';
   hint.textContent = stepHints[panel.dataset.screen] || 'Choose an action below to continue.';
@@ -42,6 +43,7 @@ for (const action of invitationActions) {
 const progress = document.getElementById('tour-position');
 let returning = true;
 let current = 'workspace';
+let paymentOrigin = 'account-overview';
 
 const accountPicker = document.getElementById('ad-account-picker');
 const accountList = document.getElementById('workspace-accounts');
@@ -86,6 +88,7 @@ function addAdAccountOption(key) {
   const option = document.createElement('button');
   option.type = 'button';
   option.dataset.account = key;
+  option.setAttribute('aria-label',sampleAccounts[key].name);
   const name = document.createElement('strong');
   name.textContent = sampleAccounts[key].name;
   const status = document.createElement('small');
@@ -136,11 +139,20 @@ document.addEventListener('click', event => {
 });
 
 function renderStep(step) {
+  if (step === 'payment-location') paymentOrigin = current === 'page-settings' ? current : current === 'payment-methods' ? paymentOrigin : 'account-overview';
+  if (step === 'workspace' && current === 'complete') {
+    returning = true;
+    document.getElementById('finish-tour').hidden = true;
+    document.getElementById('payment-demo-status').hidden = true;
+    for (const choice of guided.querySelectorAll('[data-payment-choice]')) choice.setAttribute('aria-pressed', 'false');
+    document.getElementById('page-path-notes').hidden = true;
+    for (const path of guided.querySelectorAll('[data-page-path]')) path.setAttribute('aria-expanded', 'false');
+  }
   current = step;
   document.getElementById('guide-foot').hidden = returning && step === 'workspace';
   const active = panels.find(panel => panel.dataset.screen === step);
   for (const panel of panels) panel.hidden = panel !== active;
-  const labels = { inbox: '1 of 3', join: '1 of 3', verify: '2 of 3', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: '2 of 3', signin: '2 of 3', select: '3 of 3', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Payment setup · 1 of 2', 'payment-methods': 'Payment setup · 2 of 2', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': '' };
+  const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Payment setup · 1 of 2', 'payment-methods': 'Payment setup · 2 of 2', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', complete: 'Finish' };
   progress.textContent = returning && step === 'workspace' ? '' : labels[step];
   if (step === 'select') {
     document.getElementById('workspace-toolbar-image').src = 'assets/workspace-toolbar-closed.png';
@@ -159,7 +171,8 @@ function renderStep(step) {
     document.querySelector('.signin-continue').classList.remove('sample-ready');
     document.getElementById('try-sample-login').hidden = false;
   }
-  active.querySelector('h3').focus();
+  active.querySelector('h3').focus({preventScroll:true});
+  guided.scrollIntoView({block:'start',behavior:'instant'});
 }
 
 function openPath(existing) {
@@ -173,7 +186,8 @@ for (const button of guided.querySelectorAll('[data-next]')) {
 }
 document.getElementById('previous').onclick = () => {
   if (current === 'payment-methods') return renderStep('payment-location');
-  if (current === 'payment-location') return renderStep('account-overview');
+  if (current === 'complete') return renderStep('payment-methods');
+  if (current === 'payment-location') return renderStep(paymentOrigin);
   if (current === 'page-settings') return renderStep('account-overview');
   if (current === 'account-overview') return renderStep('ads-manager');
   if (current === 'ads-manager') return renderStep('workspace');
@@ -351,6 +365,9 @@ for (const choice of document.querySelectorAll('[data-payment-choice]')) {
     for (const option of document.querySelectorAll('[data-payment-choice]')) option.setAttribute('aria-pressed', String(option === choice));
     const info = document.getElementById('payment-demo-status');
     info.replaceChildren();
+    info.hidden = false;
+    document.getElementById('finish-tour').hidden = false;
+    document.getElementById('finished-method').textContent = choice.dataset.paymentChoice;
     const heading = document.createElement('strong');
     heading.textContent = choice.dataset.paymentChoice;
     const guidance = document.createElement('p');
@@ -368,12 +385,7 @@ for (const choice of document.querySelectorAll('[data-payment-choice]')) {
       preview.type = 'button';
       preview.className = 'btn adpos-preview-trigger';
       preview.textContent = 'Need a virtual card? Explore Adpos';
-      preview.addEventListener('click', () => {
-        document.getElementById('adpos-settings-menu').hidden = true;
-        document.getElementById('adpos-card-settings').setAttribute('aria-expanded', 'false');
-        document.getElementById('adpos-detail').hidden = true;
-        document.getElementById('adpos-dialog').showModal();
-      });
+      preview.addEventListener('click', openAdpos);
       info.append(preview, link);
     }
     info.focus({preventScroll:true});
@@ -384,8 +396,8 @@ for (const choice of document.querySelectorAll('[data-payment-choice]')) {
 const pagePathNotes = {
   create: {
     title: 'Starting fresh',
-    steps: ['The client creates a Page for their own business using its name, category and business details.', 'Review the Page and complete any setup prompts Meta displays.', 'Grant the advertising access needed for the workspace, then select the Page when creating an ad.'],
-    tip: 'Creating a Page gives your business its public identity on Facebook. Keep ownership with the client.'
+    steps: ['Create a Page using your business name, category and details.', 'Review the Page and complete any setup prompts Meta displays.', 'Grant the advertising access needed for the workspace, then select the Page when creating an ad.'],
+    tip: 'Creating a Page gives your business its public identity on Facebook. Your business keeps ownership.'
   },
   access: {
     title: 'Already have a business Page?',
@@ -441,7 +453,31 @@ const adposViews = {
     image: 'assets/adpos-withdrawal-demo.png'
   }
 };
+const dashboard = document.getElementById('adpos-dashboard');
+const detail = document.getElementById('adpos-detail');
+const backAdpos = document.getElementById('back-adpos');
+let lastAdposAction;
+function setAdposDetail(open) {
+  if (open) lastAdposAction = document.activeElement;
+  dashboard.hidden = open;
+  detail.hidden = !open;
+  backAdpos.hidden = !open;
+  adposMenu.hidden = true;
+  adposSettings.setAttribute('aria-expanded', 'false');
+  adposDialog.scrollTop = 0;
+}
+function openAdpos() {
+  setAdposDetail(false);
+  adposDialog.showModal();
+  adposDialog.scrollTop = 0;
+}
+backAdpos.onclick = () => {
+  setAdposDetail(false);
+  const target = lastAdposAction?.closest('#adpos-settings-menu') ? adposSettings : lastAdposAction;
+  target?.focus({preventScroll:true});
+};
 function showAdposView(view) {
+  setAdposDetail(true);
   document.getElementById("adpos-create-preview").hidden = true;
   const details = adposViews[view];
   const section = document.getElementById('adpos-detail');
@@ -457,7 +493,7 @@ function showAdposView(view) {
   adposMenu.hidden = true;
   adposSettings.setAttribute('aria-expanded', 'false');
   section.focus({preventScroll:true});
-  section.scrollIntoView({block:'nearest',behavior:'smooth'});
+  adposDialog.scrollTop = 0;
 }
 for (const button of document.querySelectorAll('[data-adpos-view]')) {
   button.addEventListener('click', () => showAdposView(button.dataset.adposView));
@@ -465,35 +501,12 @@ for (const button of document.querySelectorAll('[data-adpos-view]')) {
 document.getElementById('adpos-create-card').addEventListener('click', () => {
   const section = document.getElementById('adpos-detail');
   section.dataset.view = 'create';
-  for (const option of document.querySelectorAll('[data-adpos-choice]')) option.setAttribute('aria-pressed', String(option.dataset.adposChoice === 'us553'));
-  document.getElementById('adpos-choice-note').textContent = adposChoiceNotes.us553 + ' Next: Continue in Adpos using the link below.';
+  setAdposDetail(true);
   document.getElementById('adpos-detail-title').textContent = 'Choose your USA card';
-  document.getElementById('adpos-detail-copy').textContent = 'Select the highlighted USA card · 553363. This walkthrough uses the United States option.';
+  document.getElementById('adpos-detail-copy').textContent = 'Select Create Card to continue in Adpos. The referral link opens in a new tab.';
   document.getElementById('adpos-detail-image').hidden = true;
   document.getElementById('adpos-detail-arrow').hidden = true;
   document.getElementById('adpos-create-preview').hidden = false;
-  adposMenu.hidden = true;
-  adposSettings.setAttribute('aria-expanded', 'false');
-  section.hidden = false;
   section.focus({preventScroll:true});
-  section.scrollIntoView({block:'start',behavior:'smooth'});
 });
-const adposChoiceNotes = {
-  hk559: '559239 · Hong Kong: This screenshot labels this option “Premium for facebook Advertising.” Review the current commission, card limits and eligibility in Adpos before creating it.',
-  hk532: '532959 · Hong Kong: This option is marked for advertising only. Open its commission details and confirm it fits your intended advertising platform before creating it.',
-  us553: '553363 · United States: This option is marked for advertising only. Review the current commission, funding requirements and card limits in Adpos before creating it.',
-  contact: 'Contact AM: Ask the Adpos account manager about other card options or requirements if these choices do not fit your needs.'
-};
-for (const button of document.querySelectorAll('[data-adpos-choice]')) {
-  button.addEventListener('click', () => {
-    for (const option of document.querySelectorAll('[data-adpos-choice]')) option.setAttribute('aria-pressed', String(option.dataset.adposChoice === button.dataset.adposChoice));
-    document.getElementById('adpos-choice-note').textContent = adposChoiceNotes[button.dataset.adposChoice] + ' Next: Continue in Adpos using the link below. No card is created in this demo.';
-  });
-}
-
-document.getElementById('explore-virtual-card').addEventListener('click', () => {
-  document.getElementById('adpos-settings-menu').hidden = true;
-  document.getElementById('adpos-card-settings').setAttribute('aria-expanded', 'false');
-  document.getElementById('adpos-detail').hidden = true;
-  document.getElementById('adpos-dialog').showModal();
-});
+document.getElementById('explore-virtual-card').addEventListener('click',openAdpos);
