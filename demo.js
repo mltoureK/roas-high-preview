@@ -6,15 +6,15 @@ const stepHints = {
   'page-settings': 'Choose a Page setup path to see the steps and who completes them.',
   'account-overview': 'Page and phone are confirmed in this demo. Next, add a payment method.',
   'payment-location': 'Review the example billing settings, then tap Next.',
-  'payment-methods': 'Choose a sample payment method to see what comes next.',
+  'payment-methods': 'Select a payment method, or explore the USA virtual credit card guide.',
   inbox: 'Open the invitation email. It contains your link to the shared workspace.',
   join: 'Tap Join to connect your Multilogin account to the invited workspace.',
-  signup: 'Fill the sample password, check the demo terms, then Create. Your account identifies you when you sign in.',
+  signup: 'Use the sample password to start your demo sign-up.',
   verify: 'Preview email verification. In the real setup, this confirms you control the invited email address.',
   downloadapp: 'Choose your computer’s operating system. The desktop app runs your prepared browser profile.',
   appinstalled: 'Continue with the sample login. Signing in makes your shared workspaces available in the desktop app.',
   signin: 'Try the sample login, then Continue. Your existing account can access the workspace you joined.',
-  select: 'Open the account menu and choose ROAS HIGH. This switches you into the workspace we prepared.',
+  select: 'Tap M to open the menu for your invited workspace.',
   setup: 'Next, preview the desktop download or open your installed profile.',
   installed: 'Next, preview the prepared profile.',
   help: 'Next, return to setup when you are ready.',
@@ -31,14 +31,11 @@ for (const panel of panels) {
   panel.prepend(hint);
 }
 
-const invitationArrow = document.querySelector('.play-guide-arrow');
-const invitationActions = guided.querySelectorAll('#new-path, .email-join-button, #try-sample-signup, .signup-create, .verification-preview button, .download-os-choices button, .desktop-login-continue, #try-sample-login');
-for (const action of invitationActions) {
-  const arrow = invitationArrow.cloneNode(true);
-  arrow.setAttribute('class', 'invitation-action-arrow');
-  action.prepend(arrow);
-  action.classList.add('invitation-guided-action');
-}
+const inviteStart = document.getElementById('new-path');
+const inviteArrow = document.querySelector('.profile-capture .play-guide-arrow').cloneNode(true);
+inviteArrow.setAttribute('class', 'invitation-action-arrow');
+inviteStart.prepend(inviteArrow);
+inviteStart.classList.add('invitation-guided-action');
 
 const progress = document.getElementById('tour-position');
 let returning = true;
@@ -60,11 +57,15 @@ function updateAccountGuidance() {
   const hint = guided.querySelector('[data-screen="ads-manager"] .demo-next-hint');
   hint.textContent = accountPicker.open ? 'Select Studio North · Primary from the account list.' : accountChosen ? 'Account selected. Next, open Account Overview below.' : 'Open the account dropdown to choose your account.';
   accountPicker.classList.toggle('selection-complete', accountChosen);
+  accountPicker.querySelector('summary').toggleAttribute('data-cue', !accountPicker.open && !accountChosen);
+  accountList.querySelector('[data-account="primary"]')?.toggleAttribute('data-cue', accountPicker.open && accountActions.hidden);
+  guided.querySelector('.overview-image-hit').toggleAttribute('data-cue', accountChosen && !accountPicker.open);
 }
 
 function showAccountActions(open) {
   accountActions.hidden = !open;
   addAccountButton.setAttribute('aria-expanded', String(open));
+  updateAccountGuidance();
 }
 
 addAccountButton.onclick = () => showAccountActions(accountActions.hidden);
@@ -88,6 +89,7 @@ function addAdAccountOption(key) {
   const option = document.createElement('button');
   option.type = 'button';
   option.dataset.account = key;
+  if (key === 'primary') option.dataset.pointer = 'above';
   option.setAttribute('aria-label',sampleAccounts[key].name);
   const name = document.createElement('strong');
   name.textContent = sampleAccounts[key].name;
@@ -155,6 +157,8 @@ function renderStep(step) {
   const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Payment setup · 1 of 2', 'payment-methods': 'Payment setup · 2 of 2', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', complete: 'Finish' };
   progress.textContent = returning && step === 'workspace' ? '' : labels[step];
   if (step === 'select') {
+    guided.querySelector('[data-screen=select] .demo-next-hint').textContent = stepHints.select;
+    document.getElementById('open-workspace-menu').setAttribute('data-cue', '');
     document.getElementById('workspace-toolbar-image').src = 'assets/workspace-toolbar-closed.png';
     document.getElementById('open-workspace-menu').hidden = false;
     document.getElementById('open-workspace-menu').setAttribute('aria-expanded', 'false');
@@ -214,12 +218,19 @@ function resetSignup() {
   document.getElementById('signup-terms').checked = false;
   document.getElementById('signup-create').disabled = true;
   document.getElementById('try-sample-signup').hidden = false;
-  document.getElementById('signup-status').textContent = '';
+  updateSignup();
 }
 function updateSignup() {
   const ready = signupSampleFilled && document.getElementById('signup-terms').checked;
   document.getElementById('signup-create').disabled = !ready;
-  document.getElementById('signup-status').textContent = ready ? 'Click Create to preview your workspace.' : 'Tick the demo checkbox to continue.';
+  const next = !signupSampleFilled ? 'sample' : ready ? 'create' : 'terms';
+  const messages = {sample: 'Fill the sample password to start.', terms: 'Check the demo terms to continue.', create: 'Tap Create to join the sample workspace.'};
+  const panel = guided.querySelector('[data-screen=signup]');
+  panel.querySelector('.demo-next-hint').textContent = messages[next];
+  document.getElementById('signup-status').textContent = signupSampleFilled ? messages[next] : '';
+  for (const [stage, selector] of Object.entries({sample: '.signup-sample', terms: '.signup-terms', create: '.signup-create'})) {
+    panel.querySelector(selector).toggleAttribute('data-cue', next === stage);
+  }
 }
 document.getElementById('try-sample-signup').onclick = () => {
   signupSampleFilled = true;
@@ -337,6 +348,8 @@ window.addEventListener('resize', queueBenefitFocus);
 focusNearestBenefit();
 
 document.getElementById('open-workspace-menu').onclick = () => {
+  document.getElementById('open-workspace-menu').removeAttribute('data-cue');
+  guided.querySelector('[data-screen=select] .demo-next-hint').textContent = 'Choose Support@Roashigh.com to enter the shared workspace.';
   document.getElementById('workspace-toolbar-image').src = 'assets/workspace-toolbar-open.png';
   document.getElementById('open-workspace-menu').setAttribute('aria-expanded', 'true');
   const target = document.getElementById('select-real-workspace');
@@ -355,7 +368,7 @@ fullAppDialog.addEventListener('click', event => {
 
 
 const paymentGuidance = {
-  'Debit or credit card': 'Have your cardholder name, card number, expiry date, security code and billing address ready. If your card or its linked account has a payment restriction, check the issue with the issuer or Meta before connecting it. For a dedicated advertising card, we recommend considering Adpos, which provides virtual cards for ad payments. Review its eligibility, fees and funding terms before signing up.',
+  'Debit or credit card': 'Have your cardholder name, card number, expiry date, security code and billing address ready. If your card or its linked account has a payment restriction, check the issue with the issuer or Meta before connecting it. For a dedicated advertising card, we recommend considering Adpos, which provides virtual credit cards for ad payments. Review its eligibility, fees and funding terms before signing up.',
   'PayPal': 'Connect PayPal, then choose how to fund your ads. An eligible bank account or card linked in your PayPal Wallet can supply the money. Check the funding source and payment permission before approving the connection. Tip: link and verify your preferred bank in PayPal first.',
   'Online banking': 'Pay from your bank through the banking option offered in Meta. Choose your supported bank and follow the connection or verification steps shown. Availability and processing times depend on your account and region. Tip: check the bank name, debit authorization and timing before confirming.',
   'Stablecoin (USDC)': 'Got USDC? When this option appears in your account, follow Meta’s payment partner to top up your ad balance. The partner converts the payment and Meta credits the balance. Availability varies by account and region. Tip: match the USDC network, destination and amount shown by the provider, and review the fees before sending.'
@@ -380,11 +393,11 @@ for (const choice of document.querySelectorAll('[data-payment-choice]')) {
       link.href = 'https://share.adpos.io/JxqN9j';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Explore Adpos virtual cards · Referral link ↗';
+      link.textContent = 'Explore Adpos virtual credit cards · Referral link ↗';
       const preview = document.createElement('button');
       preview.type = 'button';
       preview.className = 'btn adpos-preview-trigger';
-      preview.textContent = 'Need a virtual card? Explore Adpos';
+      preview.textContent = 'Need a virtual credit card? Explore Adpos';
       preview.addEventListener('click', openAdpos);
       info.append(preview, link);
     }

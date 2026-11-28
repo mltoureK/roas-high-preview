@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=tour22">
+<link rel="stylesheet" href="styles.css?v=tour24">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,7 +78,7 @@
               <p>Click the Multilogin email.</p>
               <div class="gmail-capture">
                 <img src="assets/gmail-invitation-view.png" width="1370" height="308" alt="Gmail inbox showing the Multilogin Workspace invitation email beneath the search bar">
-                <button type="button" class="gmail-invite-hit" data-next="join" aria-label="Open Multilogin workspace invitation"><span class="click-coach" aria-hidden="true">Open email <b>↓</b></span></button>
+                <button type="button" class="gmail-invite-hit" data-pointer="above" data-next="join" aria-label="Open Multilogin workspace invitation"></button>
               </div>
             </div>
           </section>
@@ -94,7 +94,7 @@
                 <div class="email-body">
                   <p>Hi!</p>
                   <p><a href="mailto:support@roashigh.com">Support@Roashigh.com</a> invited you to join a Multilogin workspace.</p>
-                  <div class="email-join-area"><span class="email-next-hint">Click Join to continue ↓</span><button type="button" class="email-join-button" data-next="signup" aria-label="Join workspace">Join</button></div>
+                  <div class="email-join-area"><button type="button" class="email-join-button" data-pointer="right" data-next="signup" aria-label="Join workspace">Join</button></div>
                   <p>Once you're in, use your account icon in the top-right corner to switch workspaces. You can also set a default workspace in <strong>Account settings.</strong></p>
                   <div class="email-workspace-example" aria-label="Example workspace menu"><div class="email-example-top">● ⌄</div><div>you@example.com</div><div class="email-example-selected">Support@Roashigh.com</div><div class="email-example-signout">Sign out</div></div>
                   <p class="email-support">Need a hand? Check our <a href="https://multilogin.com/help" target="_blank" rel="noopener noreferrer" aria-label="Open Multilogin help center">help center</a> or email us at <a href="mailto:support@multilogin.com" aria-label="Email Multilogin support">support@multilogin.com</a>.</p>
@@ -107,17 +107,16 @@
             <div class="sim-bar"><span>Multilogin</span><small>Sign-up preview</small></div>
             <div class="launch-content">
               <h3 tabindex="-1">New to Multilogin? Create your account.</h3>
-              <p>Your invitation email becomes your username. Set a password, repeat it, then click Create to join the workspace.</p>
-              <p class="signup-demo-note">Interactive preview · Use the sample password below.</p>
+
               <div class="signup-preview">
-                <h4>Sign up to join workspace</h4>
+
                 <div class="signup-email-note">Email <strong>you@example.com</strong> will be your username</div>
                 <div class="signup-field"><span>Password</span><div id="signup-password">Enter password <span aria-hidden="true">◉</span></div></div>
                 <div class="signup-field"><span>Repeat password</span><div id="signup-repeat">Enter password <span aria-hidden="true">◉</span></div></div>
-                <button type="button" class="signup-sample" id="try-sample-signup">Fill sample password ↓</button>
-                <label class="signup-terms"><input type="checkbox" id="signup-terms"> <span>I accept Multilogin Terms of Service <small>(demo only)</small></span></label>
+                <button type="button" class="signup-sample" data-pointer="right" id="try-sample-signup">Fill sample password</button>
+                <label class="signup-terms" data-pointer="above"><input type="checkbox" id="signup-terms"> <span>I accept Multilogin Terms of Service <small>(demo only)</small></span></label>
                 <p id="signup-status" role="status"></p>
-                <button type="button" class="signup-create" id="signup-create" data-next="verify" disabled>Create</button>
+                <button type="button" class="signup-create" data-pointer="above" id="signup-create" data-next="verify" disabled>Create</button>
                 <button type="button" class="signup-existing" data-next="signin">Already have an account? Sign in</button>
               </div>
             </div>
@@ -128,7 +127,7 @@
             <div class="launch-content">
               <h3 tabindex="-1">Verify your email.</h3>
               <p>Enter the verification code sent to your invitation email. Once verified, you’ll choose the app for your computer.</p>
-              <div class="verification-preview"><span>Sample verification code</span><strong>1 2 3 4 5 6</strong><small>Demo only · No email is sent.</small><button type="button" class="btn" data-next="downloadapp">Preview verification →</button></div>
+              <div class="verification-preview"><span>Sample verification code</span><strong>1 2 3 4 5 6</strong><small>Demo only · No email is sent.</small><button type="button" class="btn" data-pointer="above" data-next="downloadapp">Preview verification →</button></div>
             </div>
           </section>
           <section class="launch-card" data-screen="downloadapp" hidden>
@@ -158,8 +157,8 @@
                 <div class="desktop-login-field"><span>Password</span><div class="desktop-password">•••••••••••• <span aria-hidden="true">◉</span></div></div>
                 <label class="desktop-remember"><input type="checkbox" checked> Remember me</label>
                 <p class="desktop-login-note">Sample details · Use your newly created account in the actual app.</p>
-                <span class="desktop-next-hint">Click Continue ↓</span>
-                <button type="button" class="desktop-login-continue" data-next="select">Continue</button>
+
+                <button type="button" class="desktop-login-continue" data-pointer="above" data-next="select">Continue</button>
               </div>
             </div>
           </section>
@@ -187,12 +186,12 @@
             <div class="sim-bar"><span>Multilogin · Workspace</span><small>Preview</small></div>
             <div class="launch-content">
               <h3 tabindex="-1">Open your ROAS HIGH workspace</h3>
-              <p>Tap M ▾ to open the account menu. Then choose Support@Roashigh.com.</p>
+              <p>This is the account that received your invitation.</p>
               <div class="workspace-screenshot-scroll" aria-label="Multilogin toolbar preview" tabindex="0">
                 <div class="workspace-screenshot" id="workspace-screenshot">
                   <img id="workspace-toolbar-image" src="assets/workspace-toolbar-closed.png" width="2880" height="600" alt="Multilogin dashboard with the M account menu at the top right">
-                  <button type="button" class="real-avatar-hit" id="open-workspace-menu" aria-label="Open account menu" aria-expanded="false"><b aria-hidden="true">M ▾</b><span class="click-coach" aria-hidden="true">Account menu ↑</span></button>
-                  <button type="button" class="real-workspace-hit" id="select-real-workspace" data-next="setup" aria-label="Select ROAS HIGH workspace" hidden><span class="click-coach" aria-hidden="true">Choose workspace ↑</span></button>
+                  <button type="button" class="real-avatar-hit" data-pointer="left" id="open-workspace-menu" aria-label="Open account menu" aria-expanded="false"><b aria-hidden="true">M ▾</b></button>
+                  <button type="button" class="real-workspace-hit" data-pointer="left" id="select-real-workspace" data-cue data-next="setup" aria-label="Select ROAS HIGH workspace" hidden></button>
                 </div>
               </div>
               <small class="workspace-pan-hint">Swipe across the screenshot to explore the toolbar.</small>
@@ -240,7 +239,7 @@
                   <img src="assets/multilogin-approved-name.png?v=2" width="1610" height="978" alt="Multilogin desktop navigation">
                   <div class="mobile-folders-mask" aria-hidden="true"></div>
                   <div class="mobile-profile-mask" aria-hidden="true"></div>
-                  <div class="browser-switch-tabs"><span>Mobile</span><button type="button" data-next="folder" aria-label="Switch to Browser"><span class="click-coach" aria-hidden="true">Click Browser ↓</span>Browser</button></div>
+                  <div class="browser-switch-tabs"><span>Mobile</span><button type="button" data-next="folder" data-pointer="right" aria-label="Switch to Browser">Browser</button></div>
                 </div>
               </div>
             </div>
@@ -254,7 +253,7 @@
               <div class="folder-overview-scroll" tabindex="0" aria-label="Multilogin app with Browser already selected">
                 <div class="folder-overview-image">
                   <img src="assets/multilogin-approved-name.png?v=2" width="2840" height="1724" alt="Multilogin desktop with Browser selected and Studio North in the left sidebar">
-                  <button type="button" class="folder-open-hit" data-next="workspace" aria-label="Open Studio North folder"><span class="click-coach" aria-hidden="true">Open your folder ↓</span></button>
+                  <button type="button" class="folder-open-hit" data-pointer="right" data-next="workspace" aria-label="Open Studio North folder"></button>
                 </div>
               </div>
             </div>
@@ -278,13 +277,13 @@
             <div class="sim-bar"><h3 tabindex="-1">Facebook Ads Manager</h3><small>Interactive preview</small></div>
             <div class="launch-content">
               <div class="campaign-photo empty-campaign-demo">
-                <div class="photo-viewport"><button type="button" class="overview-image-hit" data-next="account-overview" aria-label="Go to Account Overview from screenshot"></button>
+                <div class="photo-viewport"><button type="button" class="overview-image-hit" data-pointer="above" data-next="account-overview" aria-label="Go to Account Overview from screenshot"></button>
                   <img src="assets/ads-empty-campaigns.png?v=7" width="2768" height="1414" alt="Empty Campaigns screen prompting you to finish setup in Account Overview.">
                 </div>
                 <details id="ad-account-picker" class="account-picker">
-                  <summary aria-describedby="account-guide">
+                  <summary data-pointer="right" aria-describedby="account-guide">
                     <span class="account-selection"><small class="stage-reader-title">Ad account</small><strong id="selected-ad-account">Studio North · Primary</strong></span>
-                    <span class="account-caret" aria-hidden="true"></span><svg viewBox="0 0 240 160" class="account-guide-arrow" aria-hidden="true"><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#0066ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="account-caret" aria-hidden="true"></span>
                   </summary>
                   <div class="account-choices">
                     <div class="portfolio-pane">
@@ -297,7 +296,7 @@
                         <button type="button" data-add-account="growth">Create a new ad account</button>
                         <button type="button" data-add-account="retail">Add an existing ad account</button>
                       </div>
-                      <div id="workspace-accounts" role="group" aria-label="Studio North ad accounts"></div><svg viewBox="0 0 240 160" class="account-guide-arrow" aria-hidden="true"><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#0066ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <div id="workspace-accounts" role="group" aria-label="Studio North ad accounts"></div>
                     </div>
                   </div>
                 </details>
@@ -327,12 +326,12 @@
             <div class="sim-bar"><h3 tabindex="-1">Account Overview</h3><small>Setup preview</small></div>
             <div class="launch-content">
               <p>Studio North already has a confirmed Page and phone. In your own account, review any checks still open.</p>
-              <div class="overview-capture"><img class="account-overview-image" src="assets/ads-account-overview.png?v=10" width="2050" height="1252" alt="Studio North sample account with Page and phone confirmed."><button class="payment-image-hit" type="button" data-next="payment-location" aria-label="Add payment method from screenshot"></button></div>
+              <div class="overview-capture"><img class="account-overview-image" src="assets/ads-account-overview.png?v=10" width="2050" height="1252" alt="Studio North sample account with Page and phone confirmed."><button class="payment-image-hit" data-pointer="right" type="button" data-next="payment-location" aria-label="Add payment method from screenshot"></button></div>
               <p><button type="button" class="btn-subtle" data-next="page-settings">Need to connect a Page?</button></p>
               <button class="btn" type="button" data-next="payment-location">Add payment method →</button>
             </div>
           </section>
-<section class="launch-card" data-screen="payment-location" hidden><div class="sim-bar"><h3 tabindex="-1">Review location and currency</h3><small>Payment preview</small></div><div class="launch-content"><p>These are example settings from the screenshot. Check your business location, currency and time zone in your own account before continuing.</p><div class="payment-shot location-shot"><img class="payment-step-image" src="assets/payment-location.png" alt="Review location and currency in the supplied Meta screenshot"><button type="button" class="location-next-hit" data-next="payment-methods" aria-label="Next on payment screenshot"><span aria-hidden="true">↓</span></button></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><button class="btn" type="button" data-next="payment-methods">Next →</button></div></section><section class="launch-card" data-screen="payment-methods" hidden><div class="sim-bar"><h3 tabindex="-1">Choose a payment method</h3><small>Payment preview</small></div><div class="launch-content"><aside class="virtual-card-callout" aria-label="Optional virtual card guide"><button type="button" class="btn" id="explore-virtual-card">Explore USA virtual cards →</button></aside><div class="payment-shot-scroll"><div class="payment-shot methods-shot"><img class="payment-step-image" src="assets/payment-methods.png" alt="Payment choices. Select a highlighted row."><button type="button" class="payment-row-hit payment-row-0" data-payment-choice="Debit or credit card" aria-label="Debit or credit card" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-1" data-payment-choice="PayPal" aria-label="PayPal" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-2" data-payment-choice="Online banking" aria-label="Online banking" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-3" data-payment-choice="Stablecoin (USDC)" aria-label="Stablecoin (USDC)" aria-pressed="false"><span aria-hidden="true">←</span></button></div></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><div id="payment-demo-status" hidden class="payment-info-box" role="status" tabindex="-1"></div><button class="btn" id="finish-tour" type="button" data-next="complete" hidden>Finish walkthrough →</button></div></section>
+<section class="launch-card" data-screen="payment-location" hidden><div class="sim-bar"><h3 tabindex="-1">Review location and currency</h3><small>Payment preview</small></div><div class="launch-content"><p>These are example settings from the screenshot. Check your business location, currency and time zone in your own account before continuing.</p><div class="payment-shot location-shot"><img class="payment-step-image" src="assets/payment-location.png" alt="Review location and currency in the supplied Meta screenshot"><button type="button" class="location-next-hit" data-pointer="left" data-next="payment-methods" aria-label="Next on payment screenshot"><span aria-hidden="true">↓</span></button></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><button class="btn" type="button" data-next="payment-methods">Next →</button></div></section><section class="launch-card" data-screen="payment-methods" hidden><div class="sim-bar"><h3 tabindex="-1">Choose a payment method</h3><small>Payment preview</small></div><div class="launch-content"><aside class="virtual-card-callout" aria-label="Optional virtual credit card guide"><button type="button" class="btn" id="explore-virtual-card">Explore USA virtual credit cards →</button></aside><div class="payment-shot-scroll"><div class="payment-shot methods-shot"><img class="payment-step-image" src="assets/payment-methods.png" width="1214" height="1056" alt="Meta’s Add payment information screen. Choose a payment method below."><button type="button" class="payment-row-hit payment-row-0" data-payment-choice="Debit or credit card" aria-label="Debit or credit card" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-1" data-payment-choice="PayPal" aria-label="PayPal" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-2" data-payment-choice="Online banking" aria-label="Online banking" aria-pressed="false"><span aria-hidden="true">←</span></button><button type="button" class="payment-row-hit payment-row-3" data-payment-choice="Stablecoin (USDC)" aria-label="Stablecoin (USDC)" aria-pressed="false"><span aria-hidden="true">←</span></button></div></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><div id="payment-demo-status" hidden class="payment-info-box" role="status" tabindex="-1"></div><button class="btn" id="finish-tour" type="button" data-next="complete" hidden>Finish walkthrough →</button></div></section>
           <section class="launch-card" data-screen="complete" hidden>
             <div class="sim-bar"><h3 tabindex="-1">Walkthrough complete</h3></div>
             <div class="launch-content"><p>You opened the Studio North workspace, reviewed its account setup and explored <strong id="finished-method"></strong>.</p>
@@ -480,7 +479,7 @@
 
 <dialog id="adpos-dialog" class="adpos-dialog" aria-labelledby="adpos-title">
   <header class="adpos-heading">
-    <div><h2 id="adpos-title">Explore Adpos virtual cards</h2><p>Interactive example · All card details and balances are illustrative.</p></div>
+    <div><h2 id="adpos-title">Explore Adpos virtual credit cards</h2><p>Interactive example · All card details and balances are illustrative.</p></div>
     <button type="button" id="back-adpos" hidden>← Back</button><button type="button" id="close-adpos">Close ×</button>
   </header>
   <div class="adpos-body">
@@ -489,7 +488,7 @@
       <div class="adpos-capture">
         <img src="assets/adpos-cards-demo.png" width="1691" height="915" alt="Sample Adpos card dashboard for Studio North">
         <button type="button" id="adpos-card-settings" aria-label="Open sample card settings" aria-expanded="false" aria-controls="adpos-settings-menu"><span aria-hidden="true">↓</span></button>
-        <button type="button" id="adpos-create-card" aria-label="Learn about creating an Adpos card"><span aria-hidden="true">↓</span></button>
+        <button type="button" id="adpos-create-card" data-pointer="right" aria-label="Learn about creating an Adpos card"><span aria-hidden="true">↓</span></button>
         <div id="adpos-settings-menu" hidden>
           <button type="button" data-adpos-view="edit">Edit · Auto top-up</button>
           <button type="button" data-adpos-view="topup">Top-up</button>
@@ -508,8 +507,8 @@
       <p id="adpos-detail-copy"></p>
       <div id="adpos-create-preview" hidden>
         <div class="adpos-scroll"><div class="adpos-create-capture">
-          <img src="assets/adpos-create-demo.png" width="1688" height="860" alt="Adpos Create Standard Card choices: two Hong Kong card options, one United States option, and Contact AM.">
-          <a class="adpos-choice-hit" href="https://share.adpos.io/JxqN9j" target="_blank" rel="noopener noreferrer sponsored" style="left:51.54%" data-country="usa" aria-label="Create USA card — continue in Adpos (referral link, opens new tab)"><span aria-hidden="true">↓</span></a>
+          <img src="assets/adpos-create-demo.png" width="1688" height="860" alt="Adpos United States standard card with its Create Card button.">
+          <a class="adpos-choice-hit" data-pointer="right" href="https://share.adpos.io/JxqN9j" target="_blank" rel="noopener noreferrer sponsored" style="left:51.54%" data-country="usa" aria-label="Create USA card — continue in Adpos (referral link, opens new tab)"><span aria-hidden="true">↓</span></a>
         </div></div>
       </div>
       <div class="adpos-form-capture"><img id="adpos-detail-image" alt=""><span id="adpos-detail-arrow" aria-hidden="true">←</span></div>
@@ -520,6 +519,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=tour22" defer></script>
+<script src="demo.js?v=tour25" defer></script>
 </body>
 </html>

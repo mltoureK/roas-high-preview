@@ -821,7 +821,7 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .payment-shot{position:relative;max-width:620px;margin:16px auto}
 .payment-shot .payment-step-image{width:100%;max-width:none;margin:0}
 .payment-shot-scroll{overflow-x:auto}
-.methods-shot{min-width:720px;max-width:800px}
+.methods-shot{width:100%;max-width:800px}
 .payment-row-hit{position:absolute;left:1%;width:95%;height:7%;border:2px solid transparent;border-radius:8px;background:transparent;cursor:pointer}
 .payment-row-hit span{position:absolute;right:6%;top:0;font-size:30px;color:#065bf5;line-height:1.4;text-shadow:0 1px white}
 .payment-row-hit:hover,.payment-row-hit:focus-visible,.payment-row-hit[aria-pressed=true]{border-color:#065bf5;background:#065bf512;outline-offset:2px}
@@ -931,15 +931,8 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 @media(max-width:700px) {
   #guided .virtual-card-callout { display: block; padding: 0; border: 0; }
   #guided .virtual-card-callout .btn { width: 100%; }
-  #guided .methods-shot { min-width:0; margin:12px 0; display:grid; gap:6px; }
-  #guided .methods-shot img, #guided .payment-row-hit span { display:none; }
-  #guided .methods-shot .payment-row-hit {
-    position:relative; inset:auto; width:100%; min-height:48px; padding:10px 38px 10px 14px;
-    text-align:left; color:#161c24; background:white; border:1px solid #b8c0cb; border-radius:0;
-  }
-  #guided .payment-row-hit::after { position:static; content:attr(aria-label); background:none; }
-  #guided .payment-row-hit::before { right:14px; }
-  #guided .methods-shot .payment-row-hit[aria-pressed=true] { border:2px solid #164acd; }
+  #guided .payment-shot-scroll { margin-inline: -1rem; }
+  #guided .methods-shot { margin: 12px auto; }
   .adpos-heading { padding:10px; }
   .adpos-heading h2 {font-size:17px;}
   .adpos-heading p {display:none;}
@@ -950,3 +943,51 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .os-hit { position: absolute; top: 48%; left: var(--os-left); width: 26%; height: 29%; background: transparent; border: 0; cursor: pointer; }
 .os-hit:is(:focus-visible, :hover) { outline: 3px solid #164acd; outline-offset: -3px; }
 #guided .virtual-card-callout { border: 0; padding: 0; }
+
+/* The arrow tip meets the control's edge, including inside a scrolling screenshot. */
+[data-pointer] { --pointer-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2032%22%3E%3Cpath%20d%3D%22M56%204%20Q40%205%2023%2017%20Q13%2024%204%2024%20M13%2014%20L4%2024%20L16%2029%22%20fill%3D%22none%22%20stroke%3D%22%23bfdbfe%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M56%204%20Q40%205%2023%2017%20Q13%2024%204%2024%20M13%2014%20L4%2024%20L16%2029%22%20fill%3D%22none%22%20stroke%3D%22%23065bf5%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+:is(.email-join-button,.signup-sample,.signup-create,.signup-terms,.desktop-login-continue,.verification-preview .btn,#workspace-accounts button)[data-pointer] { position: relative; }
+#guided [data-pointer]::after, #adpos-dialog [data-pointer]::after {
+  content: ""; display: block; position: absolute; z-index: 4; pointer-events: none;
+  width: 48px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: var(--pointer-image) center / contain no-repeat;
+  left: auto; right: 100%; top: calc(50% - 19px); bottom: auto;
+  transform: scaleX(-1);
+}
+#guided [data-pointer=right]::after, #adpos-dialog [data-pointer=right]::after {
+  right: auto; left: 100%; transform: none;
+}
+#guided [data-pointer=above]::after {
+  right: auto; left: calc(50% - 2px); top: auto; bottom: 100%; transform: none;
+}
+#guided .signup-terms[data-pointer]::after { left: 10px; }
+#guided :is([data-screen=signup], [data-screen=select], [data-screen=ads-manager]) [data-pointer]:not([data-cue])::after,
+#guided .overview-image-hit::before, #guided .payment-image-hit::before,
+#guided .location-next-hit > span, #adpos-dialog :is(#adpos-create-card,#adpos-card-settings,.adpos-choice-hit) > span { display: none; }
+#guided [data-pointer]:focus-visible, #adpos-dialog [data-pointer]:focus-visible { outline: 3px solid #154dd8; outline-offset: 2px; }
+#guided [data-cue] { outline: 2px solid #154dd8; outline-offset: 1px; }
+
+#guided .verification-preview .btn, #guided .signup-create, #guided .desktop-login-continue { margin-top: 26px; }
+#guided .signup-terms { min-height: 44px; }
+#guided .signup-terms[data-cue] { margin-top: 32px; }
+#guided .signup-sample { min-height: 44px; }
+#guided .download-os-choices button { min-height: 44px; }
+@media (max-width:700px) {
+  #guided .signup-preview { margin-top: 12px; }
+  #guided .signup-field { margin-bottom: 10px; }
+  #guided .signup-field > div { min-height: 40px; padding: 8px; }
+  #guided .download-os-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+  #guided .download-os-choices button { padding:8px 2px; font-size:13px; }
+  #guided .overview-image-hit { top:79.2%; height:5.3%; min-height:0; transform:translateY(-50%); }
+  #guided .overview-image-hit::before { content:""; display:block; position:absolute; inset:-18px -4px; }
+  #guided .overview-next { min-height:44px; }
+  #guided .location-next-hit { top:91.5%; min-height:0; transform:translateY(-50%); }
+  #guided .location-next-hit::before, #adpos-create-preview .adpos-choice-hit::before { content:""; position:absolute; left:0; top:50%; width:100%; height:max(100%,44px); transform:translateY(-50%); }
+  #adpos-dashboard .adpos-scroll { max-height:305px; }
+}
+#guided :is(.real-workspace-hit,.folder-open-hit,.payment-image-hit,.gmail-invite-hit)[data-pointer]::after,
+#adpos-dialog :is(.adpos-choice-hit,#adpos-create-card)[data-pointer]::after { width: 62px; height: 34px; }
+#guided .methods-shot .payment-row-hit > span { display:none; }
+#guided #workspace-accounts button[data-pointer]::after { grid-area: auto; }
+#guided #workspace-accounts button[aria-pressed=true]::before { content: "✓"; grid-area: 1 / 2 / 3; align-self: center; }
+.adpos-dialog:has(#adpos-dashboard:not([hidden])) .adpos-body > :is(a,p) { display:none; }
