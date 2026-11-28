@@ -842,3 +842,56 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .page-paths button[aria-expanded=true]{border-color:#065bf5;background:#e8f0ff}
 #page-path-notes ol{padding-left:22px}
 #page-path-notes li{margin:12px 0;line-height:1.55}
+
+.adpos-dialog{width:min(1100px,94vw);max-height:90dvh;padding:0;border:1px solid #c4d2e7;border-radius:16px;color:#172d65;background:#fff}
+.adpos-dialog::backdrop{background:#102133b8}
+.adpos-heading{display:flex;justify-content:space-between;align-items:start;gap:20px;padding:20px;border-bottom:1px solid #dbe1e8}
+.adpos-heading h2{font-size:24px;margin:0}.adpos-heading p{font-size:13px;line-height:1.5}
+.adpos-heading button,.adpos-shortcuts button,#adpos-settings-menu button{padding:12px;border:1px solid #bccde5;background:white;border-radius:6px;color:#172d65;cursor:pointer;min-height:44px}
+.adpos-body{padding:20px}.adpos-body>p{line-height:1.6}
+.adpos-scroll{overflow:auto;border:1px solid #dbe1e8;border-radius:8px}
+.adpos-capture{position:relative;min-width:900px}
+.adpos-capture>img{display:block;width:100%;height:auto}
+#adpos-card-settings{position:absolute;left:94%;top:40%;width:5%;height:7%;min-height:44px;border:3px solid #065bf5;border-radius:6px;background:transparent;cursor:pointer}
+#adpos-create-card{position:absolute;left:.6%;top:22%;width:8%;height:5%;min-height:44px;border:3px solid #065bf5;border-radius:6px;background:transparent;cursor:pointer}
+#adpos-card-settings>span,#adpos-create-card>span{position:absolute;bottom:100%;left:30%;font-size:36px;color:#065bf5}
+#adpos-settings-menu{position:absolute;right:1%;top:48%;z-index:3;width:210px;background:white;padding:8px;box-shadow:0 4px 20px #172d6533}
+#adpos-settings-menu button{display:block;width:100%;text-align:left;margin:4px 0}
+.adpos-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.adpos-form-capture{position:relative;width:fit-content;max-width:100%;margin:16px auto}
+#adpos-detail-image{display:block;max-width:100%;height:auto}
+#adpos-detail-arrow{position:absolute;font-size:36px;color:#065bf5;top:55%;right:8%}
+#adpos-detail[data-view=withdrawal] #adpos-detail-arrow{top:75%;right:15%}
+#adpos-detail[data-view=topup] #adpos-detail-arrow{top:62%;right:15%}
+.adpos-preview-trigger{display:block;margin:14px 0}
+@media(max-width:600px){.adpos-body,.adpos-heading{padding:14px}.adpos-heading h2{font-size:20px}.adpos-shortcuts button{flex:1 1 140px}}
+
+.adpos-create-capture{position:relative;min-width:1000px}
+.adpos-create-capture>img{display:block;width:100%;height:auto}
+.adpos-choice-hit{position:absolute;top:41.6%;width:5%;height:5%;min-width:44px;min-height:44px;border:3px solid #065bf5;border-radius:6px;background:transparent;cursor:pointer}
+.adpos-choice-hit span{position:absolute;bottom:100%;left:20%;font-size:36px;color:#065bf5}
+.adpos-choice-hit[aria-pressed=true]{background:#065bf533;box-shadow:0 0 0 3px #fff}
+#adpos-create-preview button[aria-pressed=true]{border-color:#065bf5;background-color:#e8f0ff}
+#adpos-detail-image[hidden]{display:none}
+
+#adpos-create-preview .adpos-choice-hit[aria-pressed=true]{background-color:rgba(6,91,245,.15)}
+
+.adpos-usa-choice{order:-1;font-weight:700;border:2px solid #065bf5!important}
+.adpos-choice-hit[data-country=usa]::after{content:'USA CARD';position:absolute;bottom:calc(100% + 36px);left:0;white-space:nowrap;background:#065bf5;color:white;border-radius:5px;padding:6px 9px;font-weight:700;font-size:13px}
+
+.virtual-card-callout{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0;padding:20px;border:2px solid #065bf5;border-radius:12px;background:#edf4ff;color:#172d65}.virtual-card-callout strong{font-size:20px}.virtual-card-callout p{margin:6px 0 0;line-height:1.5}.virtual-card-callout .btn{flex-shrink:0}@media(max-width:700px){.virtual-card-callout{align-items:stretch;flex-direction:column}.virtual-card-callout .btn{width:100%}}
+
+/* Sharp, neutral Adpos walkthrough with a single USA accent. */
+.adpos-dialog,.adpos-dialog .adpos-scroll,.adpos-dialog button,.adpos-dialog .btn,.adpos-dialog .payment-info-box{border-radius:0}
+.adpos-dialog{color:#20252b;border:1px solid #cbd0d6}
+.adpos-dialog .payment-info-box{background:#fff;border:1px solid #d9dee4;border-top:3px solid #1263df;color:#20252b;box-shadow:none}
+.adpos-dialog .payment-info-box h3{color:#161b22}
+#adpos-create-preview .adpos-usa-choice{background:#151c27;color:#fff;border:1px solid #151c27!important;padding:14px 20px}
+#adpos-create-preview .adpos-choice-hit{border-radius:0;border-width:2px}
+.adpos-choice-hit[data-country=usa]::after{border-radius:0;background:#151c27;font-size:11px;letter-spacing:.08em;padding:6px 8px}
+#adpos-choice-note{border-left:2px solid #1263df;padding-left:14px;color:#444d59;line-height:1.6}
+
+/* Keep the card-selection footer focused on the single handoff. */
+#adpos-detail[data-view=create] .adpos-shortcuts,
+#adpos-detail[data-view=create] #adpos-choice-note,
+#adpos-detail[data-view=create] > p:last-child{display:none}

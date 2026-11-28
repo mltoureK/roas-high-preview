@@ -360,11 +360,21 @@ for (const choice of document.querySelectorAll('[data-payment-choice]')) {
     info.append(heading, guidance, note);
     if (choice.dataset.paymentChoice === 'Debit or credit card') {
       const link = document.createElement('a');
-      link.href = 'https://portal.adpos.io/n/home';
+      link.href = 'https://share.adpos.io/JxqN9j';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Explore Adpos virtual cards ↗';
-      info.append(link);
+      link.textContent = 'Explore Adpos virtual cards · Referral link ↗';
+      const preview = document.createElement('button');
+      preview.type = 'button';
+      preview.className = 'btn adpos-preview-trigger';
+      preview.textContent = 'Need a virtual card? Explore Adpos';
+      preview.addEventListener('click', () => {
+        document.getElementById('adpos-settings-menu').hidden = true;
+        document.getElementById('adpos-card-settings').setAttribute('aria-expanded', 'false');
+        document.getElementById('adpos-detail').hidden = true;
+        document.getElementById('adpos-dialog').showModal();
+      });
+      info.append(preview, link);
     }
     info.focus({preventScroll:true});
     info.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -405,3 +415,85 @@ for (const button of document.querySelectorAll('[data-page-path]')) {
     notes.scrollIntoView({block:'nearest'});
   });
 }
+
+const adposDialog = document.getElementById('adpos-dialog');
+document.getElementById('close-adpos').addEventListener('click', () => adposDialog.close());
+const adposMenu = document.getElementById('adpos-settings-menu');
+const adposSettings = document.getElementById('adpos-card-settings');
+adposSettings.addEventListener('click', () => {
+  adposMenu.hidden = !adposMenu.hidden;
+  adposSettings.setAttribute('aria-expanded', String(!adposMenu.hidden));
+});
+const adposViews = {
+  edit: {
+    title: 'Edit your card and automatic top-ups',
+    copy: 'Set the card alias, transaction limits and auto top-up rule here. The example adds $50 when the balance reaches the $20 minimum. Review the funding source and available wallet balance in Adpos before enabling a rule.',
+    image: 'assets/adpos-edit-demo.png'
+  },
+  topup: {
+    title: 'Add money to the card',
+    copy: 'Top-up lets you enter an amount in USD to fund this card. Review the available funding balance, fees and confirmation in Adpos before submitting.',
+    image: 'assets/adpos-topup-demo.png'
+  },
+  withdrawal: {
+    title: 'Withdraw available card funds',
+    copy: 'The card menu offers Withdrawal for available funds, with all, reserved or custom amount choices. Adpos advises turning off auto top-up first for low-balance cards. Confirm the destination and any limits or fees in Adpos; this screen does not show a bank payout destination.',
+    image: 'assets/adpos-withdrawal-demo.png'
+  }
+};
+function showAdposView(view) {
+  document.getElementById("adpos-create-preview").hidden = true;
+  const details = adposViews[view];
+  const section = document.getElementById('adpos-detail');
+  section.dataset.view = view;
+  document.getElementById('adpos-detail-title').textContent = details.title;
+  document.getElementById('adpos-detail-copy').textContent = details.copy;
+  const image = document.getElementById('adpos-detail-image');
+  image.src = details.image;
+  image.alt = details.title + ' with sample card details';
+  image.hidden = false;
+  document.getElementById('adpos-detail-arrow').hidden = false;
+  section.hidden = false;
+  adposMenu.hidden = true;
+  adposSettings.setAttribute('aria-expanded', 'false');
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+for (const button of document.querySelectorAll('[data-adpos-view]')) {
+  button.addEventListener('click', () => showAdposView(button.dataset.adposView));
+}
+document.getElementById('adpos-create-card').addEventListener('click', () => {
+  const section = document.getElementById('adpos-detail');
+  section.dataset.view = 'create';
+  for (const option of document.querySelectorAll('[data-adpos-choice]')) option.setAttribute('aria-pressed', String(option.dataset.adposChoice === 'us553'));
+  document.getElementById('adpos-choice-note').textContent = adposChoiceNotes.us553 + ' Next: Continue in Adpos using the link below.';
+  document.getElementById('adpos-detail-title').textContent = 'Choose your USA card';
+  document.getElementById('adpos-detail-copy').textContent = 'Select the highlighted USA card · 553363. This walkthrough uses the United States option.';
+  document.getElementById('adpos-detail-image').hidden = true;
+  document.getElementById('adpos-detail-arrow').hidden = true;
+  document.getElementById('adpos-create-preview').hidden = false;
+  adposMenu.hidden = true;
+  adposSettings.setAttribute('aria-expanded', 'false');
+  section.hidden = false;
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'start',behavior:'smooth'});
+});
+const adposChoiceNotes = {
+  hk559: '559239 · Hong Kong: This screenshot labels this option “Premium for facebook Advertising.” Review the current commission, card limits and eligibility in Adpos before creating it.',
+  hk532: '532959 · Hong Kong: This option is marked for advertising only. Open its commission details and confirm it fits your intended advertising platform before creating it.',
+  us553: '553363 · United States: This option is marked for advertising only. Review the current commission, funding requirements and card limits in Adpos before creating it.',
+  contact: 'Contact AM: Ask the Adpos account manager about other card options or requirements if these choices do not fit your needs.'
+};
+for (const button of document.querySelectorAll('[data-adpos-choice]')) {
+  button.addEventListener('click', () => {
+    for (const option of document.querySelectorAll('[data-adpos-choice]')) option.setAttribute('aria-pressed', String(option.dataset.adposChoice === button.dataset.adposChoice));
+    document.getElementById('adpos-choice-note').textContent = adposChoiceNotes[button.dataset.adposChoice] + ' Next: Continue in Adpos using the link below. No card is created in this demo.';
+  });
+}
+
+document.getElementById('explore-virtual-card').addEventListener('click', () => {
+  document.getElementById('adpos-settings-menu').hidden = true;
+  document.getElementById('adpos-card-settings').setAttribute('aria-expanded', 'false');
+  document.getElementById('adpos-detail').hidden = true;
+  document.getElementById('adpos-dialog').showModal();
+});
