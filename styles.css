@@ -1224,3 +1224,38 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .full-app-image .sample-card-fields { line-height:1.4; }
 .screenshot-campaign-name { position:absolute; left:3.1%; top:19.2%; width:65%; height:13.3%; padding:0 1.2%; display:flex; align-items:center; overflow:hidden; white-space:nowrap; font-size:3cqw; line-height:1; color:#172735; background:white; border:1px solid #6c8190; }
 .expand-screenshot:has(+ .adpos-form-capture img[hidden]) { display:none; }
+
+/* Fit the interactive screenshot to the phone, with the original in the viewer. */
+@media (max-width:700px) {
+  #guided:has(.phone-preview:not([hidden])) .tour-position { display:none; }
+  #guided .phone-preview { display:flex; flex-direction:column; }
+  #guided .phone-preview .sim-bar { order:-1; background:#182430; color:#f2f6fa; padding:0 .75rem; }
+  #guided .phone-preview .sim-bar h3 { font-size:1rem; }
+  .phone-preview .sim-bar small { display:none; }
+  .phone-preview .expand-screenshot { background:transparent; color:#dceaff; }
+  #demo .phone-preview .launch-content { padding:0; }
+  #guided .phone-preview .demo-next-hint { padding:.5rem .75rem; }
+  #demo .phone-preview .payment-shot { margin:0; }
+  #guided .phone-preview .payment-shot-scroll { margin:0; container-type:inline-size; overflow:hidden; }
+  #demo .phone-preview .methods-shot { width:100%; max-width:none; }
+  #demo .methods-shot .payment-step-image { width:max(154%, 720px); max-width:none; }
+  .phone-preview :is(.methods-shot,.location-shot)::before {
+    content:"Add payment information"; position:absolute; z-index:1; inset:0 0 auto;
+    height:44px; display:grid; place-items:center; background:white;
+    font:650 14px/1.2 var(--font); color:#202429; pointer-events:none;
+  }
+  .phone-preview .methods-shot::before { height:60px; align-items:start; padding-top:14px; box-sizing:border-box; }
+  #guided .methods-shot .payment-row-hit { width:calc(100cqw - 1.5rem); left:.45rem; }
+  #guided .methods-shot .payment-row-hit::before { right:3px; width:18px; height:18px; }
+  .phone-preview .payment-choice-arrow { right:25px; }
+  .phone-preview #payment-next-actions { padding:0 .75rem; }
+  #demo .location-shot { background:white; padding-bottom:56px; }
+  .billing-pan { width:100%; overflow-x:auto; }
+  #demo .billing-pan img { width:max(132%, 500px); max-width:none; margin-top:-3%; margin-bottom:-15%; }
+  #guided .location-shot .location-next-hit { inset:auto .75rem 6px auto; width:auto; min-width:78px; height:44px; padding:0 .9rem; border:0; background:#0866dc; color:white; transform:none; font-weight:650; }
+  #guided .location-next-hit > span { display:inline; position:static; color:inherit; font:inherit; }
+  .phone-preview .payment-close-hit { top:0; right:0; z-index:2; background:#fff; }
+  .phone-preview .payment-close-hit::after { content:"×"; font-size:1.55rem; }
+  .objective-pan { overflow-x:auto; width:100%; }
+  #demo .objective-pan .campaign-objectives { width:max(134%, 500px); max-width:none; margin:0; border:0; }
+}

@@ -5,7 +5,7 @@ const panels = [...guided.querySelectorAll('[data-screen]')];
 const stepHints = {
   'page-settings': 'Choose a Page setup path to see the steps and who completes them.',
   'account-overview': 'Page and phone are confirmed in this demo. Next, add a payment method.',
-  'payment-location': 'Review the example billing settings, then tap Next.',
+  'payment-location': 'Check the sample billing settings, then tap Next.',
   'payment-methods': 'Tap Debit or credit card to see how to add your own eligible card.',
   'payment-card': 'Use your own eligible debit or credit card in Meta. This demo has a sample card filled in. Tap Save to continue to Campaigns.',
   'campaign-list': 'Tap the green Create button to start a practice draft.',
@@ -153,10 +153,15 @@ function selectSales(selected) {
   salesChoice.hidden = selected;
   continueObjective.hidden = !selected;
   continueObjective.dataset.pointer = 'left';
-  panel.querySelector('.demo-next-hint').textContent = selected ? 'Sales is selected. Tap Continue to open the campaign draft.' : stepHints['campaign-objective'];
+  panel.querySelector('.demo-next-hint').textContent = selected ? 'Sales selected. Tap Continue.' : stepHints['campaign-objective'];
+}
+function frameObjective() {
+  const viewport = salesChoice.closest('.objective-pan');
+  viewport.scrollLeft = continueObjective.hidden ? 0 : viewport.scrollWidth - viewport.clientWidth;
 }
 salesChoice.onclick = () => {
   selectSales(true);
+  frameObjective();
   continueObjective.focus({preventScroll:true});
 };
 
@@ -200,6 +205,7 @@ function renderStep(step) {
   for (const panel of panels) panel.hidden = panel !== active;
   const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
   progress.textContent = ['workspace', 'complete'].includes(step) ? '' : labels[step];
+  if (step === 'campaign-objective') frameObjective();
   if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
   if (step === 'ads-manager') resetAdAccountPreview();
@@ -461,7 +467,9 @@ for (const shot of document.querySelectorAll('[data-expand-shot]')) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', fullAppDialog.id);
   button.onclick = () => openScreenshot(shot.querySelector('img'), shot.dataset.expandShot);
-  shot.before(button);
+  const toolbar = shot.closest('.phone-preview')?.querySelector('.sim-bar');
+  if (toolbar) toolbar.append(button);
+  else shot.before(button);
 }
 document.getElementById('close-full-app').onclick = () => fullAppDialog.close();
 fullAppDialog.addEventListener('click', event => {
