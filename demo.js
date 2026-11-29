@@ -40,7 +40,6 @@ let current = 'workspace';
 let campaignOrigin = 'payment-methods';
 let paymentOrigin = 'account-overview';
 
-const arrival = document.getElementById('workspace-arrival');
 const accountPicker = document.getElementById('ad-account-picker');
 const accountList = document.getElementById('workspace-accounts');
 const accountActions = accountPicker.querySelector('.account-actions');
@@ -53,7 +52,6 @@ const sampleAccounts = {
 
 let accountChosen = false;
 function updateAccountGuidance() {
-  if (accountPicker.open) arrival.hidden = true;
   accountPicker.classList.toggle('selection-complete', accountChosen);
   accountPicker.querySelector('summary').toggleAttribute('data-cue', !accountPicker.open && !accountChosen);
   accountList.querySelector('[data-account="primary"]')?.toggleAttribute('data-cue', accountPicker.open && accountActions.hidden);
@@ -195,7 +193,6 @@ function renderStep(step) {
       ? 'You created a Sales draft in this demo. In Ads Manager, you’d set your audience, budget and ad before publishing.'
       : 'You tried this payment method in the demo. In your workspace, you can add your own payment method in Ads Manager.';
   }
-  if (step === 'ads-manager') arrival.hidden = current === 'account-overview';
   current = step;
   const inTour = step !== 'workspace' || !returning;
   guided.classList.toggle('tour-active', inTour);
@@ -216,7 +213,7 @@ function renderStep(step) {
     document.querySelector('.signin-continue').classList.remove('sample-ready');
     document.getElementById('try-sample-login').hidden = false;
   }
-  const heading = step === 'ads-manager' && arrival.hidden ? active.querySelector('.sim-bar h3') : active.querySelector('h2, h3');
+  const heading = active.querySelector('h2, h3');
   const focusTarget = step === 'complete' && completionOrigin === 'campaign-draft' ? document.getElementById('finished-campaign') : heading;
   focusTarget.focus({preventScroll:true});
   guided.scrollIntoView({block:'start',behavior:'instant'});
@@ -468,7 +465,7 @@ for (const shot of document.querySelectorAll('[data-expand-shot]')) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', fullAppDialog.id);
   button.onclick = () => openScreenshot(shot.querySelector('img'), shot.dataset.expandShot);
-  const toolbar = shot.closest('.phone-preview')?.querySelector('.sim-bar');
+  const toolbar = shot.closest('.phone-preview, .launch-result')?.querySelector('.sim-bar');
   if (toolbar) toolbar.append(button);
   else shot.before(button);
 }

@@ -1023,14 +1023,34 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 #guided #workspace-accounts button[aria-pressed=true]::before { content: "✓"; grid-area: 1 / 2 / 3; align-self: center; }
 .adpos-dialog:has(#adpos-dashboard:not([hidden])) .adpos-body > :is(a,p) { display:none; }
 
-#workspace-arrival {
-  margin:0;
-  padding:.85rem 1rem;
-  background:#14212c;
-  color:#fff;
-  font:700 clamp(1.5rem,3vw,2rem)/1.15 var(--font);
-  letter-spacing:-.035em;
-  text-align:center;
+/* Keep the screenshot and its hotspot on the same coordinate system. */
+.ads-manager-canvas { position:relative; }
+#guided .launch-result .sim-bar { background:#19232e; color:#edf4fa; }
+.launch-result .sim-bar .expand-screenshot {
+  margin:0 0 0 auto;
+  color:#dceaff;
+  background:transparent;
+}
+@media (max-width:700px) {
+  #demo .launch-result .launch-content,
+  #demo .launch-result .empty-campaign-demo { display:flex; flex-direction:column; }
+  #demo .launch-result .empty-campaign-demo { flex:1; }
+  #demo .empty-campaign-demo .photo-viewport {
+    flex:1;
+    min-height:15rem;
+    max-height:none;
+    container-type:size;
+  }
+  .ads-manager-canvas {
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:max(100cqw, 195.76cqh);
+    transform:translate(-50%, -50%);
+  }
+  #demo .empty-campaign-demo .account-picker { margin:.65rem 1rem; }
+  #demo .empty-campaign-demo .account-choices { left:0; width:calc(100cqw - 2rem); }
+  .launch-result .account-result-footer { align-items:center; }
 }
 
 /* Position the practice controls against the original Ads Manager captures. */
