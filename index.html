@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=phone52">
+<link rel="stylesheet" href="styles.css?v=phone56">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -248,7 +248,7 @@
                 </div>
                 <button type="button" class="full-app-trigger" id="view-full-app" aria-haspopup="dialog" aria-controls="full-app-dialog"><span>View full screen ⛶</span></button>
               </div>
-              <details class="handoff-checklist">
+              <details class="handoff-checklist" open>
                 <summary>What’s done for you?</summary>
                 <ul>
                   <li>Multilogin browser profile set up</li>
@@ -276,27 +276,29 @@
                     <img src="assets/ads-empty-campaigns.png?v=7" width="2768" height="1414" alt="Empty Campaigns screen prompting you to finish setup in Account Overview.">
                     <button type="button" class="overview-image-hit" data-pointer="above" data-next="account-overview" aria-label="Go to Account Overview from screenshot"></button>
                   </div>
-                </div>
-                <details id="ad-account-picker" class="account-picker">
-                  <summary data-pointer="right">
-                    <span class="account-selection"><small class="stage-reader-title">Ad account</small><strong id="selected-ad-account">Studio North · Primary</strong></span>
-                    <span class="account-caret" aria-hidden="true"></span>
-                  </summary>
-                  <div class="account-choices">
-                    <div class="portfolio-pane">
-                      <small>Business portfolios</small>
-                      <div class="portfolio-name"><span class="account-initials" aria-hidden="true">SN</span><span class="portfolio-info"><strong>Studio North</strong><small id="portfolio-count">1 ad account</small></span></div>
-                    </div>
-                    <div class="portfolio-accounts">
-                      <div class="account-list-head"><strong>Ad accounts</strong><button type="button" id="manage-ad-accounts" aria-label="Add ad account" aria-expanded="false" aria-controls="account-actions"><span aria-hidden="true">+</span> Add</button></div>
-                      <div class="account-actions" id="account-actions" role="group" aria-label="Add an ad account" hidden>
-                        <button type="button" data-add-account="growth">Create a new ad account</button>
-                        <button type="button" data-add-account="retail">Add an existing ad account</button>
+                  <div class="ads-account-toolbar">
+                    <details id="ad-account-picker" class="account-picker">
+                      <summary data-pointer="left">
+                        <span class="account-selection"><small class="stage-reader-title">Ad account</small><strong id="selected-ad-account">Studio North · Primary</strong></span>
+                      </summary>
+                      <div class="account-choices">
+                        <div class="portfolio-pane">
+                          <small>Business portfolios</small>
+                          <div class="portfolio-name"><span class="account-initials" aria-hidden="true">SN</span><span class="portfolio-info"><strong>Studio North</strong><small id="portfolio-count">1 ad account</small></span></div>
+                        </div>
+                        <div class="portfolio-accounts">
+                          <div class="account-list-head"><strong>Ad accounts</strong><button type="button" id="manage-ad-accounts" data-pointer="left" aria-label="Add ad account" aria-expanded="false" aria-controls="account-actions"><span aria-hidden="true">+</span> Add</button></div>
+                          <div class="account-actions" id="account-actions" role="group" aria-label="Add an ad account" hidden>
+                            <button type="button" data-add-account="growth">Create a new ad account</button>
+                            <button type="button" data-add-account="retail">Add an existing ad account</button>
+                          </div>
+                          <div id="workspace-accounts" role="group" aria-label="Studio North ad accounts"></div>
+                          <button type="button" id="keep-ad-account" hidden>Keep current account →</button>
+                        </div>
                       </div>
-                      <div id="workspace-accounts" role="group" aria-label="Studio North ad accounts"></div>
-                    </div>
+                    </details>
                   </div>
-                </details>
+                </div>
               </div>
 
               <span id="account-feedback" class="stage-reader-title" role="status"></span>
@@ -650,6 +652,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=phone52" defer></script>
+<script src="demo.js?v=phone56" defer></script>
 </body>
 </html>

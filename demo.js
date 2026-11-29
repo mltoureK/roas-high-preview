@@ -44,26 +44,34 @@ const accountPicker = document.getElementById('ad-account-picker');
 const accountList = document.getElementById('workspace-accounts');
 const accountActions = accountPicker.querySelector('.account-actions');
 const addAccountButton = document.getElementById('manage-ad-accounts');
+const keepAccountButton = document.getElementById('keep-ad-account');
+const accountOverviewButton = guided.querySelector('.overview-image-hit');
+let seenAccountOptions = false;
 const sampleAccounts = {
   primary: { name: 'Studio North · Primary', status: 'Prepared account' },
   growth: { name: 'Studio North · Growth', status: 'Created in preview' },
   retail: { name: 'Studio North · Retail', status: 'Added in preview' }
 };
 
-let accountChosen = false;
 function updateAccountGuidance() {
-  accountPicker.classList.toggle('selection-complete', accountChosen);
-  accountPicker.querySelector('summary').toggleAttribute('data-cue', !accountPicker.open && !accountChosen);
-  accountList.querySelector('[data-account="primary"]')?.toggleAttribute('data-cue', accountPicker.open && accountActions.hidden);
-  guided.querySelector('.overview-image-hit').toggleAttribute('data-cue', accountChosen && !accountPicker.open);
+  accountPicker.querySelector('summary').toggleAttribute('data-cue', !seenAccountOptions && !accountPicker.open);
+  addAccountButton.toggleAttribute('data-cue', !seenAccountOptions && accountPicker.open);
+  accountOverviewButton.toggleAttribute('data-cue', seenAccountOptions && !accountPicker.open);
 }
 
 function showAccountActions(open) {
+  if (open) seenAccountOptions = true;
   accountActions.hidden = !open;
+  keepAccountButton.hidden = !open;
   addAccountButton.setAttribute('aria-expanded', String(open));
   updateAccountGuidance();
 }
 
+keepAccountButton.onclick = () => {
+  accountPicker.open = false;
+  showAccountActions(false);
+  accountOverviewButton.focus({preventScroll:true});
+};
 addAccountButton.onclick = () => showAccountActions(accountActions.hidden);
 
 function selectAdAccount(key, announce = true) {
@@ -78,14 +86,13 @@ function selectAdAccount(key, announce = true) {
   showAccountActions(false);
   accountPicker.open = false;
   document.getElementById('account-feedback').textContent = announce ? account.name + '. ' + account.status + '.' : '';
-  if (announce) { accountChosen = true; updateAccountGuidance(); accountPicker.querySelector('summary').focus(); }
+  if (announce) accountPicker.querySelector('summary').focus();
 }
 
 function addAdAccountOption(key) {
   const option = document.createElement('button');
   option.type = 'button';
   option.dataset.account = key;
-  if (key === 'primary') option.dataset.pointer = 'above';
   option.setAttribute('aria-label',sampleAccounts[key].name);
   const name = document.createElement('strong');
   name.textContent = sampleAccounts[key].name;
@@ -99,7 +106,7 @@ function addAdAccountOption(key) {
 }
 
 function resetAdAccountPreview() {
-  accountChosen = false;
+  seenAccountOptions = false;
   accountList.replaceChildren();
   addAdAccountOption('primary');
   for (const action of accountActions.children) action.hidden = false;
@@ -193,6 +200,7 @@ function renderStep(step) {
       ? 'You created a Sales draft in this demo. In Ads Manager, you’d set your audience, budget and ad before publishing.'
       : 'You tried this payment method in the demo. In your workspace, you can add your own payment method in Ads Manager.';
   }
+  if (step === 'ads-manager' && current !== 'account-overview') resetAdAccountPreview();
   current = step;
   const inTour = step !== 'workspace' || !returning;
   guided.classList.toggle('tour-active', inTour);
@@ -205,7 +213,6 @@ function renderStep(step) {
   if (step === 'campaign-objective') frameObjective();
   if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
-  if (step === 'ads-manager') resetAdAccountPreview();
   if (step === 'signin') {
     document.getElementById('sample-login-email').textContent = 'Sample email';
     document.getElementById('sample-login-password').hidden = true;
@@ -438,6 +445,11 @@ function openScreenshot(source, title, showPlay = false) {
     const fields = sampleFields.cloneNode(true);
     fields.classList.add('screenshot-overlay');
     frame.append(fields);
+  } else if (shot?.contains(accountPicker)) {
+    const name = document.createElement('span');
+    name.className = 'screenshot-overlay screenshot-account-name';
+    name.textContent = document.getElementById('selected-ad-account').textContent;
+    frame.append(name);
   } else if (shot?.contains(campaignName)) {
     const name = document.createElement('span');
     name.className = 'screenshot-overlay screenshot-campaign-name';
