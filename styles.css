@@ -1192,8 +1192,8 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 @media (max-width:700px) {
   #demo { --studio-edge: 0px; }
   #demo .stage { border-inline:0; }
-  #demo .profile-capture { width:100%; aspect-ratio:2.05; }
-  .profile-canvas { width:305%; left:-64%; transform:translateY(-11%); }
+  #demo .profile-capture { width:100%; height:128px; aspect-ratio:auto; }
+  .profile-canvas { width:1487px; left:calc(3rem - 400px); transform:translateY(-17%); }
   #demo .profile-canvas .play-guide-arrow { width:clamp(65px,18vw,95px); }
   .profile-actions { flex-direction:column; align-items:stretch; gap:.4rem; }
   .invitation-prompt svg { transform:translateY(5px) rotate(18deg); }
@@ -1258,4 +1258,36 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
   .phone-preview .payment-close-hit::after { content:"×"; font-size:1.55rem; }
   .objective-pan { overflow-x:auto; width:100%; }
   #demo .objective-pan .campaign-objectives { width:max(134%, 500px); max-width:none; margin:0; border:0; }
+}
+
+.manager-mobile-description, .manager-mobile-label { display:none; }
+@media (max-width:700px) {
+  #demo .profile-capture .full-app-trigger { top:0; }
+  #guided:has(.manager-preview:not([hidden])) .tour-position { display:none; }
+  #guided .manager-preview .sim-bar { padding:0 .75rem; background:#182430; color:white; }
+  .manager-preview .sim-bar :is(small, .manager-provider) { display:none; }
+  .manager-preview .expand-screenshot { white-space:nowrap; background:transparent; color:#deebfc; }
+  #guided .workspace-arrival { padding:.85rem 1rem; }
+  #guided .workspace-arrival h3 { font-size:1.65rem; }
+  #guided .workspace-arrival p { margin:.25rem 0 0; }
+  .workspace-arrival p + p, .workspace-arrival .arrival-actions .btn { display:none; }
+  .workspace-arrival .arrival-actions { margin:0; }
+  #guided .workspace-arrival .btn-subtle { padding-inline:0; }
+  #guided .empty-campaign-demo { display:flex; }
+  #guided .empty-campaign-demo .account-picker { width:auto; align-self:stretch; margin:.65rem .8rem; position:relative; inset:auto; }
+  #guided .empty-campaign-demo .account-picker > .account-choices { position:relative; inset:auto; width:100%; grid-template-columns:1fr; margin-top:.5rem; }
+  #guided .empty-campaign-demo .account-picker:not([open]) > .account-choices { display:none; }
+  #guided .empty-campaign-demo .account-picker[open] { grid-area:auto; }
+  .empty-campaign-demo .account-selection strong { font-size:.95rem; }
+  /* Keep the photographed empty-state icon and title together at reading size. */
+  #demo .empty-campaign-demo .photo-viewport { display:flex; flex-direction:column; align-items:center; max-height:none; padding:1.4rem 1rem; background:#e9eaeb; }
+  .manager-image-frame { width:100%; height:104px; overflow:hidden; position:relative; }
+  #demo .empty-campaign-demo .manager-image-frame img { width:1564px; max-width:none; height:auto; position:absolute; left:calc(50% - 821px); top:-465px; }
+  .manager-mobile-description { display:block; position:relative; width:calc(100% + 2rem); text-align:center; padding:.25rem 1rem .85rem; color:#475460; background:#e9eaeb; font-size:.9375rem; line-height:1.4; }
+  #guided .empty-campaign-demo .overview-image-hit { position:relative; inset:auto; transform:none; min-height:44px; height:auto; width:auto; padding:.6rem 1.15rem; border:0; background:#194bc9; color:white; font:650 1rem/1.3 var(--font); }
+  .overview-image-hit .manager-desktop-label { display:none; }
+  .overview-image-hit .manager-mobile-label { display:inline; }
+  #guided .empty-campaign-demo .overview-image-hit::before { display:none; }
+  #guided .empty-campaign-demo .overview-image-hit[data-pointer]::after { left:auto; right:100%; bottom:auto; top:0; transform:scaleX(-1); width:32px; }
+  .manager-preview .account-result-footer { display:none; }
 }

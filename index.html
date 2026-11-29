@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=phone44">
+<link rel="stylesheet" href="styles.css?v=phone45">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -255,7 +255,7 @@
             </div>
           </section>
 
-          <section class="launch-card launch-result" data-screen="ads-manager" hidden>
+          <section class="launch-card launch-result manager-preview" data-screen="ads-manager" hidden>
             <section id="workspace-arrival" class="workspace-arrival" aria-labelledby="arrival-title" hidden>
               <h3 id="arrival-title" tabindex="-1">You’re in.</h3>
               <p>Your Studio North workspace is open in Ads Manager.</p>
@@ -265,11 +265,13 @@
                 <button type="button" class="btn-subtle" id="stay-in-workspace">Stay in Ads Manager</button>
               </div>
             </section>
-            <div class="sim-bar"><h3 tabindex="-1">Facebook Ads Manager</h3><small>Interactive preview</small></div>
+            <div class="sim-bar"><h3 tabindex="-1"><span class="manager-provider">Facebook </span>Ads Manager</h3><small>Interactive preview</small></div>
             <div class="launch-content">
               <div class="campaign-photo empty-campaign-demo" data-expand-shot="Ads Manager">
-                <div class="photo-viewport"><button type="button" class="overview-image-hit" data-pointer="above" data-next="account-overview" aria-label="Go to Account Overview from screenshot"></button>
-                  <img src="assets/ads-empty-campaigns.png?v=7" width="2768" height="1414" alt="Empty Campaigns screen prompting you to finish setup in Account Overview.">
+                <div class="photo-viewport">
+                  <div class="manager-image-frame"><img src="assets/ads-empty-campaigns.png?v=7" width="2768" height="1414" alt="Empty Campaigns screen prompting you to finish setup in Account Overview."></div>
+                  <div class="manager-mobile-description">Review your account setup before creating a campaign.</div>
+                  <button type="button" class="overview-image-hit" data-pointer="above" data-next="account-overview"><span class="manager-desktop-label stage-reader-title">Go to Account Overview from screenshot</span><span class="manager-mobile-label">Preview payment setup →</span></button>
                 </div>
                 <details id="ad-account-picker" class="account-picker">
                   <summary data-pointer="right" aria-describedby="account-guide">
@@ -643,6 +645,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=phone44" defer></script>
+<script src="demo.js?v=phone45" defer></script>
 </body>
 </html>
