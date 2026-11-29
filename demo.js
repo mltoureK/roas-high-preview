@@ -467,7 +467,7 @@ for (const shot of document.querySelectorAll('[data-expand-shot]')) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', fullAppDialog.id);
   button.onclick = () => openScreenshot(shot.querySelector('img'), shot.dataset.expandShot);
-  const toolbar = shot.closest('.phone-preview, .manager-preview')?.querySelector('.sim-bar');
+  const toolbar = shot.closest('.phone-preview')?.querySelector('.sim-bar');
   if (toolbar) toolbar.append(button);
   else shot.before(button);
 }
