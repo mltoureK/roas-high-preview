@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=phone49">
+<link rel="stylesheet" href="styles.css?v=phone51">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -268,23 +268,15 @@
           </section>
 
           <section class="launch-card launch-result" data-screen="ads-manager" hidden>
-            <section id="workspace-arrival" class="workspace-arrival" aria-labelledby="arrival-title" hidden>
-              <h3 id="arrival-title" tabindex="-1">You’re in.</h3>
-              <p>Your Studio North workspace is open in Ads Manager.</p>
-              <p>Pay Meta directly for ads with <strong>your own eligible debit or credit card</strong>.</p>
-              <div class="arrival-actions">
-                <button type="button" class="btn" data-next="account-overview">Preview payment setup <span aria-hidden="true">→</span></button>
-                <button type="button" class="btn-subtle" id="stay-in-workspace">Stay in Ads Manager</button>
-              </div>
-            </section>
-            <div class="sim-bar"><h3 tabindex="-1">Facebook Ads Manager</h3><small>Interactive preview</small></div>
+            <h3 id="workspace-arrival" tabindex="-1" hidden>You’re In</h3>
+            <div class="sim-bar"><h3 tabindex="-1">Facebook Ads Manager</h3></div>
             <div class="launch-content">
               <div class="campaign-photo empty-campaign-demo" data-expand-shot="Ads Manager">
                 <div class="photo-viewport"><button type="button" class="overview-image-hit" data-pointer="above" data-next="account-overview" aria-label="Go to Account Overview from screenshot"></button>
                   <img src="assets/ads-empty-campaigns.png?v=7" width="2768" height="1414" alt="Empty Campaigns screen prompting you to finish setup in Account Overview.">
                 </div>
                 <details id="ad-account-picker" class="account-picker">
-                  <summary data-pointer="right" aria-describedby="account-guide">
+                  <summary data-pointer="right">
                     <span class="account-selection"><small class="stage-reader-title">Ad account</small><strong id="selected-ad-account">Studio North · Primary</strong></span>
                     <span class="account-caret" aria-hidden="true"></span>
                   </summary>
@@ -307,7 +299,7 @@
 
               <span id="account-feedback" class="stage-reader-title" role="status"></span>
               <div class="account-result-footer">
-                <div class="account-context"><span id="account-state" class="account-state" data-verified>Prepared account</span><span id="account-guide">Finish the account checks before creating your first campaign.</span></div>
+                <div class="account-context"><span id="account-state" class="account-state" data-verified>Prepared account</span></div>
                 <button type="button" class="btn overview-next" data-next="account-overview">Preview payment setup →</button>
               </div>
             </div>
@@ -372,6 +364,7 @@
                 <button type="button" class="card-close-hit" data-previous aria-label="Close card preview"></button>
                 <button type="button" class="card-save-hit" data-pointer="left" data-next="campaign-list" aria-label="Save demo card and continue to Campaigns"></button>
               </div>
+              <p class="card-rewards-note">Pay Meta with your own card and keep any points or cash back it earns on eligible ad spend.</p>
               <details>
                 <summary>Debit or credit card details</summary>
                 <p id="card-guidance"></p>
@@ -655,6 +648,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=phone47" defer></script>
+<script src="demo.js?v=phone51" defer></script>
 </body>
 </html>

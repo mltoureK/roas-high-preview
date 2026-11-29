@@ -1023,20 +1023,15 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 #guided #workspace-accounts button[aria-pressed=true]::before { content: "✓"; grid-area: 1 / 2 / 3; align-self: center; }
 .adpos-dialog:has(#adpos-dashboard:not([hidden])) .adpos-body > :is(a,p) { display:none; }
 
-.workspace-arrival {
-  padding: clamp(18px, 3vw, 32px);
-  background: #fff;
-  color: #19252f;
-  border-top: 3px solid #164acd;
-  border-bottom: 1px solid #cbd3db;
+#workspace-arrival {
+  margin:0;
+  padding:.85rem 1rem;
+  background:#14212c;
+  color:#fff;
+  font:700 clamp(1.5rem,3vw,2rem)/1.15 var(--font);
+  letter-spacing:-.035em;
+  text-align:center;
 }
-.workspace-arrival h3 { margin: 0; font: 700 clamp(30px, 4vw, 44px)/1.06 var(--font); letter-spacing: -.04em; }
-.workspace-arrival p { margin: .5rem 0 0; max-width: 62ch; color: #344351; font: 400 1rem/1.45 var(--font); }
-.workspace-arrival strong { color: #131e28; }
-.arrival-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-top: 1rem; }
-.arrival-actions button { min-height: 44px; }
-.launch-result:has(.workspace-arrival:not([hidden])) > .demo-next-hint,
-.launch-result:has(.workspace-arrival:not([hidden])) .overview-next { display: none; }
 
 /* Position the practice controls against the original Ads Manager captures. */
 #payment-next-actions { border-top:1px solid var(--line); margin-top:.75rem; }
@@ -1171,6 +1166,7 @@ details.handoff-checklist summary::after { color:#a9caff; }
 #demo .campaign-objectives { max-width: clamp(34rem, 65svh, 48rem); }
 #demo .payment-shot { max-width: 56rem; }
 #demo .methods-shot { max-width: 62rem; }
+#demo .card-rewards-note { max-width:56rem; margin:.7rem auto 1rem; color:var(--ink-2); font-size:.9375rem; line-height:1.45; }
 .reason-group:first-of-type .stage-lead { grid-column: auto; }
 .reason-group .handoff-preview { align-self: center; color: var(--ink); }
 .reason-group .handoff-preview p { color: var(--ink-2); }
@@ -1274,6 +1270,23 @@ details.handoff-checklist summary::after { color:#a9caff; }
 }
 
 #exit-tour { display:none; }
+
+/* Give the opening screenshot any space left below the site header. */
+#demo:has(#guided:not(.tour-active) > [data-screen=workspace]:not([hidden])) {
+  min-height:calc(100dvh - 65px);
+  display:grid;
+
+  & .stage { display:grid; grid-template-rows:auto 1fr; }
+  & :is(.stage-body, #guided, [data-screen=workspace]) { display:grid; }
+  & [data-screen=workspace] { margin:0; max-width:none; }
+  & .launch-content { display:flex; flex-direction:column; }
+  & .profile-capture { flex:1 0 auto; }
+  @media (max-width:700px) {
+    padding-block:0;
+    & .profile-canvas { top:clamp(0px, calc(50% - 64px), 145px); }
+  }
+}
+
 @media (max-width:700px) {
   /* The active walkthrough fills the visible phone window in normal page flow. */
   body:has(#guided.tour-active) .site-header { position:relative; }

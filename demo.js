@@ -7,7 +7,7 @@ const stepHints = {
   'account-overview': 'Page and phone are confirmed in this demo. Next, add a payment method.',
   'payment-location': 'Check the sample billing settings, then tap Next.',
   'payment-methods': 'Tap Debit or credit card to see how to add your own eligible card.',
-  'payment-card': 'Use your own eligible debit or credit card in Meta. This demo has a sample card filled in. Tap Save to continue to Campaigns.',
+  'payment-card': 'Tap Save to try the sample card and return to Campaigns.',
   'campaign-list': 'Tap the green Create button to start a practice draft.',
   'campaign-objective': 'Tap Sales, then Continue to name your campaign.',
   'campaign-draft': 'Keep the sample campaign name or use your own, then save your demo campaign.',
@@ -24,11 +24,10 @@ const stepHints = {
   help: 'Next, return to setup when you are ready.',
   'browser-tab': 'Tap Browser to see your desktop profiles.',
   folder: 'Open Studio North to find your prepared profile.',
-  workspace: 'Press Play to launch your prepared browser profile and reach the sample Ads Manager.',
-  'ads-manager': 'Your workspace is open. Explore the ad account menu, or go back to replay.'
+  workspace: 'Press Play to launch your prepared browser profile and reach the sample Ads Manager.'
 };
 for (const panel of panels) {
-  if (['workspace', 'complete'].includes(panel.dataset.screen)) continue;
+  if (['workspace', 'ads-manager', 'complete'].includes(panel.dataset.screen)) continue;
   const hint = document.createElement('p');
   hint.className = 'demo-next-hint';
   hint.textContent = stepHints[panel.dataset.screen] || 'Choose an action below to continue.';
@@ -55,10 +54,8 @@ const sampleAccounts = {
 let accountChosen = false;
 function updateAccountGuidance() {
   if (accountPicker.open) arrival.hidden = true;
-  const hint = guided.querySelector('[data-screen="ads-manager"] .demo-next-hint');
-  hint.textContent = accountPicker.open ? 'Select Studio North · Primary from the account list.' : accountChosen ? 'Account selected. Next, open Account Overview below.' : 'Open the account dropdown to choose your account.';
   accountPicker.classList.toggle('selection-complete', accountChosen);
-  accountPicker.querySelector('summary').toggleAttribute('data-cue', arrival.hidden && !accountPicker.open && !accountChosen);
+  accountPicker.querySelector('summary').toggleAttribute('data-cue', !accountPicker.open && !accountChosen);
   accountList.querySelector('[data-account="primary"]')?.toggleAttribute('data-cue', accountPicker.open && accountActions.hidden);
   guided.querySelector('.overview-image-hit').toggleAttribute('data-cue', accountChosen && !accountPicker.open);
 }
@@ -205,9 +202,9 @@ function renderStep(step) {
   document.getElementById('guide-foot').hidden = !inTour;
   const active = panels.find(panel => panel.dataset.screen === step);
   for (const panel of panels) panel.hidden = panel !== active;
-  const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
+  const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
   active.scrollTop = 0;
-  progress.textContent = ['workspace', 'complete'].includes(step) ? '' : labels[step];
+  progress.textContent = ['workspace', 'ads-manager', 'complete'].includes(step) ? '' : labels[step];
   if (step === 'campaign-objective') frameObjective();
   if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
@@ -230,11 +227,6 @@ function openPath(existing) {
   renderStep(existing ? 'workspace' : 'inbox');
 }
 
-document.getElementById('stay-in-workspace').onclick = () => {
-  arrival.hidden = true;
-  updateAccountGuidance();
-  accountPicker.querySelector('summary').focus();
-};
 document.getElementById('exit-tour').onclick = () => {
   openPath(true);
   guided.querySelector('.profile-play').focus({preventScroll:true});
