@@ -6,10 +6,11 @@ const stepHints = {
   'page-settings': 'Choose a Page setup path to see the steps and who completes them.',
   'account-overview': 'Page and phone are confirmed in this demo. Next, add a payment method.',
   'payment-location': 'Review the example billing settings, then tap Next.',
-  'payment-methods': 'Choose a payment method for this demo, then continue to Campaigns. You can use your own eligible debit or credit card.',
+  'payment-methods': 'Tap Debit or credit card to see how to add your own eligible card.',
+  'payment-card': 'Use your own eligible debit or credit card in Meta. This demo has a sample card filled in. Tap Save to continue to Campaigns.',
   'campaign-list': 'Tap the green Create button to start a practice draft.',
-  'campaign-objective': 'Choose Sales to reach people likely to buy your product or service.',
-  'campaign-draft': 'Keep the suggested name or type your own. In Ads Manager, this name helps you find the campaign again.',
+  'campaign-objective': 'Tap Sales, then Continue to name your campaign.',
+  'campaign-draft': 'Keep the sample campaign name or use your own, then save your demo campaign.',
   inbox: 'Open the invitation email. It contains your link to the shared workspace.',
   join: 'Tap Join to connect your Multilogin account to the invited workspace.',
   signup: 'Use the sample password to start your demo sign-up.',
@@ -43,6 +44,7 @@ inviteStart.classList.add('invitation-guided-action');
 const progress = document.getElementById('tour-position');
 let returning = true;
 let current = 'workspace';
+let campaignOrigin = 'payment-methods';
 let paymentOrigin = 'account-overview';
 
 const arrival = document.getElementById('workspace-arrival');
@@ -148,7 +150,7 @@ document.addEventListener('click', event => {
 const salesChoice = document.getElementById('choose-sales');
 const continueObjective = document.getElementById('objective-continue');
 const campaignName = document.getElementById('campaign-name');
-const campaignRecap = document.getElementById('campaign-recap');
+let completionOrigin = 'payment-methods';
 
 function selectSales(selected) {
   const panel = salesChoice.closest('[data-screen]');
@@ -174,22 +176,32 @@ function renderStep(step) {
     document.getElementById('page-path-notes').hidden = true;
     for (const path of guided.querySelectorAll('[data-page-path]')) path.setAttribute('aria-expanded', 'false');
   }
-  if (step === 'campaign-list' && current === 'payment-methods') {
+  if (step === 'campaign-list' && (current === 'payment-methods' || current === 'payment-card')) {
+    campaignOrigin = current;
     const selected = guided.querySelector('[data-payment-choice][aria-pressed="true"]');
     document.getElementById('confirmed-method').textContent = selected.dataset.paymentChoice + ' · Demo only';
+  }
+  if (step === 'campaign-objective' && current === 'campaign-list') {
     selectSales(false);
     campaignName.value = campaignName.defaultValue;
   }
   if (step === 'complete') {
-    campaignRecap.hidden = current !== 'campaign-draft';
-    document.getElementById('finished-campaign').textContent = campaignName.value.trim() || campaignName.defaultValue;
+    completionOrigin = current;
+    const savedCampaign = current === 'campaign-draft';
+    document.getElementById('ending-status-text').textContent = savedCampaign ? 'Demo campaign saved' : 'Payment preview complete';
+    document.getElementById('finished-campaign').textContent = savedCampaign
+      ? campaignName.value.trim() || campaignName.defaultValue
+      : guided.querySelector('[data-payment-choice][aria-pressed="true"]').dataset.paymentChoice;
+    document.getElementById('ending-description').textContent = savedCampaign
+      ? 'You created a Sales draft in this demo. In Ads Manager, you’d set your audience, budget and ad before publishing.'
+      : 'You tried this payment method in the demo. In your workspace, you can add your own payment method in Ads Manager.';
   }
   if (step === 'ads-manager') arrival.hidden = current === 'account-overview';
   current = step;
   document.getElementById('guide-foot').hidden = returning && step === 'workspace';
   const active = panels.find(panel => panel.dataset.screen === step);
   for (const panel of panels) panel.hidden = panel !== active;
-  const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Payment setup · 1 of 2', 'payment-methods': 'Payment setup · 2 of 2', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
+  const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
   progress.textContent = returning && step === 'workspace' ? '' : labels[step];
   if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
@@ -222,10 +234,11 @@ for (const button of guided.querySelectorAll('[data-next]')) {
 }
 function goBackOneStep() {
   if (current === 'payment-methods') return renderStep('payment-location');
-  if (current === 'complete') return renderStep(campaignRecap.hidden ? 'payment-methods' : 'campaign-draft');
+  if (current === 'complete') return renderStep(completionOrigin);
   if (current === 'campaign-draft') return renderStep('campaign-objective');
   if (current === 'campaign-objective') return renderStep('campaign-list');
-  if (current === 'campaign-list') return renderStep('payment-methods');
+  if (current === 'campaign-list') return renderStep(campaignOrigin);
+  if (current === 'payment-card') return renderStep('payment-methods');
   if (current === 'payment-location') return renderStep(paymentOrigin);
   if (current === 'page-settings') return renderStep('account-overview');
   if (current === 'account-overview') return renderStep('ads-manager');
@@ -426,11 +439,14 @@ for (const choice of document.querySelectorAll('[data-payment-choice]')) {
     const method = choice.dataset.paymentChoice;
     const actions = document.getElementById('payment-next-actions');
     document.getElementById('payment-demo-status').textContent = method + ' selected';
-    document.getElementById('finished-method').textContent = method;
     document.getElementById('payment-guidance').textContent = paymentGuidance[method];
     document.getElementById('payment-details-label').textContent = method + ' details';
     document.getElementById('payment-details').open = false;
-    document.getElementById('card-guide-links').hidden = method !== 'Debit or credit card';
+    if (method === 'Debit or credit card') {
+      actions.hidden = true;
+      document.getElementById('card-guidance').textContent = paymentGuidance[method];
+      return renderStep('payment-card');
+    }
     actions.hidden = false;
     document.getElementById('continue-to-campaigns').focus({preventScroll:true});
     actions.scrollIntoView({block:'nearest', behavior:'instant'});

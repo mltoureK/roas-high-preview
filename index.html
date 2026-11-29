@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=payment-arrows34">
+<link rel="stylesheet" href="styles.css?v=campaign39">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -343,7 +343,7 @@
               <button class="btn" type="button" data-next="payment-location">Add payment method →</button>
             </div>
           </section>
-<section class="launch-card" data-screen="payment-location" hidden><div class="sim-bar"><h3 tabindex="-1">Review location and currency</h3><small>Payment preview</small></div><div class="launch-content"><p>These are example settings from the screenshot. Check your business location, currency and time zone in your own account before continuing.</p><div class="payment-shot location-shot"><img class="payment-step-image" src="assets/payment-location.png" alt="Review location and currency in the supplied Meta screenshot"><button type="button" class="payment-close-hit" data-previous aria-label="Close payment settings and go back one step"></button><button type="button" class="location-next-hit" data-pointer="left" data-next="payment-methods" aria-label="Next on payment screenshot"><span aria-hidden="true">↓</span></button></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><button class="btn" type="button" data-next="payment-methods">Next →</button></div></section><section class="launch-card" data-screen="payment-methods" hidden><div class="sim-bar"><h3 tabindex="-1">Choose a payment method</h3><small>Payment preview</small></div><div class="launch-content"><aside class="virtual-card-callout" aria-label="Optional virtual credit card guide"><button type="button" class="btn" id="explore-virtual-card">Explore USA virtual credit cards →</button></aside><div class="payment-shot-scroll"><div class="payment-shot methods-shot"><img class="payment-step-image" src="assets/payment-methods.png" width="1214" height="1056" alt="Meta’s Add payment information screen. Choose a payment method below."><button type="button" class="payment-close-hit" data-previous aria-label="Close payment methods and go back one step"></button><button type="button" class="payment-row-hit payment-row-0" data-payment-choice="Debit or credit card" aria-label="Debit or credit card" aria-pressed="false"><span aria-hidden="true" class="payment-choice-arrow"></span></button><button type="button" class="payment-row-hit payment-row-1" data-payment-choice="PayPal" aria-label="PayPal" aria-pressed="false"><span aria-hidden="true" class="payment-choice-arrow"></span></button><button type="button" class="payment-row-hit payment-row-2" data-payment-choice="Online banking" aria-label="Online banking" aria-pressed="false"><span aria-hidden="true" class="payment-choice-arrow"></span></button><button type="button" class="payment-row-hit payment-row-3" data-payment-choice="Stablecoin (USDC)" aria-label="Stablecoin (USDC)" aria-pressed="false"><span aria-hidden="true" class="payment-choice-arrow"></span></button></div></div><div id="payment-next-actions" hidden>
+<section class="launch-card" data-screen="payment-location" hidden><div class="sim-bar"><h3 tabindex="-1">Review location and currency</h3><small>Payment preview</small></div><div class="launch-content"><p>These are example settings from the screenshot. Check your business location, currency and time zone in your own account before continuing.</p><div class="payment-shot location-shot"><img class="payment-step-image" src="assets/payment-location.png" alt="Review location and currency in the supplied Meta screenshot"><button type="button" class="payment-close-hit" data-previous aria-label="Close payment settings and go back one step"></button><button type="button" class="location-next-hit" data-pointer="left" data-next="payment-methods" aria-label="Next on payment screenshot"><span aria-hidden="true">↓</span></button></div><p class="signup-demo-note">Demo only · Sample settings and payment choices.</p><button class="btn" type="button" data-next="payment-methods">Next →</button></div></section><section class="launch-card" data-screen="payment-methods" hidden><div class="sim-bar"><h3 tabindex="-1">Choose a payment method</h3><small>Payment preview</small></div><div class="launch-content"><div class="payment-shot-scroll"><div class="payment-shot methods-shot"><img class="payment-step-image" src="assets/payment-methods.png" width="1214" height="1056" alt="Meta’s Add payment information screen. Choose a payment method below."><button type="button" class="payment-close-hit" data-previous aria-label="Close payment methods and go back one step"></button><button type="button" class="payment-row-hit payment-row-0" data-payment-choice="Debit or credit card" aria-label="Debit or credit card" aria-pressed="false"><span aria-hidden="true" class="payment-choice-arrow"></span></button><button type="button" class="payment-row-hit payment-row-1" data-payment-choice="PayPal" aria-label="PayPal" aria-pressed="false"></button><button type="button" class="payment-row-hit payment-row-2" data-payment-choice="Online banking" aria-label="Online banking" aria-pressed="false"></button><button type="button" class="payment-row-hit payment-row-3" data-payment-choice="Stablecoin (USDC)" aria-label="Stablecoin (USDC)" aria-pressed="false"></button></div></div><button type="button" class="btn-subtle" id="explore-virtual-card">Explore USA virtual credit cards →</button><div id="payment-next-actions" hidden>
               <div class="payment-selection">
                 <span id="payment-demo-status" role="status"></span>
                 <button id="continue-to-campaigns" class="btn" type="button" data-next="campaign-list">Confirm payment details &amp; continue to Campaigns →</button>
@@ -352,13 +352,35 @@
                 <summary id="payment-details-label">Payment method details</summary>
                 <p id="payment-guidance"></p>
                 <small>Available methods depend on your account and region. Enter payment details only in Meta.</small>
-                <div id="card-guide-links" hidden>
+
+              </details>
+              <button class="btn-subtle" type="button" data-next="complete">Finish walkthrough</button>
+            </div></div></section>
+          <section class="launch-card" data-screen="payment-card" hidden>
+            <div class="sim-bar"><h3 tabindex="-1">Debit or credit card</h3><small>Demo card</small></div>
+            <div class="launch-content">
+              <div class="payment-shot card-entry-shot">
+                <img class="payment-step-image" src="assets/payment-card-preview.webp" width="1190" height="1014" alt="Meta’s debit or credit card form with sample details.">
+                <dl class="sample-card-fields" aria-label="Demo card details">
+                  <div><dt>Name on card</dt><dd>Alex Morgan</dd></div>
+                  <div><dt>Card number</dt><dd aria-label="Card ending in 4242">•••• •••• •••• 4242</dd></div>
+                  <div><dt>MM/YY</dt><dd>08/30</dd></div>
+                  <div><dt>CVV</dt><dd>•••</dd></div>
+                </dl>
+                <button type="button" class="card-back-hit" data-previous aria-label="Back to payment methods"></button>
+                <button type="button" class="card-close-hit" data-previous aria-label="Close card preview"></button>
+                <button type="button" class="card-save-hit" data-pointer="left" data-next="campaign-list" aria-label="Save demo card and continue to Campaigns"></button>
+              </div>
+              <details>
+                <summary>Debit or credit card details</summary>
+                <p id="card-guidance"></p>
+                <div>
                   <button type="button" class="btn adpos-preview-trigger" id="card-guide-trigger">Explore Adpos virtual credit cards</button>
                   <a href="https://share.adpos.io/JxqN9j" target="_blank" rel="noopener noreferrer">Visit Adpos · Referral link ↗</a>
                 </div>
               </details>
-              <button class="btn-subtle" type="button" data-next="complete">Finish walkthrough</button>
-            </div></div></section>
+            </div>
+          </section>
           <section class="launch-card" data-screen="campaign-list" hidden>
             <div class="sim-bar"><h3 tabindex="-1" aria-describedby="campaign-payment-confirmation">Start a practice campaign</h3><small>Campaigns</small></div>
             <div class="launch-content">
@@ -383,21 +405,33 @@
             </div>
           </section>
           <section class="launch-card" data-screen="campaign-draft" hidden>
-            <div class="sim-bar"><h3 tabindex="-1">Name your campaign</h3><small>Sample draft</small></div>
+            <div class="sim-bar"><h3 tabindex="-1">Review your Sales campaign</h3><small>Sample draft</small></div>
             <div class="launch-content">
               <div class="campaign-shot campaign-name">
-                <img src="assets/campaign-name.webp" width="700" height="200" alt="">
+                <picture>
+                  <source media="(max-width:600px)" srcset="assets/campaign-name.webp" width="700" height="200">
+                  <img src="assets/campaign-editor-preview.webp" width="1020" height="542" alt="The Sales campaign editor in Ads Manager">
+                </picture>
                 <input id="campaign-name" type="text" aria-label="Campaign name" maxlength="120" value="Studio North – Sales" autocomplete="off">
               </div>
-              <button class="btn" type="button" data-next="complete">Finish practice draft →</button>
+              <button class="btn" type="button" data-next="complete">Save demo campaign</button>
             </div>
           </section>
           <section class="launch-card" data-screen="complete" hidden>
-            <div class="sim-bar"><h3 tabindex="-1">Walkthrough complete</h3></div>
-            <div class="launch-content"><p>You opened the Studio North workspace, reviewed its account setup and explored <strong id="finished-method"></strong>.</p>
-            <p id="campaign-recap" hidden>Your practice draft is <strong id="finished-campaign"></strong>. You chose Sales as its objective. This draft exists only in the demo.</p>
-            <p>In your own workspace, check your Page access and add your payment method in Meta before publishing an ad.</p>
-            <button type="button" class="btn" data-next="workspace">Replay from Play ↻</button></div>
+            <div class="tour-ending">
+              <div class="ending-mast"><span>Studio North / Ads Manager</span><span class="ending-mark" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="ending-layout">
+                <div>
+                  <p class="ending-status"><span aria-hidden="true">✓</span> <strong id="ending-status-text"></strong></p>
+                  <h3 id="finished-campaign" tabindex="-1"></h3>
+                  <p id="ending-description"></p>
+                </div>
+              </div>
+              <div class="ending-footer">
+                <a class="btn" href="#plans">See plans →</a>
+                <button type="button" class="ending-replay" data-next="workspace">Replay from Play ↻</button>
+              </div>
+            </div>
           </section>          <div class="guide-foot" id="guide-foot" hidden><button type="button" class="btn-subtle" id="previous" data-previous>← Back</button></div>
         </div>
       </div>
@@ -580,6 +614,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=payment-arrows34" defer></script>
+<script src="demo.js?v=campaign39" defer></script>
 </body>
 </html>
