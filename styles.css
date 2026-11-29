@@ -1099,6 +1099,13 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .ending-status span { display:grid; place-items:center; width:1.3rem; height:1.3rem; border:1px solid currentColor; border-radius:50%; }
 #guided #finished-campaign { font:500 clamp(2.1rem,7cqw,4.5rem)/1.03 Georgia,serif; letter-spacing:-.04em; color:#fff; margin:0; overflow-wrap:anywhere; }
 #ending-description { color:#d5e0eb; max-width:38ch; margin:.9rem 0 0; line-height:1.5; }
+#campaign-structure, #campaign-structure ul { list-style:none; margin:0; padding:0; }
+#campaign-structure { width:min(100%,32rem); background:#e8f4ef; color:#172c37; border-left:2px solid #4ba68a; }
+#campaign-structure ul { padding-inline-start:1.1rem; }
+.structure-row { display:flex; align-items:center; gap:.65rem; padding:.75rem .85rem; line-height:1.4; overflow-wrap:anywhere; }
+.structure-campaign { background:#e2eef9; }
+.structure-row svg { flex:none; width:1.1em; height:1.1em; }
+.structure-campaign svg { color:#137bc1; }
 .ending-footer { border-top:1px solid #ffffff36; padding-top:1rem; flex-wrap:wrap; }
 .ending-footer .btn { background:#f3f7fd; color:#162a41; }
 .ending-replay { border:0; padding:.7rem 0; background:transparent; color:#e0ebfe; font:inherit; cursor:pointer; }

@@ -189,8 +189,11 @@ function renderStep(step) {
     completionOrigin = current;
     const savedCampaign = current === 'campaign-draft';
     document.getElementById('ending-status-text').textContent = savedCampaign ? 'Demo campaign saved' : 'Payment preview complete';
+    const draftName = campaignName.value.trim() || campaignName.defaultValue;
+    document.getElementById('campaign-structure').hidden = !savedCampaign;
+    document.getElementById('structure-campaign-name').textContent = savedCampaign ? draftName : '';
     document.getElementById('finished-campaign').textContent = savedCampaign
-      ? campaignName.value.trim() || campaignName.defaultValue
+      ? draftName
       : guided.querySelector('[data-payment-choice][aria-pressed="true"]').dataset.paymentChoice;
     document.getElementById('ending-description').textContent = savedCampaign
       ? 'You created a Sales draft in this demo. In Ads Manager, you’d set your audience, budget and ad before publishing.'

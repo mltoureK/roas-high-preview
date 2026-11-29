@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=campaign39">
+<link rel="stylesheet" href="styles.css?v=campaign40">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -412,20 +412,38 @@
                   <source media="(max-width:600px)" srcset="assets/campaign-name.webp" width="700" height="200">
                   <img src="assets/campaign-editor-preview.webp" width="1020" height="542" alt="The Sales campaign editor in Ads Manager">
                 </picture>
-                <input id="campaign-name" type="text" aria-label="Campaign name" maxlength="120" value="Studio North – Sales" autocomplete="off">
+                <input id="campaign-name" type="text" aria-label="Campaign name" maxlength="120" value="Spring launch" autocomplete="off">
               </div>
               <button class="btn" type="button" data-next="complete">Save demo campaign</button>
             </div>
           </section>
           <section class="launch-card" data-screen="complete" hidden>
             <div class="tour-ending">
-              <div class="ending-mast"><span>Studio North / Ads Manager</span><span class="ending-mark" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="ending-mast"><span>Sample ad account · Studio North</span><span class="ending-mark" aria-hidden="true"><i></i><i></i><i></i></span></div>
               <div class="ending-layout">
                 <div>
                   <p class="ending-status"><span aria-hidden="true">✓</span> <strong id="ending-status-text"></strong></p>
                   <h3 id="finished-campaign" tabindex="-1"></h3>
                   <p id="ending-description"></p>
                 </div>
+                <ul id="campaign-structure" aria-label="Campaign structure" hidden>
+                  <li>
+                    <div class="structure-row structure-campaign">
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6a2 2 0 0 1 2-2h6l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>
+                      <strong id="structure-campaign-name"></strong>
+                    </div>
+                    <ul><li>
+                      <div class="structure-row">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></g></svg>
+                        New Sales Ad Set
+                      </div>
+                      <ul><li><div class="structure-row">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 8h2m2 0h6"/></g></svg>
+                        New Sales Ad
+                      </div></li></ul>
+                    </li></ul>
+                  </li>
+                </ul>
               </div>
               <div class="ending-footer">
                 <a class="btn" href="#plans">See plans →</a>
@@ -614,6 +632,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=campaign39" defer></script>
+<script src="demo.js?v=campaign40" defer></script>
 </body>
 </html>
