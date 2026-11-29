@@ -1114,3 +1114,113 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
   .tour-ending .ending-layout { animation:reveal-draft .42s ease-out both; }
   @keyframes reveal-draft { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
 }
+
+/* The walkthrough is the opening scene of the homepage. */
+#demo {
+  --studio-edge: max(clamp(12px, 3.5vw, 56px), calc((100% - 1440px) / 2));
+  padding: clamp(1.25rem, 3.2vw, 3rem) var(--studio-edge) clamp(1.5rem, 3vw, 3rem);
+  background: #101820;
+}
+#demo .stage { border: 1px solid #414e5a; border-radius: 0; box-shadow: none; background: #121b24; }
+#demo .stage-bar { min-height: 36px; padding: .45rem 1rem; background: #19232e; border-bottom: 1px solid #394755; color: #dbe5ef; }
+#demo .stage-title, .stage-context, #demo .tour-position { font: 500 .72rem/1.4 var(--mono); }
+#demo .stage-title { display: flex; align-items: center; gap: .55rem; color: #e9f0fa; }
+#demo .stage-title::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: #9adaad; }
+.stage-context { color: #b9c7d6; }
+#demo .stage-body { padding: 0; }
+#demo .tour-position { padding: .5rem 1rem; color: #bccadd; }
+#demo .tour-position:empty { display: none; }
+#guided .launch-card { border: 0; }
+#guided .sim-bar { background: #f0f3f6; padding-block: .4rem; }
+#guided .sim-bar h3 { font-size: clamp(1rem, 2vw, 1.35rem); margin: 0; }
+#guided .demo-next-hint { padding: .65rem 1rem; }
+#demo .launch-content { padding: clamp(.55rem, 1.5vw, 1.15rem); }
+#demo .launch-result .launch-content, #demo [data-screen=workspace] .launch-content { padding: 0; }
+#demo .guide-foot { margin: 0; padding: .2rem .65rem; border-color: #394755; }
+#demo .guide-foot button { color: #dae5f1; }
+#demo .guide-foot button:hover { color: white; background: #263646; }
+#demo [data-screen=workspace] { background:#14212c; color:white; }
+.profile-caption { padding:clamp(1.25rem,3vw,2.7rem) clamp(1rem,3vw,2.8rem) 1.25rem; }
+.profile-caption h2 { margin:0; font:650 clamp(2.6rem,5.3vw,5rem)/1 var(--font); letter-spacing:-.06em; }
+#demo .profile-caption p { color:#c9d6e1; margin:.55rem 0 0; font-size:clamp(1rem,1.6vw,1.25rem); }
+#demo .profile-capture { position:relative; isolation:isolate; width:100%; margin:0; overflow:hidden !important; aspect-ratio:3.9; border-radius:0; background:#202020; }
+.profile-canvas { position:absolute; width:150%; aspect-ratio:1610/978; top:0; left:-24%; transform:translateY(-10%); }
+#demo .profile-canvas img { width:100%; height:auto; max-width:none; border-radius:0; }
+#demo .profile-play { left:26.9%; top:24.35%; width:max(3%,44px); height:max(5%,44px); z-index:3; background:#2875ff18; border:2px solid #9dc0ff; box-shadow:0 0 0 2px #2563cc; }
+.profile-canvas .play-guide-arrow { left:calc(26.9% + max(1.5%,22px) - 4px); top:calc(24.35% + max(2.5%,22px) - 5px); width:clamp(68px,10vw,135px); height:auto; }
+.profile-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.25rem; padding:1rem clamp(1rem,3vw,2.8rem); border-top:1px solid #435563; }
+.invitation-prompt { display:inline-flex; align-items:center; gap:.45rem; color:#d9e4f0; font-size:1rem; }
+.invitation-prompt svg { width:32px; height:20px; fill:none; stroke:#90b9ff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; transform:rotate(-18deg); }
+.profile-actions .invitation-path { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:0; min-height:44px; padding:.55rem .9rem; background:#ecf3ff; color:#152e51; border:1px solid #b6cce9; border-radius:2px; }
+.profile-actions .invitation-path strong { color:inherit; }
+.profile-actions .invitation-path span { font-size:1.2rem; line-height:1; }
+#demo .campaign-toolbar, #demo .campaign-payment-confirmation, #demo .campaign-name { max-width: 64rem; margin-inline: auto; }
+#demo .campaign-name + button { display: flex; margin-inline: auto; }
+#demo .campaign-objectives { max-width: clamp(34rem, 65svh, 48rem); }
+#demo .payment-shot { max-width: 56rem; }
+#demo .methods-shot { max-width: 62rem; }
+.reason-group:first-of-type .stage-lead { grid-column: auto; }
+.reason-group .handoff-preview { align-self: center; color: var(--ink); }
+.reason-group .handoff-preview p { color: var(--ink-2); }
+
+/* A single continuous tree carries the campaign name into the last scene. */
+#demo .tour-ending {
+  position: relative; isolation: isolate; overflow: hidden; border-top: 0;
+  padding: clamp(1.25rem, 5vw, 5.5rem);
+  background: radial-gradient(ellipse at 85% 20%, #1b4267, transparent 62%), #101a26;
+}
+.tour-ending::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("assets/campaign-toolbar.webp") right center / auto 100% no-repeat;
+  opacity: .09; mask-image: linear-gradient(105deg, transparent 35%, black);
+}
+.ending-layout { gap: .8rem; padding-block: clamp(1.6rem, 3.5vw, 3.8rem); }
+.ending-status { margin: 0; }
+#campaign-structure { width: 100%; border: 0; color: #dbe6f0; background: transparent; }
+#campaign-structure ul { position: relative; margin-left: .7rem; padding: 0 0 0 clamp(1.2rem, 2.3vw, 2rem); }
+#campaign-structure ul::before { content: ""; position: absolute; left: 0; top: 0; height: 1.55rem; width: clamp(.85rem, 1.8vw, 1.65rem); border-left: 1px solid #7490a9; border-bottom: 1px solid #7490a9; }
+.structure-row { min-height: 3.1rem; padding: .6rem 0; gap: .75rem; }
+.structure-campaign { background: transparent; align-items: baseline; }
+.structure-campaign svg { color: #96baff; width: clamp(1.45rem, 3.6vw, 3rem); height: auto; }
+#guided :is(#finished-campaign, #finished-payment) { margin: 0; color: #fffaf2; font: 500 clamp(2.35rem, 6cqw, 5.3rem)/1.02 Georgia, serif; letter-spacing: -.055em; overflow-wrap: anywhere; }
+#ending-description { max-width: 58ch; margin-top: .5rem; }
+@media (prefers-reduced-motion:no-preference) {
+  #campaign-structure .structure-row { animation: reveal-draft .36s ease-out both; }
+  #campaign-structure ul .structure-row { animation-delay: .09s; }
+  #campaign-structure ul ul .structure-row { animation-delay: .18s; }
+}
+@media (max-width:700px) {
+  #demo { --studio-edge: 0px; }
+  #demo .stage { border-inline:0; }
+  #demo .profile-capture { width:100%; aspect-ratio:2.05; }
+  .profile-canvas { width:305%; left:-64%; transform:translateY(-11%); }
+  #demo .profile-canvas .play-guide-arrow { width:clamp(65px,18vw,95px); }
+  .profile-actions { flex-direction:column; align-items:stretch; gap:.4rem; }
+  .invitation-prompt svg { transform:translateY(5px) rotate(18deg); }
+  #guided .payment-shot-scroll { margin-inline: -.55rem; }
+  .tour-ending::before { opacity: .055; }
+}
+/* Keep the full-view control reachable alongside each mobile crop. */
+#demo .profile-capture .full-app-trigger { z-index: 5; top: .3rem; right: .5rem; }
+#demo .profile-capture .full-app-trigger span { background: #17222f; border: 1px solid #8c9db0; padding: .4rem .6rem; }
+.expand-screenshot { display: none; }
+.full-app-dialog:not(.show-play) :is(.full-app-heading p,.full-app-footer,.full-app-play-highlight,.play-guide-arrow) { display:none; }
+.full-app-heading > div { flex:1; }
+.full-app-heading button { min-height:44px; }
+.full-app-scroll { overflow:auto; overscroll-behavior:contain; }
+.full-app-dialog.zoomed .full-app-image { width:max(170%, 850px); }
+@media (max-width:700px) {
+  .expand-screenshot { display:block; min-height:44px; margin:0 0 0 auto; padding:.4rem .65rem; font:600 .8rem var(--font); border:0; color:#263f63; background:#eff4fa; cursor:pointer; }
+  .full-app-dialog[open] { display:flex; flex-direction:column; width:100%; max-width:100%; height:100dvh; max-height:100dvh; border:0; border-radius:0; background:#101820; }
+  .full-app-heading { flex:none; align-items:center; background:#19232e; color:#fff; }
+  .full-app-heading h2 { font-size:1rem; }
+  .full-app-heading p { color:#c5d3e1; }
+  .full-app-heading button { color:#e6eef8; background:#25374a; border-color:#62768b; }
+  .full-app-scroll { flex:1; display:flex; flex-direction:column; }
+  .full-app-scroll .full-app-image { flex:none; margin-block:auto; }
+  .full-app-footer { flex:none; color:#cfdae7; }
+}
+.full-app-image { container-type:inline-size; }
+.full-app-image .sample-card-fields { line-height:1.4; }
+.screenshot-campaign-name { position:absolute; left:3.1%; top:19.2%; width:65%; height:13.3%; padding:0 1.2%; display:flex; align-items:center; overflow:hidden; white-space:nowrap; font-size:3cqw; line-height:1; color:#172735; background:white; border:1px solid #6c8190; }
+.expand-screenshot:has(+ .adpos-form-capture img[hidden]) { display:none; }

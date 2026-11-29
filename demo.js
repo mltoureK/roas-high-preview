@@ -28,18 +28,12 @@ const stepHints = {
   'ads-manager': 'Your workspace is open. Explore the ad account menu, or go back to replay.'
 };
 for (const panel of panels) {
-  if (panel.dataset.screen === 'complete') continue;
+  if (['workspace', 'complete'].includes(panel.dataset.screen)) continue;
   const hint = document.createElement('p');
   hint.className = 'demo-next-hint';
   hint.textContent = stepHints[panel.dataset.screen] || 'Choose an action below to continue.';
   panel.prepend(hint);
 }
-
-const inviteStart = document.getElementById('new-path');
-const inviteArrow = document.querySelector('.profile-capture .play-guide-arrow').cloneNode(true);
-inviteArrow.setAttribute('class', 'invitation-action-arrow');
-inviteStart.prepend(inviteArrow);
-inviteStart.classList.add('invitation-guided-action');
 
 const progress = document.getElementById('tour-position');
 let returning = true;
@@ -192,9 +186,9 @@ function renderStep(step) {
     const draftName = campaignName.value.trim() || campaignName.defaultValue;
     document.getElementById('campaign-structure').hidden = !savedCampaign;
     document.getElementById('structure-campaign-name').textContent = savedCampaign ? draftName : '';
-    document.getElementById('finished-campaign').textContent = savedCampaign
-      ? draftName
-      : guided.querySelector('[data-payment-choice][aria-pressed="true"]').dataset.paymentChoice;
+    const paymentTitle = document.getElementById('finished-payment');
+    paymentTitle.hidden = savedCampaign;
+    paymentTitle.textContent = savedCampaign ? '' : guided.querySelector('[data-payment-choice][aria-pressed="true"]').dataset.paymentChoice;
     document.getElementById('ending-description').textContent = savedCampaign
       ? 'You created a Sales draft in this demo. In Ads Manager, you’d set your audience, budget and ad before publishing.'
       : 'You tried this payment method in the demo. In your workspace, you can add your own payment method in Ads Manager.';
@@ -205,7 +199,7 @@ function renderStep(step) {
   const active = panels.find(panel => panel.dataset.screen === step);
   for (const panel of panels) panel.hidden = panel !== active;
   const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
-  progress.textContent = returning && step === 'workspace' ? '' : labels[step];
+  progress.textContent = ['workspace', 'complete'].includes(step) ? '' : labels[step];
   if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
   if (step === 'ads-manager') resetAdAccountPreview();
@@ -216,8 +210,9 @@ function renderStep(step) {
     document.querySelector('.signin-continue').classList.remove('sample-ready');
     document.getElementById('try-sample-login').hidden = false;
   }
-  const heading = step === 'ads-manager' && arrival.hidden ? active.querySelector('.sim-bar h3') : active.querySelector('h3');
-  heading.focus({preventScroll:true});
+  const heading = step === 'ads-manager' && arrival.hidden ? active.querySelector('.sim-bar h3') : active.querySelector('h2, h3');
+  const focusTarget = step === 'complete' && completionOrigin === 'campaign-draft' ? document.getElementById('finished-campaign') : heading;
+  focusTarget.focus({preventScroll:true});
   guided.scrollIntoView({block:'start',behavior:'instant'});
 }
 
@@ -299,7 +294,7 @@ function openDemoLink() {
   if (location.hash === '#campaigns') {
     returning = true;
     renderStep('ads-manager');
-    guided.scrollIntoView({block: 'center'});
+
   } else if (location.hash === '#join' || location.hash === '#ad-accounts') {
     openPath(location.hash === '#ad-accounts');
     document.getElementById('demo').scrollIntoView();
@@ -421,7 +416,53 @@ workspaceDropdown.addEventListener('keydown', event => {
 });
 
 const fullAppDialog = document.getElementById('full-app-dialog');
-document.getElementById('view-full-app').onclick = () => fullAppDialog.showModal();
+const fullImage = fullAppDialog.querySelector('img');
+const zoomButton = document.getElementById('zoom-full-app');
+const imageScroll = fullAppDialog.querySelector('.full-app-scroll');
+function setScreenshotZoom(zoomed) {
+  fullAppDialog.classList.toggle('zoomed', zoomed);
+  zoomButton.setAttribute('aria-pressed', String(zoomed));
+  zoomButton.textContent = zoomed ? 'Zoom out' : 'Zoom in';
+  if (!zoomed) imageScroll.scrollTo(0, 0);
+}
+function openScreenshot(source, title, showPlay = false) {
+  const frame = fullImage.parentElement;
+  frame.querySelector('.screenshot-overlay')?.remove();
+  const shot = source.closest('[data-expand-shot]');
+  const sampleFields = shot?.querySelector('.sample-card-fields');
+  if (sampleFields) {
+    const fields = sampleFields.cloneNode(true);
+    fields.classList.add('screenshot-overlay');
+    frame.append(fields);
+  } else if (shot?.contains(campaignName)) {
+    const name = document.createElement('span');
+    name.className = 'screenshot-overlay screenshot-campaign-name';
+    name.textContent = campaignName.value;
+    frame.append(name);
+  }
+  setScreenshotZoom(false);
+  fullAppDialog.classList.toggle('show-play', showPlay);
+  document.getElementById('full-app-title').textContent = title;
+  fullImage.src = source.src;
+  fullImage.alt = source.alt;
+  fullImage.removeAttribute('width');
+  fullImage.removeAttribute('height');
+  fullAppDialog.showModal();
+}
+zoomButton.onclick = () => setScreenshotZoom(!fullAppDialog.classList.contains('zoomed'));
+document.getElementById('view-full-app').onclick = () => openScreenshot(
+  guided.querySelector('.profile-canvas img'), 'Where to find Play', true
+);
+for (const shot of document.querySelectorAll('[data-expand-shot]')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'expand-screenshot';
+  button.textContent = 'View full screen ⛶';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-controls', fullAppDialog.id);
+  button.onclick = () => openScreenshot(shot.querySelector('img'), shot.dataset.expandShot);
+  shot.before(button);
+}
 document.getElementById('close-full-app').onclick = () => fullAppDialog.close();
 fullAppDialog.addEventListener('click', event => {
   if (event.target !== fullAppDialog) return;
