@@ -991,3 +991,41 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 #guided #workspace-accounts button[data-pointer]::after { grid-area: auto; }
 #guided #workspace-accounts button[aria-pressed=true]::before { content: "✓"; grid-area: 1 / 2 / 3; align-self: center; }
 .adpos-dialog:has(#adpos-dashboard:not([hidden])) .adpos-body > :is(a,p) { display:none; }
+
+.workspace-arrival {
+  padding: clamp(18px, 3vw, 32px);
+  background: #fff;
+  color: #19252f;
+  border-top: 3px solid #164acd;
+  border-bottom: 1px solid #cbd3db;
+}
+.workspace-arrival h3 { margin: 0; font: 700 clamp(30px, 4vw, 44px)/1.06 var(--font); letter-spacing: -.04em; }
+.workspace-arrival p { margin: .5rem 0 0; max-width: 62ch; color: #344351; font: 400 1rem/1.45 var(--font); }
+.workspace-arrival strong { color: #131e28; }
+.arrival-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-top: 1rem; }
+.arrival-actions button { min-height: 44px; }
+.launch-result:has(.workspace-arrival:not([hidden])) > .demo-next-hint,
+.launch-result:has(.workspace-arrival:not([hidden])) .overview-next { display: none; }
+
+/* Position the practice controls against the original Ads Manager captures. */
+.campaign-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
+.campaign-actions[hidden], .campaign-hit[hidden] { display: none; }
+.campaign-shot { position: relative; margin: 0 auto; border: 1px solid #c7d1da; }
+.campaign-shot img { display: block; width: 100%; height: auto; }
+.campaign-toolbar { max-width: 640px; }
+.campaign-objectives { max-width: 500px; }
+.campaign-name { max-width: 540px; margin: 0 0 1rem; }
+.campaign-hit { position: absolute; background: transparent; color: inherit; border: 2px solid #195bef; border-radius: 4px; padding: 0; cursor: pointer; min-height: 44px; transform: translateY(-50%); }
+.campaign-toolbar .campaign-hit { left: 3.4%; top: 50.5%; width: 24%; height: 23%; }
+#choose-sales { left: 2.3%; top: 76.4%; width: 44%; height: 8%; }
+#objective-continue { right: 2.4%; top: 94.7%; width: 16%; height: 6%; min-width: 44px; }
+.campaign-name input { box-sizing: border-box; position: absolute; left: 3%; top: 68%; width: 95.5%; height: 38%; min-height: 37px; transform: translateY(-50%); background: white; border: 1px solid #6c8190; border-radius: 3px; padding: 0 .6em; font: inherit; font-size: clamp(16px, 2.5vw, 20px); color: #172735; }
+.campaign-name input:focus-visible { outline: 2px solid #195bef; }
+#finished-campaign { overflow-wrap: anywhere; }
+.campaign-hit span { display: none; }
+@media (max-width: 600px) {
+  .campaign-hit span { display: grid; height: 100%; place-items: center; font: 600 14px/1 system-ui, sans-serif; }
+  .campaign-toolbar .campaign-hit { min-width: 78px; background: #006849; color: white; }
+  #choose-sales { background: #eff6ff; color: #123c73; }
+  #objective-continue { min-width: 80px; background: #0566a4; color: white; }
+}
