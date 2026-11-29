@@ -1144,6 +1144,18 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .profile-caption h2 { margin:0; font:650 clamp(2.6rem,5.3vw,5rem)/1 var(--font); letter-spacing:-.06em; }
 #demo .profile-caption p { color:#c9d6e1; margin:.55rem 0 0; font-size:clamp(1rem,1.6vw,1.25rem); }
 #demo .profile-capture { position:relative; isolation:isolate; width:100%; margin:0; overflow:hidden !important; aspect-ratio:3.9; border-radius:0; background:#202020; }
+.handoff-checklist {
+  padding:0 clamp(1rem,3vw,2.8rem);
+  background:transparent;
+  border:0;
+  border-top:1px solid #435563;
+  border-radius:0;
+}
+.handoff-checklist summary { color:#dfebfa; min-height:44px; }
+details.handoff-checklist summary::after { color:#a9caff; }
+.handoff-checklist ul { list-style:none; padding:0; color:#d6e2ee; }
+.handoff-checklist li { display:flex; gap:.6rem; align-items:baseline; }
+.handoff-checklist li::before { content:"✓" / ""; color:#9adaad; }
 .profile-canvas { position:absolute; width:150%; aspect-ratio:1610/978; top:0; left:-24%; transform:translateY(-10%); }
 #demo .profile-canvas img { width:100%; height:auto; max-width:none; border-radius:0; }
 #demo .profile-play { left:26.9%; top:24.35%; width:max(3%,44px); height:max(5%,44px); z-index:3; background:#2875ff18; border:2px solid #9dc0ff; box-shadow:0 0 0 2px #2563cc; }
