@@ -1260,3 +1260,45 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
   .objective-pan { overflow-x:auto; width:100%; }
   #demo .objective-pan .campaign-objectives { width:max(134%, 500px); max-width:none; margin:0; border:0; }
 }
+
+#exit-tour { display:none; }
+@media (max-width:700px) {
+  /* The active walkthrough fills the visible phone window in normal page flow. */
+  body:has(#guided.tour-active) .site-header { position:relative; }
+  #guided.tour-active {
+    display:grid;
+    grid-template-rows:minmax(0,1fr) auto;
+    height:100dvh;
+    scroll-margin-top:0;
+  }
+  #guided.tour-active > .tour-position { display:none; }
+  #guided.tour-active > .launch-card {
+    width:100%;
+    min-width:0;
+    margin:0;
+    overflow:auto;
+  }
+  #guided.tour-active > .launch-card:has(> .launch-content) { display:flex; flex-direction:column; }
+  #guided.tour-active .launch-card > * { flex-shrink:0; }
+  #guided.tour-active .launch-content { flex-grow:1; }
+  #guided.tour-active .guide-foot {
+    flex-wrap:nowrap;
+    padding:0 .75rem env(safe-area-inset-bottom,0px);
+  }
+  #guided.tour-active .guide-foot button { min-height:44px; }
+  #guided.tour-active #exit-tour { display:block; }
+  #guided.tour-active > .launch-card:is([data-screen=browser-tab],[data-screen=folder]) {
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+  }
+  #guided :is([data-screen=browser-tab],[data-screen=folder]) .sim-bar,
+  #guided :is([data-screen=browser-tab],[data-screen=folder]) .launch-content > p { display:none; }
+  #guided :is([data-screen=browser-tab],[data-screen=folder]) .launch-content > h3 {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  #demo :is([data-screen=browser-tab],[data-screen=folder]) .launch-content { min-height:0; min-width:0; padding:0; }
+  #guided .folder-overview-scroll { height:100%; max-height:none; margin:0; border:0; border-radius:0; container-type:size; }
+  #guided .folder-overview-image { width:max(800px, 164.8cqh, 100%); }
+  #guided .browser-switch-tabs { min-height:44px; font-size:1rem; }
+  #guided .folder-open-hit { min-height:44px; }
+}

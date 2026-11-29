@@ -22,8 +22,8 @@ const stepHints = {
   setup: 'Next, preview the desktop download or open your installed profile.',
   installed: 'Next, preview the prepared profile.',
   help: 'Next, return to setup when you are ready.',
-  'browser-tab': 'Choose Browser to find the desktop profiles assigned to you.',
-  folder: 'Open Studio North. Folders group the profiles for your business.',
+  'browser-tab': 'Tap Browser to see your desktop profiles.',
+  folder: 'Open Studio North to find your prepared profile.',
   workspace: 'Press Play to launch your prepared browser profile and reach the sample Ads Manager.',
   'ads-manager': 'Your workspace is open. Explore the ad account menu, or go back to replay.'
 };
@@ -200,10 +200,13 @@ function renderStep(step) {
   }
   if (step === 'ads-manager') arrival.hidden = current === 'account-overview';
   current = step;
-  document.getElementById('guide-foot').hidden = returning && step === 'workspace';
+  const inTour = step !== 'workspace' || !returning;
+  guided.classList.toggle('tour-active', inTour);
+  document.getElementById('guide-foot').hidden = !inTour;
   const active = panels.find(panel => panel.dataset.screen === step);
   for (const panel of panels) panel.hidden = panel !== active;
   const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
+  active.scrollTop = 0;
   progress.textContent = ['workspace', 'complete'].includes(step) ? '' : labels[step];
   if (step === 'campaign-objective') frameObjective();
   if (step === 'select') showWorkspaceMenu(false);
@@ -231,6 +234,10 @@ document.getElementById('stay-in-workspace').onclick = () => {
   arrival.hidden = true;
   updateAccountGuidance();
   accountPicker.querySelector('summary').focus();
+};
+document.getElementById('exit-tour').onclick = () => {
+  openPath(true);
+  guided.querySelector('.profile-play').focus({preventScroll:true});
 };
 document.getElementById('new-path').onclick = () => openPath(false);
 for (const button of guided.querySelectorAll('[data-next]')) {
@@ -300,10 +307,12 @@ function openDemoLink() {
   if (location.hash === '#campaigns') {
     returning = true;
     renderStep('ads-manager');
-
+  } else if (location.hash === '#browser-profiles') {
+    returning = false;
+    renderStep('browser-tab');
   } else if (location.hash === '#join' || location.hash === '#ad-accounts') {
     openPath(location.hash === '#ad-accounts');
-    document.getElementById('demo').scrollIntoView();
+    if (returning || !matchMedia('(max-width:700px)').matches) document.getElementById('demo').scrollIntoView();
   }
 }
 openDemoLink();
