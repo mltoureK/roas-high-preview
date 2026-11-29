@@ -6,7 +6,7 @@ const stepHints = {
   'page-settings': 'Choose a Page setup path to see the steps and who completes them.',
   'account-overview': 'Page and phone are confirmed in this demo. Next, add a payment method.',
   'payment-location': 'Review the example billing settings, then tap Next.',
-  'payment-methods': 'Select a payment method, or explore the USA virtual credit card guide.',
+  'payment-methods': 'Choose a payment method for this demo, then continue to Campaigns. You can use your own eligible debit or credit card.',
   'campaign-list': 'Tap the green Create button to start a practice draft.',
   'campaign-objective': 'Choose Sales to reach people likely to buy your product or service.',
   'campaign-draft': 'Keep the suggested name or type your own. In Ads Manager, this name helps you find the campaign again.',
@@ -17,7 +17,7 @@ const stepHints = {
   downloadapp: 'Choose your computer’s operating system. The desktop app runs your prepared browser profile.',
   appinstalled: 'Continue with the sample login. Signing in makes your shared workspaces available in the desktop app.',
   signin: 'Try the sample login, then Continue. Your existing account can access the workspace you joined.',
-  select: 'Tap M to open the menu for your invited workspace.',
+  select: 'Tap the N account menu in the top right to find your invited workspace.',
   setup: 'Next, preview the desktop download or open your installed profile.',
   installed: 'Next, preview the prepared profile.',
   help: 'Next, return to setup when you are ready.',
@@ -169,12 +169,14 @@ function renderStep(step) {
   if (step === 'workspace' && current === 'complete') {
     returning = true;
     document.getElementById('payment-next-actions').hidden = true;
-    document.getElementById('payment-demo-status').hidden = true;
+    document.getElementById('payment-details').open = false;
     for (const choice of guided.querySelectorAll('[data-payment-choice]')) choice.setAttribute('aria-pressed', 'false');
     document.getElementById('page-path-notes').hidden = true;
     for (const path of guided.querySelectorAll('[data-page-path]')) path.setAttribute('aria-expanded', 'false');
   }
   if (step === 'campaign-list' && current === 'payment-methods') {
+    const selected = guided.querySelector('[data-payment-choice][aria-pressed="true"]');
+    document.getElementById('confirmed-method').textContent = selected.dataset.paymentChoice + ' · Demo only';
     selectSales(false);
     campaignName.value = campaignName.defaultValue;
   }
@@ -189,16 +191,7 @@ function renderStep(step) {
   for (const panel of panels) panel.hidden = panel !== active;
   const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Payment setup · 1 of 2', 'payment-methods': 'Payment setup · 2 of 2', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'ads-manager': 'Ad account', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
   progress.textContent = returning && step === 'workspace' ? '' : labels[step];
-  if (step === 'select') {
-    guided.querySelector('[data-screen=select] .demo-next-hint').textContent = stepHints.select;
-    document.getElementById('open-workspace-menu').setAttribute('data-cue', '');
-    document.getElementById('workspace-toolbar-image').src = 'assets/workspace-toolbar-closed.png';
-    document.getElementById('open-workspace-menu').hidden = false;
-    document.getElementById('open-workspace-menu').setAttribute('aria-expanded', 'false');
-    document.getElementById('select-real-workspace').hidden = true;
-    const viewport = document.querySelector('.workspace-screenshot-scroll');
-    viewport.scrollLeft = viewport.scrollWidth;
-  }
+  if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
   if (step === 'ads-manager') resetAdAccountPreview();
   if (step === 'signin') {
@@ -225,9 +218,9 @@ document.getElementById('stay-in-workspace').onclick = () => {
 };
 document.getElementById('new-path').onclick = () => openPath(false);
 for (const button of guided.querySelectorAll('[data-next]')) {
-  button.onclick = () => renderStep(button.id === 'select-real-workspace' ? 'browser-tab' : button.dataset.next);
+  button.onclick = () => renderStep(button.dataset.next);
 }
-document.getElementById('previous').onclick = () => {
+function goBackOneStep() {
   if (current === 'payment-methods') return renderStep('payment-location');
   if (current === 'complete') return renderStep(campaignRecap.hidden ? 'payment-methods' : 'campaign-draft');
   if (current === 'campaign-draft') return renderStep('campaign-objective');
@@ -250,7 +243,10 @@ document.getElementById('previous').onclick = () => {
   if (current === 'signup') return renderStep('join');
   if (current === 'join') return renderStep('inbox');
   openPath(true);
-};
+}
+for (const button of guided.querySelectorAll('[data-previous]')) {
+  button.addEventListener('click', goBackOneStep);
+}
 
 let signupSampleFilled = false;
 function resetSignup() {
@@ -389,15 +385,24 @@ window.addEventListener('scroll', queueBenefitFocus, {passive:true});
 window.addEventListener('resize', queueBenefitFocus);
 focusNearestBenefit();
 
-document.getElementById('open-workspace-menu').onclick = () => {
-  document.getElementById('open-workspace-menu').removeAttribute('data-cue');
-  guided.querySelector('[data-screen=select] .demo-next-hint').textContent = 'Choose Support@Roashigh.com to enter the shared workspace.';
-  document.getElementById('workspace-toolbar-image').src = 'assets/workspace-toolbar-open.png';
-  document.getElementById('open-workspace-menu').setAttribute('aria-expanded', 'true');
-  const target = document.getElementById('select-real-workspace');
-  target.hidden = false;
-  target.focus({preventScroll:true});
-};
+const workspaceMenuButton = document.getElementById('open-workspace-menu');
+const workspaceDropdown = document.getElementById('workspace-dropdown');
+function showWorkspaceMenu(open) {
+  workspaceMenuButton.toggleAttribute('data-cue', !open);
+  workspaceMenuButton.setAttribute('aria-expanded', String(open));
+  workspaceDropdown.hidden = !open;
+  guided.querySelector('[data-screen=select] .demo-next-hint').textContent = open
+    ? 'Choose Support@Roashigh.com to enter the shared workspace.'
+    : stepHints.select;
+  if (open) document.getElementById('select-real-workspace').focus({preventScroll:true});
+}
+workspaceMenuButton.onclick = () => showWorkspaceMenu(workspaceDropdown.hidden);
+workspaceDropdown.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    showWorkspaceMenu(false);
+    workspaceMenuButton.focus();
+  }
+});
 
 const fullAppDialog = document.getElementById('full-app-dialog');
 document.getElementById('view-full-app').onclick = () => fullAppDialog.showModal();
@@ -418,33 +423,17 @@ const paymentGuidance = {
 for (const choice of document.querySelectorAll('[data-payment-choice]')) {
   choice.addEventListener('click', () => {
     for (const option of document.querySelectorAll('[data-payment-choice]')) option.setAttribute('aria-pressed', String(option === choice));
-    const info = document.getElementById('payment-demo-status');
-    info.replaceChildren();
-    info.hidden = false;
-    document.getElementById('payment-next-actions').hidden = false;
-    document.getElementById('finished-method').textContent = choice.dataset.paymentChoice;
-    const heading = document.createElement('strong');
-    heading.textContent = choice.dataset.paymentChoice;
-    const guidance = document.createElement('p');
-    guidance.textContent = paymentGuidance[choice.dataset.paymentChoice];
-    const note = document.createElement('small');
-    note.textContent = 'Demo guidance · Available methods and prompts depend on your account and region. Enter payment details only in the real payment flow.';
-    info.append(heading, guidance, note);
-    if (choice.dataset.paymentChoice === 'Debit or credit card') {
-      const link = document.createElement('a');
-      link.href = 'https://share.adpos.io/JxqN9j';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Explore Adpos virtual credit cards · Referral link ↗';
-      const preview = document.createElement('button');
-      preview.type = 'button';
-      preview.className = 'btn adpos-preview-trigger';
-      preview.textContent = 'Need a virtual credit card? Explore Adpos';
-      preview.addEventListener('click', openAdpos);
-      info.append(preview, link);
-    }
-    info.focus({preventScroll:true});
-    info.scrollIntoView({block:'nearest',behavior:'smooth'});
+    const method = choice.dataset.paymentChoice;
+    const actions = document.getElementById('payment-next-actions');
+    document.getElementById('payment-demo-status').textContent = method + ' selected';
+    document.getElementById('finished-method').textContent = method;
+    document.getElementById('payment-guidance').textContent = paymentGuidance[method];
+    document.getElementById('payment-details-label').textContent = method + ' details';
+    document.getElementById('payment-details').open = false;
+    document.getElementById('card-guide-links').hidden = method !== 'Debit or credit card';
+    actions.hidden = false;
+    document.getElementById('continue-to-campaigns').focus({preventScroll:true});
+    actions.scrollIntoView({block:'nearest', behavior:'instant'});
   });
 }
 
@@ -565,3 +554,4 @@ document.getElementById('adpos-create-card').addEventListener('click', () => {
   section.focus({preventScroll:true});
 });
 document.getElementById('explore-virtual-card').addEventListener('click',openAdpos);
+document.getElementById('card-guide-trigger').addEventListener('click',openAdpos);
