@@ -44,9 +44,9 @@ const accountPicker = document.getElementById('ad-account-picker');
 const accountList = document.getElementById('workspace-accounts');
 const accountActions = accountPicker.querySelector('.account-actions');
 const addAccountButton = document.getElementById('manage-ad-accounts');
-const keepAccountButton = document.getElementById('keep-ad-account');
+const paymentPreviewButton = guided.querySelector('.overview-next');
 const accountOverviewButton = guided.querySelector('.overview-image-hit');
-let seenAccountOptions = false;
+let accountConfirmed = false;
 const sampleAccounts = {
   primary: { name: 'Studio North · Primary', status: 'Prepared account' },
   growth: { name: 'Studio North · Growth', status: 'Created in preview' },
@@ -54,37 +54,33 @@ const sampleAccounts = {
 };
 
 function updateAccountGuidance() {
-  accountPicker.querySelector('summary').toggleAttribute('data-cue', !seenAccountOptions && !accountPicker.open);
-  addAccountButton.toggleAttribute('data-cue', !seenAccountOptions && accountPicker.open);
-  accountOverviewButton.toggleAttribute('data-cue', seenAccountOptions && !accountPicker.open);
+  accountPicker.querySelector('summary').toggleAttribute('data-cue', !accountConfirmed && !accountPicker.open);
+  accountList.querySelector('[data-account="primary"]').toggleAttribute('data-cue', !accountConfirmed && accountPicker.open);
+  accountOverviewButton.disabled = !accountConfirmed;
+  paymentPreviewButton.disabled = !accountConfirmed;
+  accountOverviewButton.toggleAttribute('data-cue', accountConfirmed && !accountPicker.open);
 }
 
 function showAccountActions(open) {
-  if (open) seenAccountOptions = true;
   accountActions.hidden = !open;
-  keepAccountButton.hidden = !open;
   addAccountButton.setAttribute('aria-expanded', String(open));
   updateAccountGuidance();
 }
 
-keepAccountButton.onclick = () => {
-  accountPicker.open = false;
-  showAccountActions(false);
-  accountOverviewButton.focus({preventScroll:true});
-};
 addAccountButton.onclick = () => showAccountActions(accountActions.hidden);
 
 function selectAdAccount(key, announce = true) {
+  accountConfirmed = announce;
   const account = sampleAccounts[key];
   document.getElementById('selected-ad-account').textContent = account.name;
   const status = document.getElementById('account-state');
   status.textContent = account.status;
   status.toggleAttribute('data-verified', key === 'primary');
   for (const button of accountList.children) {
-    button.setAttribute('aria-pressed', String(button.dataset.account === key));
+    button.setAttribute('aria-pressed', String(accountConfirmed && button.dataset.account === key));
   }
-  showAccountActions(false);
   accountPicker.open = false;
+  showAccountActions(false);
   document.getElementById('account-feedback').textContent = announce ? account.name + '. ' + account.status + '.' : '';
   if (announce) accountPicker.querySelector('summary').focus();
 }
@@ -93,7 +89,8 @@ function addAdAccountOption(key) {
   const option = document.createElement('button');
   option.type = 'button';
   option.dataset.account = key;
-  option.setAttribute('aria-label',sampleAccounts[key].name);
+  if (key === 'primary') option.dataset.pointer = 'right';
+  option.setAttribute('aria-label',sampleAccounts[key].name + ', ' + sampleAccounts[key].status);
   const name = document.createElement('strong');
   name.textContent = sampleAccounts[key].name;
   const status = document.createElement('small');
@@ -106,13 +103,11 @@ function addAdAccountOption(key) {
 }
 
 function resetAdAccountPreview() {
-  seenAccountOptions = false;
   accountList.replaceChildren();
   addAdAccountOption('primary');
   for (const action of accountActions.children) action.hidden = false;
   addAccountButton.hidden = false;
   selectAdAccount('primary', false);
-  updateAccountGuidance();
 }
 
 for (const action of accountActions.children) {

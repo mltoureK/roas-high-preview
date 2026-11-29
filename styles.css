@@ -407,9 +407,8 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .account-list-head { display: flex; align-items: center; justify-content: space-between; gap: .35rem; padding: 0 .15rem .3rem; }
 .account-list-head strong { font-size: .85rem; }
 .account-choices button { min-height: 40px; border: 0; border-radius: .25rem; background: transparent; text-align: left; color: var(--console-ink); cursor: pointer; }
-#keep-ad-account { width:100%; margin-top:.3rem; border-top:1px solid var(--console-line); color:var(--console-accent); font-weight:650; }
-#manage-ad-accounts { position:relative; padding: .3rem .72rem; border: 1px solid #acbbc8; color: var(--console-accent); font-size: .8rem; font-weight: 650; }
-#manage-ad-accounts:is(:hover,[aria-expanded="true"]) { background: #edf3f8; border-color: #537593; }
+#manage-ad-accounts { position:relative; padding: .3rem .72rem; border: 1px solid #527cbe; color: var(--console-accent); font-size: .8rem; font-weight: 650; }
+#manage-ad-accounts:is(:hover,[aria-expanded="true"]) { background: #edf3f8; border-color: #315da4; }
 #workspace-accounts { display: grid; gap: .15rem; }
 #workspace-accounts button { display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: center; width: 100%; padding: .45rem .6rem; line-height: 1.3; }
 #workspace-accounts strong, #workspace-accounts small { grid-column: 1; }
@@ -417,7 +416,7 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 #workspace-accounts small { font-size: .7rem; color: var(--console-muted); }
 #workspace-accounts button:hover, .account-actions button:hover { background: #f1f4f7; }
 #workspace-accounts button[aria-pressed="true"] { background: #e8f0f7; color: #204b70; }
-#workspace-accounts button[aria-pressed="true"]::after { content: "✓"; grid-area: 1 / 2 / 3; align-self: center; padding-left: .3rem; }
+#workspace-accounts button[aria-pressed="true"]::before { content: "✓"; grid-area: 1 / 2 / 3; align-self: center; padding-left: .3rem; }
 .account-actions { display: grid; margin: .12rem 0 .4rem; padding-block: .15rem; border-block: 1px solid var(--console-line); }
 .account-actions button { width: 100%; padding: .3rem .6rem; font-size: .8rem; font-weight: 600; }
 .account-result-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; padding: .8rem 1rem; border-top: 1px solid var(--console-line); background: #fff; }
@@ -1010,7 +1009,10 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
   transform:translateY(-75%) scaleX(-1); pointer-events:none;
   background:var(--pointer-image) right center / contain no-repeat;
 }
-#guided #workspace-accounts button[data-pointer]::after { grid-area: auto; }
+#guided #workspace-accounts [data-cue] { padding-right:3.6rem; background:#edf4ff; }
+#guided #workspace-accounts [data-cue]::after {
+  left:auto; right:.5rem; top:calc(50% - 16px); grid-area:auto;
+}
 .adpos-dialog:has(#adpos-dashboard:not([hidden])) .adpos-body > :is(a,p) { display:none; }
 
 /* Keep the screenshot and its hotspot on the same coordinate system. */
