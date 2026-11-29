@@ -7,7 +7,6 @@ const stepHints = {
   'account-overview': 'Page and phone are confirmed in this demo. Next, add a payment method.',
   'payment-location': 'Check the sample billing settings, then tap Next.',
   'payment-methods': 'Tap Debit or credit card to see how to add your own eligible card.',
-  'payment-card': 'Tap Save to try the sample card and return to Campaigns.',
   'campaign-list': 'Tap the green Create button to start a practice draft.',
   'campaign-objective': 'Tap Sales, then Continue to name your campaign.',
   'campaign-draft': 'Keep the sample campaign name or use your own, then save your demo campaign.',
@@ -27,7 +26,7 @@ const stepHints = {
   workspace: 'Press Play to launch your prepared browser profile and reach the sample Ads Manager.'
 };
 for (const panel of panels) {
-  if (['workspace', 'ads-manager', 'complete'].includes(panel.dataset.screen)) continue;
+  if (['workspace', 'ads-manager', 'payment-card', 'complete'].includes(panel.dataset.screen)) continue;
   const hint = document.createElement('p');
   hint.className = 'demo-next-hint';
   hint.textContent = stepHints[panel.dataset.screen] || 'Choose an action below to continue.';
@@ -162,7 +161,23 @@ salesChoice.onclick = () => {
   continueObjective.focus({preventScroll:true});
 };
 
+const cardPreview = guided.querySelector('[data-screen="payment-card"]');
+const cardAction = cardPreview.querySelector('.card-save-hit');
+const cardValues = cardPreview.querySelectorAll('.sample-card-fields dd');
+const cardStatus = cardPreview.querySelector('.card-fill-status');
+
+function setExampleCardFilled(filled) {
+  for (const value of cardValues) value.hidden = !filled;
+  cardAction.textContent = filled ? 'Continue to Campaigns' : 'Fill example details';
+  cardStatus.textContent = filled ? 'Example card details filled.' : '';
+}
+cardAction.onclick = () => {
+  if (cardValues[0].hidden) setExampleCardFilled(true);
+  else renderStep('campaign-list');
+};
+
 function renderStep(step) {
+  if (step === 'payment-card' && current === 'payment-methods') setExampleCardFilled(false);
   if (step === 'payment-location') paymentOrigin = current === 'page-settings' ? current : current === 'payment-methods' ? paymentOrigin : 'account-overview';
   if (step === 'workspace' && current === 'complete') {
     returning = true;
@@ -204,7 +219,7 @@ function renderStep(step) {
   for (const panel of panels) panel.hidden = panel !== active;
   const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
   active.scrollTop = 0;
-  progress.textContent = ['workspace', 'ads-manager', 'complete'].includes(step) ? '' : labels[step];
+  progress.textContent = ['workspace', 'ads-manager', 'payment-card', 'complete'].includes(step) ? '' : labels[step];
   if (step === 'campaign-objective') frameObjective();
   if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
@@ -437,9 +452,13 @@ function openScreenshot(source, title, showPlay = false) {
   const shot = source.closest('[data-expand-shot]');
   const sampleFields = shot?.querySelector('.sample-card-fields');
   if (sampleFields) {
-    const fields = sampleFields.cloneNode(true);
-    fields.classList.add('screenshot-overlay');
-    frame.append(fields);
+    const overlay = document.createElement('div');
+    overlay.className = 'screenshot-overlay card-screenshot-overlay';
+    const caption = document.createElement('span');
+    caption.className = 'card-action-caption';
+    caption.textContent = cardAction.textContent;
+    overlay.append(shot.querySelector('.example-card-label').cloneNode(true), sampleFields.cloneNode(true), caption);
+    frame.append(overlay);
   } else if (shot?.contains(accountPicker)) {
     const name = document.createElement('span');
     name.className = 'screenshot-overlay screenshot-account-name';
@@ -472,7 +491,7 @@ for (const shot of document.querySelectorAll('[data-expand-shot]')) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', fullAppDialog.id);
   button.onclick = () => openScreenshot(shot.querySelector('img'), shot.dataset.expandShot);
-  const toolbar = shot.closest('.phone-preview, .launch-result')?.querySelector('.sim-bar');
+  const toolbar = shot.closest('[data-screen]')?.querySelector('.card-demo-tools') || shot.closest('.phone-preview, .launch-result')?.querySelector('.sim-bar');
   if (toolbar) toolbar.append(button);
   else shot.before(button);
 }

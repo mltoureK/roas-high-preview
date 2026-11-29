@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=phone57">
+<link rel="stylesheet" href="styles.css?v=card58">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -353,21 +353,26 @@
               <button class="btn-subtle" type="button" data-next="complete">Finish walkthrough</button>
             </div></div></section>
           <section class="launch-card" data-screen="payment-card" hidden>
-            <div class="sim-bar"><h3 tabindex="-1">Debit or credit card</h3><small>Demo card</small></div>
+            <div class="card-demo-header">
+              <div class="card-demo-tools"><span>Payment demo</span></div>
+              <h3 tabindex="-1">Pay for Meta ads with your own card</h3>
+            </div>
             <div class="launch-content">
               <div class="payment-shot card-entry-shot" data-expand-shot="Sample debit or credit card">
-                <img class="payment-step-image" src="assets/payment-card-preview.webp" width="1190" height="1014" alt="Meta’s debit or credit card form with sample details.">
+                <img class="payment-step-image" src="assets/payment-card-preview.webp" width="1190" height="1014" alt="Debit or credit card form in Ads Manager.">
+                <h4 class="example-card-label">Example card details</h4>
                 <dl class="sample-card-fields" aria-label="Demo card details">
-                  <div><dt>Name on card</dt><dd>Alex Morgan</dd></div>
-                  <div><dt>Card number</dt><dd aria-label="Card ending in 4242">•••• •••• •••• 4242</dd></div>
-                  <div><dt>MM/YY</dt><dd>08/30</dd></div>
-                  <div><dt>CVV</dt><dd>•••</dd></div>
+                  <div><dt>Name on card</dt><dd hidden>Alex Morgan</dd></div>
+                  <div><dt>Card number</dt><dd hidden aria-label="Card ending in 4242">•••• •••• •••• 4242</dd></div>
+                  <div><dt>MM/YY</dt><dd hidden>08/30</dd></div>
+                  <div><dt>CVV</dt><dd hidden>•••</dd></div>
                 </dl>
                 <button type="button" class="card-back-hit" data-previous aria-label="Back to payment methods"></button>
                 <button type="button" class="card-close-hit" data-previous aria-label="Close card preview"></button>
-                <button type="button" class="card-save-hit" data-pointer="left" data-next="campaign-list" aria-label="Save demo card and continue to Campaigns"></button>
+                <button type="button" class="card-save-hit" data-pointer="left">Fill example details</button>
               </div>
-              <p class="card-rewards-note">Pay Meta with your own card and keep any points or cash back it earns on eligible ad spend.</p>
+              <span class="card-fill-status" role="status"></span>
+              <p class="card-rewards-note">Eligible ad spend can earn points or cash back on your card.</p>
               <details>
                 <summary>Debit or credit card details</summary>
                 <p id="card-guidance"></p>
@@ -651,6 +656,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=phone57" defer></script>
+<script src="demo.js?v=card58" defer></script>
 </body>
 </html>
