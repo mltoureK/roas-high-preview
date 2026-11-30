@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Launch Guide | ROAS HIGH</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js?v=handoff-setup" defer></script>
+</head>
+<body>
+  <header class="guide-header">
+    <div class="wrap guide-top"><a class="logo" href="../index.html">ROAS HIGH</a><span id="guide-mode">Customer walkthrough</span></div>
+  </header>
+  <main class="wrap guide">
+    <h1>First Launch Guide</h1>
+    <nav class="guide-views" aria-label="Walkthrough">
+      <a id="customer-view" href="./">Customer walkthrough</a>
+      <a id="handoff-view" href="?view=handoff">Handoff setup</a>
+    </nav>
+    <div class="guide-layout">
+      <nav id="customer-sections" class="guide-nav" aria-label="Guide sections">
+        <button type="button" data-step="0">Account setup</button>
+        <button type="button" data-step="3">Verify phone</button>
+        <button type="button" data-step="5">Find your Page</button>
+        <button type="button" data-step="8">Campaign draft</button>
+      </nav>
+      <nav id="handoff-sections" class="guide-nav" aria-label="Handoff sections" hidden>
+        <button type="button" data-step="0">Portfolio and ad account</button>
+        <button type="button" data-step="3">Create and confirm the Page</button>
+        <button type="button" data-step="6">Verify customer access</button>
+      </nav>
+      <section class="guide-panel" aria-labelledby="step-title">
+        <div class="launch-progress"><span id="progress-text"></span><progress id="progress" max="10" value="1" aria-label="Guide progress"></progress></div>
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p id="instruction"></p>
+        <figure id="screen">
+          <img id="reference" alt="">
+          <button type="button" id="hotspot"></button>
+        </figure>
+        <div id="help-actions" hidden>
+          <button type="button" id="help" class="guide-link">Can’t find or edit your Page?</button>
+        </div>
+        <div class="guide-controls">
+          <button type="button" id="back">Back</button>
+          <button type="button" id="next">Next</button>
+        </div>
+      </section>
+    </div>
+    <noscript>This walkthrough requires JavaScript.</noscript>
+  </main>
+</body>
+</html>
