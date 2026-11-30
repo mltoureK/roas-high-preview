@@ -6,7 +6,7 @@
   <title>First Launch Guide | ROAS HIGH</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="guide.css">
-  <script src="guide.js?v=handoff-setup" defer></script>
+  <script src="guide.js?v=tracking-setup" defer></script>
 </head>
 <body>
   <header class="guide-header">
@@ -17,6 +17,7 @@
     <nav class="guide-views" aria-label="Walkthrough">
       <a id="customer-view" href="./">Customer walkthrough</a>
       <a id="handoff-view" href="?view=handoff">Handoff setup</a>
+      <a id="tracking-view" href="?view=tracking">Tracking setup</a>
     </nav>
     <div class="guide-layout">
       <nav id="customer-sections" class="guide-nav" aria-label="Guide sections">
@@ -30,14 +31,30 @@
         <button type="button" data-step="3">Create and confirm the Page</button>
         <button type="button" data-step="6">Verify customer access</button>
       </nav>
+      <nav id="tracking-sections" class="guide-nav" aria-label="Tracking sections" hidden>
+        <button type="button" data-step="0">Open Events Manager</button>
+        <button type="button" data-step="1">Connect your data</button>
+        <button type="button" data-step="4">Find the dataset ID</button>
+        <button type="button" data-step="5">Return to WordPress</button>
+      </nav>
       <section class="guide-panel" aria-labelledby="step-title">
         <div class="launch-progress"><span id="progress-text"></span><progress id="progress" max="10" value="1" aria-label="Guide progress"></progress></div>
         <h2 id="step-title" tabindex="-1"></h2>
         <p id="instruction"></p>
+        <div id="events-actions" hidden>
+          <label for="events-address">Events Manager address</label>
+          <div class="guide-copy-row">
+            <input id="events-address" type="url" readonly value="https://eventsmanager.facebook.com/events_manager2/" spellcheck="false" aria-describedby="copy-result">
+            <button type="button" id="copy-events">Copy address</button>
+          </div>
+          <p id="copy-result" role="status" aria-live="polite"></p>
+        </div>
+        <button type="button" id="existing-dataset" class="guide-link" hidden>I already have a dataset →</button>
         <figure id="screen">
           <img id="reference" alt="">
           <button type="button" id="hotspot"></button>
         </figure>
+        <a id="open-screenshot" class="guide-link" href="#" target="_blank" rel="noopener" hidden>View full screenshot ↗</a>
         <div id="help-actions" hidden>
           <button type="button" id="help" class="guide-link">Can’t find or edit your Page?</button>
         </div>
@@ -45,6 +62,7 @@
           <button type="button" id="back">Back</button>
           <button type="button" id="next">Next</button>
         </div>
+        <a id="continue-tracking" class="guide-next-phase" href="?view=tracking" hidden>Next: set up website tracking →</a>
       </section>
     </div>
     <noscript>This walkthrough requires JavaScript.</noscript>

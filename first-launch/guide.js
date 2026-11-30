@@ -105,8 +105,46 @@ const handoffSteps = [
   }
 ];
 
-const handoffMode = new URLSearchParams(window.location.search).get("view") === "handoff";
-const steps = handoffMode ? handoffSteps : customerSteps;
+const trackingSteps = [
+  {
+    section: 0, title: "Open Events Manager",
+    copy: "Copy this address and paste it into your assigned Multilogin profile. Keep WordPress open in your other tab.",
+    action: "I’ve opened Events Manager"
+  },
+  {
+    section: 1, title: "Connect your first dataset",
+    copy: "Check the business selected at the upper right. For a new account with no dataset, click Connect data at the upper left in Meta. If your intended dataset already exists, use the shortcut below.",
+    image: "assets/tracking-events-manager.png", alt: "Events Manager Overview with Connect data at the upper left",
+    action: "Next: choose Web", point: [13.3, 10.4]
+  },
+  {
+    section: 1, title: "Choose Web",
+    copy: "Select Web, then click Next in Meta. If asked for a dataset name, use your business name. Website purchases use this Web setup path.",
+    image: "assets/tracking-choose-web.png", alt: "Connect a new data source dialog with Web as the first option",
+    action: "Next: Conversions API", point: [29.4, 25.7]
+  },
+  {
+    section: 1, title: "Choose Conversions API",
+    copy: "On Connect your web data, select the lower option: Set up Conversions API. Then click Next in Meta. Follow the manual setup prompts until your dataset is available.",
+    image: "assets/tracking-choose-capi.png", alt: "Connect your web data dialog with Set up Conversions API below the Meta Pixel option",
+    action: "Next: find the dataset ID", point: [71.1, 69.9]
+  },
+  {
+    section: 2, title: "Copy your dataset ID",
+    copy: "In Events Manager, open Datasets, select the dataset for your business, then open Settings. Copy the numeric Dataset ID. Use the same dataset for browser and server events.",
+    action: "I’ve copied the ID"
+  },
+  {
+    section: 3, title: "Continue in WordPress",
+    copy: "Paste the ID into Meta dataset ID in the Purchase tracking plugin. Get the Conversions API access token from that same dataset’s Settings and paste it directly into WordPress. Save the connection, then follow the plugin’s test Purchase step before enabling live sending.",
+    action: "Restart tracking guide"
+  }
+];
+
+const mode = new URLSearchParams(window.location.search).get("view");
+const handoffMode = mode === "handoff";
+const trackingMode = mode === "tracking";
+const steps = trackingMode ? trackingSteps : handoffMode ? handoffSteps : customerSteps;
 
 const pageHelp = {
   section: 2, title: "Can’t find or edit your included Page?",
@@ -115,13 +153,15 @@ const pageHelp = {
 };
 
 const get = (id) => document.getElementById(id);
-get("customer-sections").hidden = handoffMode;
+get("customer-sections").hidden = handoffMode || trackingMode;
 get("handoff-sections").hidden = !handoffMode;
-get("guide-mode").textContent = handoffMode ? "Handoff setup" : "Customer walkthrough";
-get(handoffMode ? "handoff-view" : "customer-view").setAttribute("aria-current", "page");
-const nav = [...get(handoffMode ? "handoff-sections" : "customer-sections").querySelectorAll("[data-step]")];
+get("tracking-sections").hidden = !trackingMode;
+get("guide-mode").textContent = trackingMode ? "Phase 2 · Website tracking" : handoffMode ? "Handoff setup" : "Customer walkthrough";
+get(trackingMode ? "tracking-view" : handoffMode ? "handoff-view" : "customer-view").setAttribute("aria-current", "page");
+const nav = [...get(trackingMode ? "tracking-sections" : handoffMode ? "handoff-sections" : "customer-sections").querySelectorAll("[data-step]")];
 let current = 0;
 let showingPageHelp = false;
+let trackingTrail = [];
 
 function render(focusTitle = true) {
   const step = showingPageHelp ? pageHelp : steps[current];
@@ -130,6 +170,11 @@ function render(focusTitle = true) {
   get("progress").value = current + 1;
   get("step-title").textContent = step.title;
   get("instruction").textContent = step.copy;
+  get("events-actions").hidden = !trackingMode || current !== 0;
+  get("existing-dataset").hidden = !trackingMode || current !== 1;
+  get("open-screenshot").hidden = !trackingMode || !step.image;
+  if (trackingMode && step.image) get("open-screenshot").href = step.image;
+  get("continue-tracking").hidden = trackingMode || showingPageHelp || current !== steps.length - 1;
   get("screen").hidden = !step.image;
   get("hotspot").hidden = !step.point;
   if (step.image) {
@@ -141,7 +186,7 @@ function render(focusTitle = true) {
     get("hotspot").setAttribute("aria-label", step.action);
     get("hotspot").title = step.action;
   }
-  get("help-actions").hidden = handoffMode || showingPageHelp || step.section !== 2;
+  get("help-actions").hidden = handoffMode || trackingMode || showingPageHelp || step.section !== 2;
   get("back").disabled = current === 0 && !showingPageHelp;
   get("next").textContent = step.action;
   nav.forEach((button, index) => {
@@ -152,7 +197,11 @@ function render(focusTitle = true) {
 }
 
 function advance() {
-  if (!showingPageHelp) current = (current + 1) % steps.length;
+  if (!showingPageHelp) {
+    if (trackingMode) trackingTrail.push(current);
+    current = (current + 1) % steps.length;
+    if (trackingMode && current === 0) trackingTrail = [];
+  }
   showingPageHelp = false;
   render();
 }
@@ -160,7 +209,7 @@ function advance() {
 get("next").addEventListener("click", advance);
 get("hotspot").addEventListener("click", advance);
 get("back").addEventListener("click", () => {
-  if (!showingPageHelp) current = Math.max(0, current - 1);
+  if (!showingPageHelp) current = trackingMode && trackingTrail.length ? trackingTrail.pop() : Math.max(0, current - 1);
   showingPageHelp = false;
   render();
 });
@@ -169,8 +218,25 @@ get("help").addEventListener("click", () => {
   render();
 });
 nav.forEach((button) => button.addEventListener("click", () => {
+  if (trackingMode && Number(button.dataset.step) !== current) trackingTrail.push(current);
   current = Number(button.dataset.step);
   showingPageHelp = false;
   render();
 }));
+get("existing-dataset").addEventListener("click", () => {
+  trackingTrail.push(current);
+  current = 4;
+  render();
+});
+get("copy-events").addEventListener("click", async () => {
+  const address = get("events-address");
+  try {
+    await navigator.clipboard.writeText(address.value);
+    get("copy-result").textContent = "Copied. Paste it inside your Multilogin profile.";
+  } catch {
+    address.focus();
+    address.select();
+    get("copy-result").textContent = "Address selected. Use your device’s Copy command.";
+  }
+});
 render(false);
