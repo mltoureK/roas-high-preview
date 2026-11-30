@@ -175,6 +175,7 @@ function render(focusTitle = true) {
   get("open-screenshot").hidden = !trackingMode || !step.image;
   if (trackingMode && step.image) get("open-screenshot").href = step.image;
   get("continue-tracking").hidden = trackingMode || showingPageHelp || current !== steps.length - 1;
+  get("next").hidden = !get("continue-tracking").hidden;
   get("screen").hidden = !step.image;
   get("hotspot").hidden = !step.point;
   if (step.image) {
