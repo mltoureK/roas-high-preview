@@ -1265,7 +1265,7 @@ details.handoff-checklist summary::after { color:#a9caff; }
   #demo { --studio-edge: 0px; }
   #demo .stage { border-inline:0; }
   #demo .profile-capture { width:100%; height:clamp(160px,28svh,230px); aspect-ratio:auto; }
-  .profile-canvas { width:1487px; left:calc(3rem - 400px); top:50%; transform:translateY(-24.35%); }
+  .profile-canvas { width:1487px; left:calc(3rem - 380px); top:50%; transform:translateY(-24.35%); }
   #demo .profile-canvas .play-guide-arrow { width:clamp(65px,18vw,95px); }
   .profile-actions { flex-direction:column; align-items:stretch; gap:.4rem; }
   .invitation-prompt svg { transform:translateY(5px) rotate(18deg); }
