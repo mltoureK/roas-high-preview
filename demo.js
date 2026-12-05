@@ -371,11 +371,36 @@ form.addEventListener('submit', (event) => {
 
 const spendSlider = document.getElementById('compare-spend');
 const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
-spendSlider.addEventListener('input', () => {
+const comparePlan = document.getElementById('compare-plan');
+const rewardSelect = document.getElementById('reward-rate');
+
+function updateSpendComparison() {
   const spend = spendSlider.valueAsNumber;
+  const competitorFee = spend * 0.06;
+  const subscription = Number(document.getElementById(`${comparePlan.value}-monthly`).dataset.fee);
+  const savings = competitorFee - subscription;
+  const rewardRate = Number(rewardSelect.value);
+  const reward = spend * rewardRate;
+
   document.getElementById('spend-value').value = dollars.format(spend);
-  document.getElementById('percent-cost').textContent = dollars.format(spend * 0.06);
-});
+  spendSlider.setAttribute('aria-valuetext', dollars.format(spend));
+  document.getElementById('competitor-fee').textContent = `${dollars.format(competitorFee)}/mo wasted`;
+  const savingsOutput = document.getElementById('net-savings');
+  savingsOutput.value = savings >= 0
+    ? `You save ${dollars.format(savings)}/mo even after your subscription`
+    : `Your subscription costs ${dollars.format(-savings)}/mo more than the example fee`;
+  savingsOutput.classList.toggle('higher-cost', savings < 0);
+  const earnsPoints = rewardRate >= 1;
+  document.getElementById('reward-offset').hidden = earnsPoints;
+  document.getElementById('reward-billing').hidden = earnsPoints;
+  document.getElementById('uncovered-fee').textContent = dollars.format(Math.max(0, subscription - reward));
+  document.getElementById('reward-value').value = earnsPoints
+    ? reward.toLocaleString('en-US') + ' points' : dollars.format(reward) + ' cash back';
+}
+spendSlider.addEventListener('input', updateSpendComparison);
+comparePlan.addEventListener('change', updateSpendComparison);
+rewardSelect.addEventListener('change', updateSpendComparison);
+updateSpendComparison();
 
 document.getElementById('try-sample-login').onclick = () => {
   document.getElementById('sample-login-email').textContent = 'you@example.com';
