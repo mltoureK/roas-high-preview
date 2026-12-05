@@ -593,7 +593,7 @@ dialog::backdrop{background:rgba(18,21,24,.62);backdrop-filter:blur(3px)}
 .access-plan .rate{color:#152b62;margin:.5rem 0}
 .access-plan .rate strong{font:normal clamp(2.8rem,5vw,4rem) Georgia,serif;letter-spacing:-.06em}
 .access-plan .btn,.access-plan .btn-ghost{margin-top:.75rem}
-.scale-plan{border:2px solid #1a47d8;background:white}
+.featured-plan{border:2px solid #1a47d8;background:white}
 .access-terms{font-size:.9rem}
 .access-details{margin:.8rem 0;font-size:.9rem}.access-details summary{cursor:pointer;font-weight:600}
 .managed-plans small{display:block;color:#344567;font-size:.8rem}

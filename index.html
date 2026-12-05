@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=mobile-demo-crop">
+<link rel="stylesheet" href="styles.css?v=three-pricing-tiers">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -492,7 +492,8 @@
           <label for="compare-plan">ROAS HIGH subscription</label>
           <select id="compare-plan">
             <option value="solo">Solo</option>
-            <option value="scale-partner">Scale Partner</option>
+            <option value="growth-partner">Growth Partner</option>
+            <option value="enterprise">Enterprise</option>
           </select>
           <output class="net-savings" id="net-savings" for="compare-spend compare-plan">You save $801/mo even after your subscription</output>
           <small>Example assumes a 6% competitor top-up fee and monthly top-ups equal to ad spend.</small>
@@ -517,32 +518,51 @@
       </div>
       <div class="managed-plans" aria-label="Managed access plans">
         <article class="access-plan">
-          <h4>Solo</h4><p class="rate"><strong id="solo-monthly" data-fee="999">$999</strong> / month</p>
+          <h4>Solo</h4>
+          <p class="rate"><strong id="solo-monthly" data-fee="999">$999</strong> / month</p>
           <p>$0 setup · <strong>$999 due today</strong></p>
           <ul class="plan-features" role="list">
-            <li>0% ad spend and top-up fees</li>
-            <li>1 verified US Business Manager, aged Page, and 2 warmed ad accounts</li>
+            <li>0% top-up fees. Pay Meta directly.</li>
+            <li>1 verified US Meta Business Manager, 1 ad account, and 1 aged US Page</li>
+            <li>1 dedicated US 5G modem with a static session</li>
             <li>Your own Meta Pixel, native Dataset, and Conversions API (CAPI)</li>
-            <li>1 dedicated US 5G mobile IP and Multilogin seat</li>
-            <li>Up to 2 free replacements per month</li>
+            <li>Pre-warmed US profile and a first 72-hour scaling guide</li>
+            <li>Up to 2 free replacements per month with 24-hour turnaround and 1 starter seat</li>
           </ul>
           <button type="button" class="btn-ghost" data-plan="Solo">Choose Solo</button>
         </article>
-        <article class="access-plan scale-plan">
-          <div class="plan-heading"><h4>Scale Partner</h4><span class="plan-badge">Most Popular</span></div>
-          <p class="rate"><strong id="scale-partner-monthly" data-fee="1999">$1,999</strong> / month</p>
+        <article class="access-plan featured-plan">
+          <div class="plan-heading"><h4>Growth Partner</h4><span class="plan-badge">Most Popular</span></div>
+          <p class="rate"><strong id="growth-partner-monthly" data-fee="1999">$1,999</strong> / month</p>
           <p>$0 setup · <strong>$1,999 due today</strong></p>
           <ul class="plan-features" role="list">
-            <li>Everything in Solo, with 2 verified US Business Managers, 2 aged Pages, and 4 warmed ad accounts</li>
+            <li>0% top-up fees</li>
+            <li>2 isolated US Meta Business Managers, 2 ad accounts total, and 2 aged US Pages</li>
             <li>2 dedicated US 5G modems to run both Business Managers at once</li>
-            <li>Landing Page Compliance Shield with pre-launch URL audits</li>
-            <li>1 live standby Business Manager in your workspace</li>
-            <li>Unlimited same-day replacements and priority chat</li>
+            <li>Your own Pixel with separate Datasets and CAPI for each Business Manager</li>
+            <li>1 live standby Business Manager and pre-launch URL audits</li>
+            <li>Unlimited same-day replacements with under 2-hour priority turnaround</li>
+            <li>2 team seats and a Slack or Telegram support channel</li>
           </ul>
-          <button type="button" class="btn" data-plan="Scale Partner">Choose Scale Partner</button>
+          <button type="button" class="btn" data-plan="Growth Partner">Choose Growth Partner</button>
+        </article>
+        <article class="access-plan">
+          <div class="plan-heading"><h4>Enterprise</h4><span class="plan-badge">White-glove</span></div>
+          <p class="rate"><strong id="enterprise-monthly" data-fee="4999">$4,999</strong> / month</p>
+          <p>$0 setup · <strong>$4,999 due today</strong></p>
+          <ul class="plan-features" role="list">
+            <li>0% top-up fees with unlimited multi-channel spend</li>
+            <li>3 isolated US Meta Business Managers and 1 US workspace for TikTok and Google</li>
+            <li>4 dedicated US 5G modems with no IP overlap across channels</li>
+            <li>Native pixel and data ownership across platforms</li>
+            <li>2 live standby Business Managers, compliance reviews, and custom landing page setup</li>
+            <li>Unlimited priority replacements with under 1-hour turnaround</li>
+            <li>Unlimited team seats and a dedicated support channel</li>
+          </ul>
+          <button type="button" class="btn-ghost" data-plan="Enterprise">Choose Enterprise</button>
         </article>
         <p class="access-terms">Monthly billing. Ad spend is separate.</p>
-        <details class="access-details"><summary>Billing and asset access</summary><p>Monthly fees recur at the plan rate. Both plans include $0 setup. Customer-owned business assets remain yours. Workspace and proxy access require an active subscription. Your written agreement identifies asset ownership, permissions and cancellation terms.</p></details>
+        <details class="access-details"><summary>Billing and asset access</summary><p>Monthly fees recur at the plan rate. All plans include $0 setup. Customer-owned business assets remain yours. Workspace and proxy access require an active subscription. Your written agreement identifies asset ownership, permissions and cancellation terms.</p></details>
         <small>USD, before tax. Confirmed in your written quote.</small>
         <section class="plan-add-ons" aria-labelledby="add-ons-title">
           <h4 id="add-ons-title">Optional add-ons</h4>
@@ -568,7 +588,7 @@
           <p><strong>You</strong>Which profile do I open?</p><p><strong>ROAS HIGH</strong>Open the Studio North folder. Press ▶ beside the profile named in your handoff email.</p></details></div>
       <ol class="buy-reasons" start="5" aria-label="Reasons 5 through 7">
         <li><strong>Your business assets stay yours</strong><span>Workspace and proxy access follow your subscription.</span></li>
-        <li><strong>Room to grow</strong><span>Solo includes two ad accounts. Scale Partner includes four.</span></li>
+        <li><strong>Room to grow</strong><span>Growth Partner adds a second Meta Business Manager. Enterprise adds TikTok and Google.</span></li>
         <li><strong>Direct written support</strong><span>Email or WhatsApp. No call to book.</span></li>
       </ol>
     </section>
