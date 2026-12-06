@@ -44,19 +44,10 @@ function labelFeature(feature) {
   return featureLabels.find(([pattern]) => pattern.test(feature))?.[1] || 'Included';
 }
 
-const scenes = {
-  Solo: {
-    key: 'solo', summary: 'One prepared Meta workspace.',
-    mobile: 'studio-laptop-600', desktop: 'studio-laptop-1100'
-  },
-  'Growth Partner': {
-    key: 'growth', summary: 'Two isolated Meta workspaces.',
-    mobile: 'glass-growth-640', desktop: 'glass-growth-1200'
-  },
-  Enterprise: {
-    key: 'enterprise', summary: 'Workspaces for Meta, TikTok and Google.',
-    mobile: 'glass-enterprise-640', desktop: 'glass-enterprise-1200'
-  }
+const planSummaries = {
+  Solo: 'One prepared Meta workspace.',
+  'Growth Partner': 'Two isolated Meta workspaces.',
+  Enterprise: 'Workspaces for Meta, TikTok and Google.'
 };
 
 function initialSelection(plans) {
@@ -67,14 +58,9 @@ function initialSelection(plans) {
   return plans.findIndex(plan => plan.name === aliases[window.location.hash]);
 }
 
-// Measure slide starts inside the rail. Scrolling this element keeps the page at its current height.
-function slideStart(rail, index) {
-  const origin = rail.getBoundingClientRect().left + rail.clientLeft;
-  return rail.scrollLeft + rail.children[index].getBoundingClientRect().left - origin;
-}
-
+// Each plan occupies one rail width. Moving the rail preserves the page position.
 function scrollSlide(rail, index, behavior) {
-  const left = slideStart(rail, index);
+  const left = rail.clientWidth * index;
   if (typeof rail.scrollTo === 'function') rail.scrollTo({left, behavior});
   else rail.scrollLeft = left;
 }
@@ -104,19 +90,11 @@ function StudioPricing({offer, section, source}) {
     const rail = railRef.current;
     if (!rail?.clientWidth) return;
     if (scrollTarget.current !== null) {
-      const remaining = Math.abs(slideStart(rail, scrollTarget.current) - rail.scrollLeft);
+      const remaining = Math.abs(rail.clientWidth * scrollTarget.current - rail.scrollLeft);
       if (remaining > 1) return;
       scrollTarget.current = null;
     }
-    let nearest = 0;
-    let distance = Infinity;
-    for (let i = 0; i < rail.children.length; i++) {
-      const delta = Math.abs(slideStart(rail, i) - rail.scrollLeft);
-      if (delta < distance) {
-        nearest = i;
-        distance = delta;
-      }
-    }
+    const nearest = Math.max(0, Math.min(plans.length - 1, Math.round(rail.scrollLeft / rail.clientWidth)));
     select(nearest);
   }
 
@@ -179,24 +157,31 @@ function StudioPricing({offer, section, source}) {
       </nav>
       <div className="glass-rail" id="glass-plan-rail" ref={railRef} onScroll={syncFromRail}
         onPointerDown={useNativeScroll} onWheel={useNativeScroll}>
-        {plans.map((item, i) => {
-          const scene = scenes[item.name];
-          return <section key={item.name} className={`glass-slide glass-${scene.key}`} role="tabpanel"
-            id={`glass-panel-${i}`} aria-labelledby={`glass-tab-${i}`} aria-hidden={i !== selected} inert={i !== selected}>
-            <picture className="glass-backdrop">
-              <source media="(min-width: 700px)" srcSet={`assets/${scene.desktop}.webp`} />
-              <img src={`assets/${scene.mobile}.webp`} alt="" loading="lazy" decoding="async" />
+        <div className="glass-track" style={{'--plan-count': plans.length}}>
+          <div className="glass-landscape" aria-hidden="true">
+            <picture className="glass-laptop">
+              <source media="(min-width: 760px)" srcSet="assets/studio-laptop-1100.webp" />
+              <img src="assets/studio-laptop-600.webp" alt="" loading="lazy" decoding="async" />
             </picture>
-            <div className="glass-pane">
-              <h3 className="glass-name">{item.name}</h3>
-              <p className="glass-summary">{scene.summary}{item.badge && <> <span className="glass-badge">{item.badge}</span></>}</p>
-              <p className="glass-rate"><strong>{item.price}</strong><span>USD / month</span></p>
-              <p className="glass-invoice">{item.invoice}</p>
-              <p className="glass-fine">Before tax. Ad spend is separate.</p>
-              <button className="glass-cta" type="button" onClick={() => item.button.click()}>Get My Workspace</button>
-            </div>
-          </section>;
-        })}
+            <picture className="glass-room">
+              <source media="(min-width: 760px)" srcSet="assets/workspace-panorama-2172.webp" />
+              <img src="assets/workspace-panorama-1600.webp" alt="" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          {plans.map((item, i) => (
+            <section key={item.name} className="glass-slide" role="tabpanel"
+              id={`glass-panel-${i}`} aria-labelledby={`glass-tab-${i}`} aria-hidden={i !== selected} inert={i !== selected}>
+              <div className="glass-pane">
+                <h3 className="glass-name">{item.name}</h3>
+                <p className="glass-summary">{planSummaries[item.name]}{item.badge && <> <span className="glass-badge">{item.badge}</span></>}</p>
+                <p className="glass-rate"><strong>{item.price}</strong><span>USD / month</span></p>
+                <p className="glass-invoice">{item.invoice}</p>
+                <p className="glass-fine">Before tax. Ad spend is separate.</p>
+                <button className="glass-cta" type="button" onClick={() => item.button.click()}>Get My Workspace</button>
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
     <div className="glass-details">
@@ -224,5 +209,5 @@ const section = mount?.closest('#plans');
 const source = section?.querySelector('.managed-plans');
 if (mount && source) {
   const offer = readOffer(source);
-  if (offer.plans.length && offer.plans.every(plan => scenes[plan.name])) createRoot(mount).render(<StudioPricing offer={offer} section={section} source={source} />);
+  if (offer.plans.length && offer.plans.every(plan => planSummaries[plan.name])) createRoot(mount).render(<StudioPricing offer={offer} section={section} source={source} />);
 }
