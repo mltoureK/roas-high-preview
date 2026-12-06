@@ -3,10 +3,6 @@ const guided = document.getElementById('guided');
 const panels = [...guided.querySelectorAll('[data-screen]')];
 
 const stepHints = {
-  'page-settings': 'Choose a Page setup path to see the steps and who completes them.',
-  'account-overview': 'Page and phone are confirmed in this demo. Next, add a payment method.',
-  'payment-location': 'Check the sample billing settings, then tap Next.',
-  'payment-methods': 'Tap Debit or credit card to see how to add your own eligible card.',
   'campaign-list': 'Tap the green Create button to start a practice draft.',
   'campaign-objective': 'Tap Sales, then Continue to name your campaign.',
   'campaign-draft': 'Keep the sample campaign name or use your own, then save your demo campaign.',
@@ -23,10 +19,10 @@ const stepHints = {
   help: 'Next, return to setup when you are ready.',
   'browser-tab': 'Tap Browser to see your desktop profiles.',
   folder: 'Open Studio North to find your prepared profile.',
-  workspace: 'Press Play to launch your prepared browser profile and reach the sample Ads Manager.'
+  workspace: 'Press Play to launch your prepared browser profile and open Campaigns.'
 };
 for (const panel of panels) {
-  if (['workspace', 'ads-manager', 'payment-card', 'complete'].includes(panel.dataset.screen)) continue;
+  if (['workspace', 'payment-tab', 'payment-card', 'complete'].includes(panel.dataset.screen)) continue;
   const hint = document.createElement('p');
   hint.className = 'demo-next-hint';
   hint.textContent = stepHints[panel.dataset.screen] || 'Choose an action below to continue.';
@@ -36,88 +32,39 @@ for (const panel of panels) {
 const progress = document.getElementById('tour-position');
 let returning = true;
 let current = 'workspace';
-let campaignOrigin = 'payment-methods';
-let paymentOrigin = 'account-overview';
-
+let billingReturn = 'workspace';
 const accountPicker = document.getElementById('ad-account-picker');
-const accountList = document.getElementById('workspace-accounts');
+const accountOptions = [...accountPicker.querySelectorAll('[data-account]')];
 const accountActions = accountPicker.querySelector('.account-actions');
 const addAccountButton = document.getElementById('manage-ad-accounts');
-const paymentPreviewButton = guided.querySelector('.overview-next');
-const accountOverviewButton = guided.querySelector('.overview-image-hit');
-let accountConfirmed = false;
-const sampleAccounts = {
-  primary: { name: 'Studio North · Primary', status: 'Prepared account' },
-  growth: { name: 'Studio North · Growth', status: 'Created in preview' },
-  retail: { name: 'Studio North · Retail', status: 'Added in preview' }
-};
-
-function updateAccountGuidance() {
-  accountPicker.querySelector('summary').toggleAttribute('data-cue', !accountConfirmed && !accountPicker.open);
-  accountList.querySelector('[data-account="primary"]').toggleAttribute('data-cue', !accountConfirmed && accountPicker.open);
-  accountOverviewButton.disabled = !accountConfirmed;
-  paymentPreviewButton.disabled = !accountConfirmed;
-  accountOverviewButton.toggleAttribute('data-cue', accountConfirmed && !accountPicker.open);
-}
+const selectedAdAccount = document.getElementById('selected-ad-account');
 
 function showAccountActions(open) {
   accountActions.hidden = !open;
   addAccountButton.setAttribute('aria-expanded', String(open));
-  updateAccountGuidance();
 }
 
 addAccountButton.onclick = () => showAccountActions(accountActions.hidden);
 
-function selectAdAccount(key, announce = true) {
-  accountConfirmed = announce;
-  const account = sampleAccounts[key];
-  document.getElementById('selected-ad-account').textContent = account.name;
-  const status = document.getElementById('account-state');
-  status.textContent = account.status;
-  status.toggleAttribute('data-verified', key === 'primary');
-  for (const button of accountList.children) {
-    button.setAttribute('aria-pressed', String(accountConfirmed && button.dataset.account === key));
+function selectAdAccount(option, announce = true) {
+  selectedAdAccount.textContent = option.dataset.account;
+  for (const button of accountOptions) {
+    button.setAttribute('aria-pressed', String(button === option));
   }
   accountPicker.open = false;
   showAccountActions(false);
-  document.getElementById('account-feedback').textContent = announce ? account.name + '. ' + account.status + '.' : '';
+  document.getElementById('account-feedback').textContent = announce ? selectedAdAccount.textContent + ' selected.' : '';
   if (announce) accountPicker.querySelector('summary').focus();
 }
 
-function addAdAccountOption(key) {
-  const option = document.createElement('button');
-  option.type = 'button';
-  option.dataset.account = key;
-  if (key === 'primary') option.dataset.pointer = 'right';
-  option.setAttribute('aria-label',sampleAccounts[key].name + ', ' + sampleAccounts[key].status);
-  const name = document.createElement('strong');
-  name.textContent = sampleAccounts[key].name;
-  const status = document.createElement('small');
-  status.textContent = sampleAccounts[key].status;
-  option.append(name, status);
-  option.onclick = () => selectAdAccount(key);
-  accountList.append(option);
-  const count = accountList.childElementCount;
-  document.getElementById('portfolio-count').textContent = count + (count === 1 ? ' ad account' : ' ad accounts');
-}
-
 function resetAdAccountPreview() {
-  accountList.replaceChildren();
-  addAdAccountOption('primary');
-  for (const action of accountActions.children) action.hidden = false;
-  addAccountButton.hidden = false;
-  selectAdAccount('primary', false);
+  selectAdAccount(accountOptions.find(option => option.dataset.account === 'Studio North · Primary'), false);
 }
 
-for (const action of accountActions.children) {
-  action.onclick = () => {
-    const key = action.dataset.addAccount;
-    addAdAccountOption(key);
-    action.hidden = true;
-    addAccountButton.hidden = !accountActions.querySelector('button:not([hidden])');
-    selectAdAccount(key);
-  };
+for (const option of accountOptions) {
+  option.onclick = () => selectAdAccount(option);
 }
+
 accountPicker.addEventListener('keydown', event => {
   if (event.key === 'Escape' && accountPicker.open) {
     if (accountActions.hidden) {
@@ -130,7 +77,6 @@ accountPicker.addEventListener('keydown', event => {
   }
 });
 accountPicker.addEventListener('toggle', () => {
-  updateAccountGuidance();
   if (!accountPicker.open) showAccountActions(false);
 });
 document.addEventListener('click', event => {
@@ -140,7 +86,7 @@ document.addEventListener('click', event => {
 const salesChoice = document.getElementById('choose-sales');
 const continueObjective = document.getElementById('objective-continue');
 const campaignName = document.getElementById('campaign-name');
-let completionOrigin = 'payment-methods';
+
 
 function selectSales(selected) {
   const panel = salesChoice.closest('[data-screen]');
@@ -168,58 +114,41 @@ const cardStatus = cardPreview.querySelector('.card-fill-status');
 
 function setExampleCardFilled(filled) {
   for (const value of cardValues) value.hidden = !filled;
-  cardAction.textContent = filled ? 'Continue to Campaigns' : 'Fill example details';
+  cardAction.textContent = filled ? (billingReturn === 'complete' ? 'Back to saved draft' : 'Finish billing preview') : 'Fill example details';
   cardStatus.textContent = filled ? 'Example card details filled.' : '';
 }
 cardAction.onclick = () => {
   if (cardValues[0].hidden) setExampleCardFilled(true);
-  else renderStep('campaign-list');
+  else renderStep(billingReturn);
 };
 
 function renderStep(step) {
-  if (step === 'payment-card' && current === 'payment-methods') setExampleCardFilled(false);
-  if (step === 'payment-location') paymentOrigin = current === 'page-settings' ? current : current === 'payment-methods' ? paymentOrigin : 'account-overview';
-  if (step === 'workspace' && current === 'complete') {
-    returning = true;
-    document.getElementById('payment-next-actions').hidden = true;
-    document.getElementById('payment-details').open = false;
-    for (const choice of guided.querySelectorAll('[data-payment-choice]')) choice.setAttribute('aria-pressed', 'false');
-    document.getElementById('page-path-notes').hidden = true;
-    for (const path of guided.querySelectorAll('[data-page-path]')) path.setAttribute('aria-expanded', 'false');
+  if (step === 'payment-tab' && current !== 'payment-card') {
+    billingReturn = current === 'complete' ? 'complete' : 'workspace';
   }
-  if (step === 'campaign-list' && (current === 'payment-methods' || current === 'payment-card')) {
-    campaignOrigin = current;
-    const selected = guided.querySelector('[data-payment-choice][aria-pressed="true"]');
-    document.getElementById('confirmed-method').textContent = selected.dataset.paymentChoice + ' · Demo only';
-  }
+  if (step === 'campaign-list' && current === 'workspace') resetAdAccountPreview();
+  if (step === 'payment-card' && current === 'payment-tab') setExampleCardFilled(false);
+  if (step === 'workspace' && current === 'complete') returning = true;
   if (step === 'campaign-objective' && current === 'campaign-list') {
     selectSales(false);
     campaignName.value = campaignName.defaultValue;
   }
   if (step === 'complete') {
-    completionOrigin = current;
-    const savedCampaign = current === 'campaign-draft';
-    document.getElementById('ending-status-text').textContent = savedCampaign ? 'Demo campaign saved' : 'Payment preview complete';
-    const draftName = campaignName.value.trim() || campaignName.defaultValue;
-    document.getElementById('campaign-structure').hidden = !savedCampaign;
-    document.getElementById('structure-campaign-name').textContent = savedCampaign ? draftName : '';
-    const paymentTitle = document.getElementById('finished-payment');
-    paymentTitle.hidden = savedCampaign;
-    paymentTitle.textContent = savedCampaign ? '' : guided.querySelector('[data-payment-choice][aria-pressed="true"]').dataset.paymentChoice;
-    document.getElementById('ending-description').textContent = savedCampaign
-      ? 'You created a Sales draft in this demo. In Ads Manager, you’d set your audience, budget and ad before publishing.'
-      : 'You tried this payment method in the demo. In your workspace, you can add your own payment method in Ads Manager.';
+    document.getElementById('ending-account').textContent = 'Sample ad account · ' + selectedAdAccount.textContent;
+    document.getElementById('ending-status-text').textContent = 'Demo campaign saved';
+    document.getElementById('campaign-structure').hidden = false;
+    document.getElementById('structure-campaign-name').textContent = campaignName.value.trim() || campaignName.defaultValue;
+    document.getElementById('ending-description').textContent = 'You created a Sales draft in this demo. In Ads Manager, you’d set your audience, budget and ad before publishing.';
   }
-  if (step === 'ads-manager' && current !== 'account-overview') resetAdAccountPreview();
   current = step;
   const inTour = step !== 'workspace' || !returning;
   guided.classList.toggle('tour-active', inTour);
   document.getElementById('guide-foot').hidden = !inTour;
   const active = panels.find(panel => panel.dataset.screen === step);
   for (const panel of panels) panel.hidden = panel !== active;
-  const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-location': 'Billing settings', 'payment-methods': 'Choose a method', 'payment-card': 'Card preview', 'page-settings': 'Page setup', 'account-overview': 'Account setup', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
+  const labels = { inbox: 'Invitation', join: 'Invitation', verify: 'Your account', downloadapp: 'One-time setup', appinstalled: 'One-time setup', signup: 'Your account', signin: 'Your account', select: 'Your workspace', setup: 'One-time setup', installed: 'One-time setup', help: 'Help', 'browser-tab': 'Find your profile', folder: 'Find your profile', workspace: 'Ready to launch', 'payment-card': 'Card preview', 'campaign-list': 'Campaign · 1 of 3', 'campaign-objective': 'Campaign · 2 of 3', 'campaign-draft': 'Campaign · 3 of 3', complete: 'Finish' };
   active.scrollTop = 0;
-  progress.textContent = ['workspace', 'ads-manager', 'payment-card', 'complete'].includes(step) ? '' : labels[step];
+  progress.textContent = ['workspace', 'payment-tab', 'payment-card', 'complete'].includes(step) ? '' : labels[step];
   if (step === 'campaign-objective') frameObjective();
   if (step === 'select') showWorkspaceMenu(false);
   if (step === 'signup') resetSignup();
@@ -231,7 +160,7 @@ function renderStep(step) {
     document.getElementById('try-sample-login').hidden = false;
   }
   const heading = active.querySelector('h2, h3');
-  const focusTarget = step === 'complete' && completionOrigin === 'campaign-draft' ? document.getElementById('finished-campaign') : heading;
+  const focusTarget = step === 'complete' ? document.getElementById('finished-campaign') : heading;
   focusTarget.focus({preventScroll:true});
   guided.scrollIntoView({block:'start',behavior:'instant'});
 }
@@ -250,16 +179,12 @@ for (const button of guided.querySelectorAll('[data-next]')) {
   button.onclick = () => renderStep(button.dataset.next);
 }
 function goBackOneStep() {
-  if (current === 'payment-methods') return renderStep('payment-location');
-  if (current === 'complete') return renderStep(completionOrigin);
+  if (current === 'complete') return renderStep('campaign-draft');
   if (current === 'campaign-draft') return renderStep('campaign-objective');
   if (current === 'campaign-objective') return renderStep('campaign-list');
-  if (current === 'campaign-list') return renderStep(campaignOrigin);
-  if (current === 'payment-card') return renderStep('payment-methods');
-  if (current === 'payment-location') return renderStep(paymentOrigin);
-  if (current === 'page-settings') return renderStep('account-overview');
-  if (current === 'account-overview') return renderStep('ads-manager');
-  if (current === 'ads-manager') return renderStep('workspace');
+  if (current === 'campaign-list') return renderStep('workspace');
+  if (current === 'payment-card') return renderStep('payment-tab');
+  if (current === 'payment-tab') return renderStep(billingReturn);
   if (current === 'workspace') return returning ? openPath(true) : renderStep('folder');
   if (current === 'folder') return renderStep('browser-tab');
   if (current === 'browser-tab') return renderStep('select');
@@ -312,7 +237,11 @@ document.getElementById('signup-terms').onchange = updateSignup;
 function openDemoLink() {
   if (location.hash === '#campaigns') {
     returning = true;
-    renderStep('ads-manager');
+    resetAdAccountPreview();
+    renderStep('campaign-list');
+  } else if (location.hash === '#payment') {
+    returning = true;
+    renderStep('payment-tab');
   } else if (location.hash === '#browser-profiles') {
     returning = false;
     renderStep('browser-tab');
@@ -368,39 +297,6 @@ form.addEventListener('submit', (event) => {
   resultBox.textContent = `Preview complete (${channel.value} · ${planInput.value}). Nothing was sent or saved.`;
   resultBox.hidden = false;
 });
-
-const spendSlider = document.getElementById('compare-spend');
-const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
-const comparePlan = document.getElementById('compare-plan');
-const rewardSelect = document.getElementById('reward-rate');
-
-function updateSpendComparison() {
-  const spend = spendSlider.valueAsNumber;
-  const competitorFee = spend * 0.06;
-  const subscription = Number(document.getElementById(`${comparePlan.value}-monthly`).dataset.fee);
-  const savings = competitorFee - subscription;
-  const rewardRate = Number(rewardSelect.value);
-  const reward = spend * rewardRate;
-
-  document.getElementById('spend-value').value = dollars.format(spend);
-  spendSlider.setAttribute('aria-valuetext', dollars.format(spend));
-  document.getElementById('competitor-fee').textContent = `${dollars.format(competitorFee)}/mo wasted`;
-  const savingsOutput = document.getElementById('net-savings');
-  savingsOutput.value = savings >= 0
-    ? `You save ${dollars.format(savings)}/mo even after your subscription`
-    : `Your subscription costs ${dollars.format(-savings)}/mo more than the example fee`;
-  savingsOutput.classList.toggle('higher-cost', savings < 0);
-  const earnsPoints = rewardRate >= 1;
-  document.getElementById('reward-offset').hidden = earnsPoints;
-  document.getElementById('reward-billing').hidden = earnsPoints;
-  document.getElementById('uncovered-fee').textContent = dollars.format(Math.max(0, subscription - reward));
-  document.getElementById('reward-value').value = earnsPoints
-    ? reward.toLocaleString('en-US') + ' points' : dollars.format(reward) + ' cash back';
-}
-spendSlider.addEventListener('input', updateSpendComparison);
-comparePlan.addEventListener('change', updateSpendComparison);
-rewardSelect.addEventListener('change', updateSpendComparison);
-updateSpendComparison();
 
 document.getElementById('try-sample-login').onclick = () => {
   document.getElementById('sample-login-email').textContent = 'you@example.com';
@@ -487,7 +383,7 @@ function openScreenshot(source, title, showPlay = false) {
   } else if (shot?.contains(accountPicker)) {
     const name = document.createElement('span');
     name.className = 'screenshot-overlay screenshot-account-name';
-    name.textContent = document.getElementById('selected-ad-account').textContent;
+    name.textContent = selectedAdAccount.textContent;
     frame.append(name);
   } else if (shot?.contains(campaignName)) {
     const name = document.createElement('span');
@@ -528,66 +424,7 @@ fullAppDialog.addEventListener('click', event => {
 });
 
 
-const paymentGuidance = {
-  'Debit or credit card': 'Have your cardholder name, card number, expiry date, security code and billing address ready. If your card or its linked account has a payment restriction, check the issue with the issuer or Meta before connecting it. For a dedicated advertising card, we recommend considering Adpos, which provides virtual credit cards for ad payments. Review its eligibility, fees and funding terms before signing up.',
-  'PayPal': 'Connect PayPal, then choose how to fund your ads. An eligible bank account or card linked in your PayPal Wallet can supply the money. Check the funding source and payment permission before approving the connection. Tip: link and verify your preferred bank in PayPal first.',
-  'Online banking': 'Pay from your bank through the banking option offered in Meta. Choose your supported bank and follow the connection or verification steps shown. Availability and processing times depend on your account and region. Tip: check the bank name, debit authorization and timing before confirming.',
-  'Stablecoin (USDC)': 'Got USDC? When this option appears in your account, follow Meta’s payment partner to top up your ad balance. The partner converts the payment and Meta credits the balance. Availability varies by account and region. Tip: match the USDC network, destination and amount shown by the provider, and review the fees before sending.'
-};
-for (const choice of document.querySelectorAll('[data-payment-choice]')) {
-  choice.addEventListener('click', () => {
-    for (const option of document.querySelectorAll('[data-payment-choice]')) option.setAttribute('aria-pressed', String(option === choice));
-    const method = choice.dataset.paymentChoice;
-    const actions = document.getElementById('payment-next-actions');
-    document.getElementById('payment-demo-status').textContent = method + ' selected';
-    document.getElementById('payment-guidance').textContent = paymentGuidance[method];
-    document.getElementById('payment-details-label').textContent = method + ' details';
-    document.getElementById('payment-details').open = false;
-    if (method === 'Debit or credit card') {
-      actions.hidden = true;
-      document.getElementById('card-guidance').textContent = paymentGuidance[method];
-      return renderStep('payment-card');
-    }
-    actions.hidden = false;
-    document.getElementById('continue-to-campaigns').focus({preventScroll:true});
-    actions.scrollIntoView({block:'nearest', behavior:'instant'});
-  });
-}
-
-const pagePathNotes = {
-  create: {
-    title: 'Starting fresh',
-    steps: ['Create a Page using your business name, category and details.', 'Review the Page and complete any setup prompts Meta displays.', 'Grant the advertising access needed for the workspace, then select the Page when creating an ad.'],
-    tip: 'Creating a Page gives your business its public identity on Facebook. Your business keeps ownership.'
-  },
-  access: {
-    title: 'Already have a business Page?',
-    steps: ['Choose Request shared access, then find the Page by its name or URL.', 'Review the permissions needed to advertise and send the access request.', 'Someone with full control of the Page reviews and approves the request. Check that access is active before using the Page for ads.'],
-    tip: 'Shared access lets another business work with the Page while its owner keeps ownership. A pending request still needs approval.'
-  }
-};
-for (const button of document.querySelectorAll('[data-page-path]')) {
-  button.addEventListener('click', () => {
-    const content = pagePathNotes[button.dataset.pagePath];
-    const notes = document.getElementById('page-path-notes');
-    notes.replaceChildren();
-    const title = document.createElement('strong');
-    title.textContent = content.title;
-    const steps = document.createElement('ol');
-    for (const text of content.steps) {
-      const item = document.createElement('li');
-      item.textContent = text;
-      steps.append(item);
-    }
-    const tip = document.createElement('p');
-    tip.textContent = content.tip;
-    notes.append(title, steps, tip);
-    notes.hidden = false;
-    for (const option of document.querySelectorAll('[data-page-path]')) option.setAttribute('aria-expanded', String(option === button));
-    notes.focus({preventScroll:true});
-    notes.scrollIntoView({block:'nearest'});
-  });
-}
+document.getElementById('card-guidance').textContent = 'Have your cardholder name, card number, expiry date, security code and billing address ready. If your card or its linked account has a payment restriction, check the issue with the issuer or Meta before connecting it. For a dedicated advertising card, we recommend considering Adpos, which provides virtual credit cards for ad payments. Review its eligibility, fees and funding terms before signing up.';
 
 const adposDialog = document.getElementById('adpos-dialog');
 document.getElementById('close-adpos').addEventListener('click', () => adposDialog.close());
@@ -670,5 +507,4 @@ document.getElementById('adpos-create-card').addEventListener('click', () => {
   document.getElementById('adpos-create-preview').hidden = false;
   section.focus({preventScroll:true});
 });
-document.getElementById('explore-virtual-card').addEventListener('click',openAdpos);
 document.getElementById('card-guide-trigger').addEventListener('click',openAdpos);

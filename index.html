@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
-<link rel="stylesheet" href="styles.css?v=three-pricing-tiers">
+<link rel="stylesheet" href="styles.css?v=draft-first-billing">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -244,7 +244,7 @@
               <div class="profile-capture">
                 <div class="profile-canvas">
                   <img src="assets/multilogin-approved-name.png?v=2" width="1610" height="978" alt="Studio North’s prepared browser profile in Multilogin" fetchpriority="high">
-                  <svg viewBox="0 0 240 160" class="play-guide-arrow" aria-hidden="true"><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#0066ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="profile-play" aria-label="Play: open the Studio North sample workspace" data-next="ads-manager"></button>
+                  <svg viewBox="0 0 240 160" class="play-guide-arrow" aria-hidden="true"><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 140 C145 145 65 80 12 12 M46 22 L12 12 L14 46" fill="none" stroke="#0066ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="profile-play" aria-label="Play: open the Studio North sample workspace" data-next="campaign-list"></button>
                 </div>
                 <button type="button" class="full-app-trigger" id="view-full-app" aria-haspopup="dialog" aria-controls="full-app-dialog"><span>View full screen ⛶</span></button>
               </div>
@@ -254,7 +254,7 @@
                   <li>Multilogin workspace ready. Hit Play</li>
                   <li>Dedicated US mobile proxy set up</li>
                   <li>Verified Meta BM + aged US Page</li>
-                  <li>Warmed ad accounts (0% top-up fees)</li>
+                  <li>Warmed ad accounts (0% spend fees)</li>
                   <li>Own your Pixel, Dataset &amp; CAPI</li>
                   <li>Identity &amp; security cleared (0 restrictions)</li>
                 </ul>
@@ -266,91 +266,28 @@
             </div>
           </section>
 
-          <section class="launch-card launch-result" data-screen="ads-manager" hidden>
-            <div class="sim-bar"><h3 tabindex="-1">Facebook Ads Manager</h3></div>
+          <section class="launch-card" data-screen="payment-tab" hidden>
+            <div class="card-demo-tools"><h3 tabindex="-1">Preview Meta billing</h3></div>
             <div class="launch-content">
-              <div class="campaign-photo empty-campaign-demo" data-expand-shot="Ads Manager">
-                <div class="photo-viewport">
-                  <div class="ads-manager-canvas">
-                    <img src="assets/ads-empty-campaigns.png?v=7" width="2768" height="1414" alt="Empty Campaigns screen prompting you to finish setup in Account Overview.">
-                    <button type="button" class="overview-image-hit" data-pointer="above" data-next="account-overview" aria-label="Go to Account Overview from screenshot"></button>
-                  </div>
-                  <div class="ads-account-toolbar">
-                    <details id="ad-account-picker" class="account-picker">
-                      <summary data-pointer="left">
-                        <span class="account-selection"><small class="stage-reader-title">Ad account</small><strong id="selected-ad-account">Studio North · Primary</strong></span>
-                      </summary>
-                      <div class="account-choices">
-                        <div class="portfolio-pane">
-                          <small>Business portfolios</small>
-                          <div class="portfolio-name"><span class="account-initials" aria-hidden="true">SN</span><span class="portfolio-info"><strong>Studio North</strong><small id="portfolio-count">1 ad account</small></span></div>
-                        </div>
-                        <div class="portfolio-accounts">
-                          <div class="account-list-head"><strong>Ad accounts</strong><button type="button" id="manage-ad-accounts" aria-label="Add ad account" aria-expanded="false" aria-controls="account-actions"><span aria-hidden="true">+</span> Add</button></div>
-                          <div class="account-actions" id="account-actions" role="group" aria-label="Add an ad account" hidden>
-                            <button type="button" data-add-account="growth">Create a new ad account</button>
-                            <button type="button" data-add-account="retail">Add an existing ad account</button>
-                          </div>
-                          <div id="workspace-accounts" role="group" aria-label="Studio North ad accounts"></div>
-                        </div>
-                      </div>
-                    </details>
+              <div class="payment-shot billing-tab-shot" data-expand-shot="Add payment information">
+                <img class="payment-step-image" src="assets/billing-card-selected.webp" width="1200" height="986" alt="Add payment information. Sample country: United States. Currency: US dollars. Debit or credit card is selected.">
+                <div class="billing-mobile">
+                  <h4>Add payment information</h4>
+                  <dl class="billing-region">
+                    <div><dt>Country/region</dt><dd>United States of America</dd></div>
+                    <div><dt>Currency</dt><dd>US Dollars</dd></div>
+                  </dl>
+                  <div class="billing-option">
+                    <span>Payment method</span>
+                    <strong>Debit or credit card <span aria-label="Selected">✓</span></strong>
+                    <div class="billing-brands" aria-label="Visa, Mastercard, American Express and more"></div>
                   </div>
                 </div>
-              </div>
-
-              <span id="account-feedback" class="stage-reader-title" role="status"></span>
-              <div class="account-result-footer">
-                <div class="account-context"><span id="account-state" class="account-state" data-verified>Prepared account</span></div>
-                <button type="button" class="btn overview-next" data-next="account-overview">Preview payment setup →</button>
+                <button type="button" class="billing-close" data-previous aria-label="Close payment tab">×</button>
+                <button type="button" class="billing-next" data-pointer="left" data-next="payment-card">Next</button>
               </div>
             </div>
           </section>
-          <section class="launch-card" data-screen="page-settings" hidden>
-            <div class="sim-bar"><h3 tabindex="-1">Connect your Facebook Page</h3><small>Guided example</small></div>
-            <div class="launch-content">
-              <p>In your business portfolio, open Settings → Accounts → Pages → Add. Choose the path that fits your business.</p>
-              <div class="page-paths">
-                <button type="button" data-page-path="create" aria-expanded="false" aria-controls="page-path-notes"><span aria-hidden="true">↗</span> Create a Facebook Page</button>
-                <button type="button" data-page-path="access" aria-expanded="false" aria-controls="page-path-notes"><span aria-hidden="true">↗</span> Request shared access</button>
-              </div>
-              <div id="page-path-notes" class="payment-info-box" hidden tabindex="-1"></div>
-              <p class="signup-demo-note">Guided example · Complete the actual setup in Meta. Your business keeps ownership of its Page.</p>
-              <button type="button" class="btn" data-next="payment-location">Continue to payment preview →</button>
-            </div>
-          </section>
-          <section class="launch-card" data-screen="account-overview" hidden>
-            <div class="sim-bar"><h3 tabindex="-1">Account Overview</h3><small>Setup preview</small></div>
-            <div class="launch-content">
-              <p>Studio North already has a confirmed Page and phone. In your own account, review any checks still open.</p>
-              <div class="overview-capture" data-expand-shot="Account overview"><img class="account-overview-image" src="assets/ads-account-overview.png?v=10" width="2050" height="1252" alt="Studio North sample account with Page and phone confirmed."><button class="payment-image-hit" data-pointer="right" type="button" data-next="payment-location" aria-label="Add payment method from screenshot"></button></div>
-              <p><button type="button" class="btn-subtle" data-next="page-settings">Need to connect a Page?</button></p>
-              <button class="btn" type="button" data-next="payment-location">Add payment method →</button>
-            </div>
-          </section>
-          <section class="launch-card phone-preview" data-screen="payment-location" hidden>
-            <div class="sim-bar"><h3 tabindex="-1">Billing settings</h3></div>
-            <div class="launch-content">
-              <div class="payment-shot location-shot" data-expand-shot="Payment location">
-                <div class="billing-pan"><img class="payment-step-image" src="assets/payment-location.png" width="1214" height="1056" alt="Sample billing settings in Ads Manager showing the US location, US dollars and time zone."></div>
-                <button type="button" class="payment-close-hit" data-previous aria-label="Close payment settings and go back one step"></button>
-                <button type="button" class="location-next-hit" data-pointer="left" data-next="payment-methods" aria-label="Next on payment screenshot"><span aria-hidden="true">Next</span></button>
-              </div>
-            </div>
-          </section>
-          <section class="launch-card phone-preview" data-screen="payment-methods" hidden><div class="sim-bar"><h3 tabindex="-1">Choose a payment method</h3><small>Payment preview</small></div><div class="launch-content"><div class="payment-shot-scroll" data-expand-shot="Payment methods"><div class="payment-shot methods-shot"><img class="payment-step-image" src="assets/payment-methods.png" width="1214" height="1056" alt="Meta’s Add payment information screen. Choose a payment method below."><button type="button" class="payment-close-hit" data-previous aria-label="Close payment methods and go back one step"></button><button type="button" class="payment-row-hit payment-row-0" data-payment-choice="Debit or credit card" aria-label="Debit or credit card" aria-pressed="false"><span aria-hidden="true" class="payment-choice-arrow"></span></button><button type="button" class="payment-row-hit payment-row-1" data-payment-choice="PayPal" aria-label="PayPal" aria-pressed="false"></button><button type="button" class="payment-row-hit payment-row-2" data-payment-choice="Online banking" aria-label="Online banking" aria-pressed="false"></button><button type="button" class="payment-row-hit payment-row-3" data-payment-choice="Stablecoin (USDC)" aria-label="Stablecoin (USDC)" aria-pressed="false"></button></div></div><button type="button" class="btn-subtle" id="explore-virtual-card">Explore USA virtual credit cards →</button><div id="payment-next-actions" hidden>
-              <div class="payment-selection">
-                <span id="payment-demo-status" role="status"></span>
-                <button id="continue-to-campaigns" class="btn" type="button" data-next="campaign-list">Confirm payment details &amp; continue to Campaigns →</button>
-              </div>
-              <details id="payment-details">
-                <summary id="payment-details-label">Payment method details</summary>
-                <p id="payment-guidance"></p>
-                <small>Available methods depend on your account and region. Enter payment details only in Meta.</small>
-
-              </details>
-              <button class="btn-subtle" type="button" data-next="complete">Finish walkthrough</button>
-            </div></div></section>
           <section class="launch-card" data-screen="payment-card" hidden>
             <div class="card-demo-header">
               <div class="card-demo-tools"><span>Payment demo</span></div>
@@ -366,12 +303,12 @@
                   <div><dt>MM/YY</dt><dd hidden>08/30</dd></div>
                   <div><dt>CVV</dt><dd hidden>•••</dd></div>
                 </dl>
-                <button type="button" class="card-back-hit" data-previous aria-label="Back to payment methods"></button>
+                <button type="button" class="card-back-hit" data-previous aria-label="Back to payment tab"></button>
                 <button type="button" class="card-close-hit" data-previous aria-label="Close card preview"></button>
                 <button type="button" class="card-save-hit" data-pointer="left">Fill example details</button>
               </div>
               <span class="card-fill-status" role="status"></span>
-              <p class="card-rewards-note">Eligible ad spend can earn points or cash back on your card.</p>
+              <p class="card-rewards-note">Demo only. Before you publish a real ad, add your own card directly in Meta.</p>
               <details>
                 <summary>Debit or credit card details</summary>
                 <p id="card-guidance"></p>
@@ -383,12 +320,45 @@
             </div>
           </section>
           <section class="launch-card" data-screen="campaign-list" hidden>
-            <div class="sim-bar"><h3 tabindex="-1" aria-describedby="campaign-payment-confirmation">Start a practice campaign</h3><small>Campaigns</small></div>
+            <div class="sim-bar"><h3 tabindex="-1">Start a practice campaign</h3><small>Campaigns</small></div>
             <div class="launch-content">
-              <div class="campaign-payment-confirmation" id="campaign-payment-confirmation">
-                <span class="payment-check" aria-hidden="true">✓</span>
-                <div><strong>Payment method confirmed</strong><span id="confirmed-method"></span></div>
+              <div class="campaign-account-bar">
+                <details id="ad-account-picker" class="account-picker">
+                  <summary>
+                    <span class="account-selection"><small class="stage-reader-title">Ad account</small><strong id="selected-ad-account">Studio North · Primary</strong></span>
+                  </summary>
+                  <div class="account-choices">
+                    <div class="demo-account-menu-header">Select an ad account <small>Demo accounts</small></div>
+                    <div class="portfolio-pane">
+                      <small>Business portfolios</small>
+                      <div class="portfolio-name"><span class="account-initials" aria-hidden="true">SN</span><span class="portfolio-info"><strong>Studio North</strong><small>1 ad account</small></span></div>
+                      <small>Other assets</small>
+                      <div class="demo-account-options" role="group" aria-label="Other ad accounts">
+                        <button type="button" data-account="Northline Ads" aria-pressed="false">
+                          <span class="demo-account-icon" aria-hidden="true"></span>
+                          <span class="demo-account-details"><strong>Northline Ads</strong><small>Ad account ID: 100000000000102</small></span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="portfolio-accounts">
+                      <div class="account-list-head"><strong>Ad accounts</strong><button type="button" id="manage-ad-accounts" aria-label="Add ad account" aria-expanded="false" aria-controls="account-actions"><span aria-hidden="true">+</span> Add</button></div>
+                      <div class="account-actions" id="account-actions" role="group" aria-label="Add an ad account" hidden>
+                        <p class="account-limit-notice" role="status">This new business portfolio has reached its ad account limit. Meta may allow you to create or add more accounts after several weeks of following its policies.</p>
+                        <button type="button" disabled>Create a new ad account</button>
+                        <button type="button" disabled>Add an existing ad account</button>
+                        <button type="button" disabled>Request access to an ad account</button>
+                      </div>
+                      <div class="demo-account-options" role="group" aria-label="Studio North ad accounts">
+                        <button type="button" data-account="Studio North · Primary" aria-pressed="true">
+                          <span class="demo-account-icon" aria-hidden="true"></span>
+                          <span class="demo-account-details"><strong>Studio North · Primary</strong><small>Ad account ID: 100000000000101</small></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </details>
               </div>
+              <span id="account-feedback" class="stage-reader-title" role="status"></span>
               <div class="campaign-shot campaign-toolbar" data-expand-shot="Campaigns">
                 <img src="assets/campaign-toolbar.webp" width="800" height="315" alt="Ads Manager’s Campaigns tab with Create in the toolbar.">
                 <button type="button" class="campaign-hit" data-next="campaign-objective" data-pointer="right" aria-label="Create a practice campaign"><span aria-hidden="true">+ Create</span></button>
@@ -420,11 +390,11 @@
           </section>
           <section class="launch-card" data-screen="complete" hidden>
             <div class="tour-ending">
-              <div class="ending-mast"><span>Sample ad account · Studio North</span><span class="ending-mark" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="ending-mast"><span id="ending-account">Sample ad account · Studio North</span><span class="ending-mark" aria-hidden="true"><i></i><i></i><i></i></span></div>
               <div class="ending-layout">
                 <div>
                   <p class="ending-status"><span aria-hidden="true">✓</span> <strong id="ending-status-text"></strong></p>
-                  <h3 id="finished-payment" tabindex="-1" hidden></h3>
+
                 </div>
                 <ul id="campaign-structure" aria-label="Campaign structure" hidden>
                   <li>
@@ -448,6 +418,7 @@
               </div>
               <div class="ending-footer">
                 <a class="btn" href="#plans">See plans →</a>
+                <button type="button" class="ending-replay" data-next="payment-tab">Preview Meta billing</button>
                 <button type="button" class="ending-replay" data-next="workspace">Replay from Play ↻</button>
               </div>
             </div>
@@ -480,46 +451,11 @@
 
     </section>
     <section class="reason-group pricing-stage" id="plans" aria-labelledby="pricing-heading">
-      <div class="stage-lead">
-        <h3 id="pricing-heading">Your monthly cost</h3>
-        <section id="monthly-spend" class="spend-compare" aria-label="Monthly spend comparison">
-          <label class="spend-label" for="compare-spend">Monthly ad spend <output id="spend-value" for="compare-spend" aria-live="off">$30,000</output></label>
-          <input id="compare-spend" type="range" min="5000" max="100000" step="1000" value="30000">
-          <dl class="fee-comparison">
-            <div><dt>Competitor Top-Up Fee (6%)</dt><dd id="competitor-fee">$1,800/mo wasted</dd></div>
-            <div><dt>ROAS HIGH Fee (0%)</dt><dd>$0/mo</dd></div>
-          </dl>
-          <label for="compare-plan">ROAS HIGH subscription</label>
-          <select id="compare-plan">
-            <option value="solo">Solo</option>
-            <option value="growth-partner">Growth Partner</option>
-            <option value="enterprise">Enterprise</option>
-          </select>
-          <output class="net-savings" id="net-savings" for="compare-spend compare-plan">You save $801/mo even after your subscription</output>
-          <small>Example assumes a 6% competitor top-up fee and monthly top-ups equal to ad spend.</small>
-          <details class="spend-rewards">
-            <summary>What your own card could earn</summary>
-            <label for="reward-rate">Example card rate</label>
-            <select id="reward-rate">
-              <option value="0">No rewards</option>
-              <option value="0.01">1% cash back</option>
-              <option value="0.015">1.5% cash back</option>
-              <option value="0.02" selected>2% cash back</option>
-              <option value="1">1 point per dollar</option>
-              <option value="2">2 points per dollar</option>
-              <option value="3">3 points per dollar</option>
-            </select>
-            <p><output id="reward-value" for="compare-spend reward-rate">$600 cash back</output> per month</p>
-            <p class="reward-offset" id="reward-offset"><span>Subscription after cash back</span><strong id="uncovered-fee">$399</strong></p>
-            <small id="reward-billing">Eligible cash back comes from your card issuer.</small>
-            <small>Assumes all spend qualifies at this rate. Your issuer’s terms and caps apply.</small>
-          </details>
-        </section>
-      </div>
+      <h3 id="pricing-heading">Plans</h3>
       <div class="managed-plans" aria-label="Managed access plans">
         <article class="access-plan">
           <h4>Solo</h4>
-          <p class="rate"><strong id="solo-monthly" data-fee="999">$999</strong> / month</p>
+          <p class="rate"><strong>$999</strong> / month</p>
           <p>$0 setup · <strong>$999 due today</strong></p>
           <ul class="plan-features" role="list">
             <li>0% top-up fees. Pay Meta directly.</li>
@@ -533,7 +469,7 @@
         </article>
         <article class="access-plan featured-plan">
           <div class="plan-heading"><h4>Growth Partner</h4><span class="plan-badge">Most Popular</span></div>
-          <p class="rate"><strong id="growth-partner-monthly" data-fee="1999">$1,999</strong> / month</p>
+          <p class="rate"><strong>$1,999</strong> / month</p>
           <p>$0 setup · <strong>$1,999 due today</strong></p>
           <ul class="plan-features" role="list">
             <li>0% top-up fees</li>
@@ -548,7 +484,7 @@
         </article>
         <article class="access-plan">
           <div class="plan-heading"><h4>Enterprise</h4><span class="plan-badge">White-glove</span></div>
-          <p class="rate"><strong id="enterprise-monthly" data-fee="4999">$4,999</strong> / month</p>
+          <p class="rate"><strong>$4,999</strong> / month</p>
           <p>$0 setup · <strong>$4,999 due today</strong></p>
           <ul class="plan-features" role="list">
             <li>0% top-up fees with unlimited multi-channel spend</li>
@@ -644,7 +580,7 @@
           </details>
           <details>
             <summary>What happens before I pay?</summary>
-            <p>You should receive confirmation of availability, pricing, billing, setup timing, and access conditions in writing before making a payment.</p>
+            <p>We’ll confirm availability, pricing, billing, setup timing, and access terms in writing before you pay ROAS HIGH. You pay Meta directly for ad spend using your own payment method.</p>
           </details>
           <details>
             <summary>How do I get back into my workspace?</summary>
@@ -712,6 +648,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=solo-scale-pricing" defer></script>
+<script src="demo.js?v=draft-first-billing" defer></script>
 </body>
 </html>
