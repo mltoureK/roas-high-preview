@@ -1,4 +1,5 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
+import {flushSync} from 'react-dom';
 import {createRoot} from 'react-dom/client';
 
 // The same HTML supplies the no-JavaScript offer and the interactive plan picker.
@@ -68,53 +69,60 @@ function scrollSlide(rail, index, behavior) {
 function StudioPricing({offer, section, source}) {
   const plans = offer.plans;
   const [selected, setSelected] = useState(() => Math.max(0, initialSelection(plans)));
-  const indexRef = useRef(selected);
-  const scrollTarget = useRef(null);
+  const [destination, setDestination] = useState(null);
+  const navigationIndex = destination ?? selected;
+  const resizeIndex = useRef(navigationIndex);
   const railRef = useRef(null);
   const tabsRef = useRef(null);
   const plan = plans[selected];
 
-  function select(index) {
-    indexRef.current = index;
-    setSelected(index);
-  }
-
-  function choose(index) {
-    select(index);
-    scrollTarget.current = index;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollSlide(railRef.current, index, reduced ? 'instant' : 'smooth');
-  }
-
-  function syncFromRail() {
+  // Tabs, details and desktop artwork follow the displayed position, including mid-swipe.
+  function syncFromRail(scrollEvent) {
     const rail = railRef.current;
     if (!rail?.clientWidth) return;
-    if (scrollTarget.current !== null) {
-      const remaining = Math.abs(rail.clientWidth * scrollTarget.current - rail.scrollLeft);
-      if (remaining > 1) return;
-      scrollTarget.current = null;
+    const last = plans.length - 1;
+    const position = Math.max(0, Math.min(last, rail.scrollLeft / rail.clientWidth));
+    if (window.matchMedia('(min-width: 760px)').matches) {
+      section.style.setProperty('--desktop-desk-pan', (last ? position / last * 100 : 0) + '%');
     }
-    const nearest = Math.max(0, Math.min(plans.length - 1, Math.round(rail.scrollLeft / rail.clientWidth)));
-    select(nearest);
+    const nearest = Math.round(position);
+    if (scrollEvent && nearest !== selected) {
+      // Paint the new tab and details in the same frame the next panel becomes dominant.
+      flushSync(() => setSelected(nearest));
+    } else {
+      setSelected(nearest);
+    }
+    setDestination(current =>
+      current !== null && Math.abs(current * rail.clientWidth - rail.scrollLeft) <= 1 ? null : current
+    );
   }
 
-  function useNativeScroll() {
-    scrollTarget.current = null;
+  // Keep the requested destination only for chained navigation and resizing while moving.
+  function choose(index) {
+    setDestination(index);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollSlide(railRef.current, index, reduced ? 'instant' : 'smooth');
+    syncFromRail();
   }
+
+  useLayoutEffect(() => {
+    resizeIndex.current = navigationIndex;
+  }, [navigationIndex]);
 
   useLayoutEffect(() => {
     source.hidden = true;
     section.classList.add('studio-ready');
     const rail = railRef.current;
-    scrollSlide(rail, indexRef.current, 'instant');
+    scrollSlide(rail, resizeIndex.current, 'instant');
+    syncFromRail();
     if (initialSelection(plans) >= 0) section.scrollIntoView({behavior: 'instant'});
 
     let width = rail.clientWidth;
     function resizeRail() {
       if (width === rail.clientWidth) return;
       width = rail.clientWidth;
-      scrollTarget.current = indexRef.current;
-      scrollSlide(rail, indexRef.current, 'instant');
+      scrollSlide(rail, resizeIndex.current, 'instant');
+      syncFromRail();
     }
     const observer = window.ResizeObserver ? new ResizeObserver(resizeRail) : null;
     observer?.observe(rail);
@@ -145,7 +153,7 @@ function StudioPricing({offer, section, source}) {
     <div className="glass-stage">
       <nav className="glass-nav" aria-label="Choose a workspace">
         <button type="button" className="glass-prev" aria-label="Previous plan" aria-controls="glass-plan-rail"
-          disabled={selected === 0} onClick={() => choose(selected - 1)}>←</button>
+          disabled={navigationIndex === 0} onClick={() => choose(navigationIndex - 1)}>←</button>
         <div className="glass-tabs" ref={tabsRef} role="tablist" aria-label="Workspace plans">
           {plans.map((item, i) => <button type="button" role="tab" className="glass-tab" key={item.name}
             id={`glass-tab-${i}`} aria-selected={i === selected} aria-controls={`glass-panel-${i}`}
@@ -153,10 +161,10 @@ function StudioPricing({offer, section, source}) {
             onKeyDown={event => moveTab(event, i)}>{item.name}</button>)}
         </div>
         <button type="button" className="glass-next" aria-label="Next plan" aria-controls="glass-plan-rail"
-          disabled={selected === plans.length - 1} onClick={() => choose(selected + 1)}>→</button>
+          disabled={navigationIndex === plans.length - 1} onClick={() => choose(navigationIndex + 1)}>→</button>
       </nav>
       <div className="glass-rail" id="glass-plan-rail" ref={railRef} onScroll={syncFromRail}
-        onPointerDown={useNativeScroll} onWheel={useNativeScroll}>
+        onPointerDown={() => setDestination(null)} onWheel={() => setDestination(null)}>
         <div className="glass-track" style={{'--plan-count': plans.length}}>
           <div className="glass-landscape" aria-hidden="true">
             <picture className="glass-laptop">

@@ -633,25 +633,6 @@
 </dialog>
 
 <script src="demo.js?v=studio-support" defer></script>
-<script src="studio-pricing.bundle.js?v=workspace-panorama" defer></script>
-<script>
-  // On a wide display the photograph occupies the left side of the stage.
-  // The native carousel still drives its exact position throughout the swipe.
-  const previewWide = matchMedia('(min-width: 760px)');
-  function positionDesktopDesk(rail) {
-    if (!rail || !previewWide.matches) return;
-    const distance = rail.scrollWidth - rail.clientWidth;
-    const progress = distance > 0 ? rail.scrollLeft / distance : 0;
-    rail.closest('.glass-stage').style.setProperty('--desktop-desk-pan', (progress * 100) + '%');
-  }
-  document.addEventListener('scroll', event => {
-    if (event.target.id === 'glass-plan-rail') positionDesktopDesk(event.target);
-  }, {capture: true, passive: true});
-  function alignDesktopDesk() {
-    positionDesktopDesk(document.getElementById('glass-plan-rail'));
-  }
-  window.addEventListener('load', alignDesktopDesk);
-  window.addEventListener('resize', alignDesktopDesk, {passive: true});
-</script>
+<script src="studio-pricing.bundle.js?v=rail-sync" defer></script>
 </body>
 </html>
