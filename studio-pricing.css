@@ -48,7 +48,6 @@
 }
 #studio-pricing .glass-rail::-webkit-scrollbar { display:none; }
 #studio-pricing .glass-track {
-  --one-plan: calc(100% / var(--plan-count));
   width: calc(var(--plan-count) * 100%);
   display: grid;
   grid-template-columns: repeat(var(--plan-count), minmax(0, 1fr));
@@ -69,32 +68,29 @@
   inset: 0;
   background: linear-gradient(180deg, transparent 72%, #050b19d9 100%);
 }
-#studio-pricing .glass-landscape picture {
+/* The entire stage pans as one photograph. Each tier occupies exactly one third. */
+#studio-pricing .glass-path {
   position: absolute;
-  inset-block: 0;
+  inset: 0;
+  display: block;
 }
-#studio-pricing .glass-landscape img {
+#studio-pricing .glass-path img {
   display: block;
   width: 100%;
-  height: 70%;
+  height: 100%;
   object-fit: cover;
-  mask-image: linear-gradient(180deg, #000 73%, transparent);
-  -webkit-mask-image: linear-gradient(180deg, #000 73%, transparent);
+  object-position: center 52%;
 }
-#studio-pricing .glass-laptop {
-  inset-inline-start: 0;
-  width: var(--one-plan);
-  mask-image: linear-gradient(90deg, #000 94%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent);
+@media (max-width: 759px) {
+  #studio-pricing .glass-stage { --art-top: calc(var(--gutter) + 3rem); }
+  #studio-pricing .glass-landscape { background: linear-gradient(#071020, #0c172b 63%, #050b19); }
+  #studio-pricing .glass-path { inset: var(--art-top) 0 auto; }
+  #studio-pricing .glass-path img {
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 5%, #000 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 5%, #000 88%, transparent);
+  }
 }
-#studio-pricing .glass-laptop img { object-position: 50% 56%; }
-/* Both larger plans look onto the same desk. Only its left edge blends into Solo. */
-#studio-pricing .glass-room {
-  inset-inline: calc(var(--one-plan) * .94) 0;
-  mask-image: linear-gradient(90deg, transparent, #000 7%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%);
-}
-#studio-pricing .glass-room img { object-position: 35% 50%; }
 #studio-pricing .glass-slide {
   position: relative;
   min-width: 0;
@@ -104,6 +100,12 @@
   min-height: clamp(27.5rem,60svh,32rem);
   padding: clamp(10rem,26svh,14.5rem) var(--gutter) clamp(.9rem,3vw,1.5rem);
   scroll-snap-align: start;
+}
+@media (max-width: 759px) {
+  /* The lowest bend in the path is .676 of one phone width from the art’s top. */
+  #studio-pricing .glass-slide {
+    padding-block-start: calc(var(--art-top) + 70vw + .55rem);
+  }
 }
 #studio-pricing .glass-nav {
   position: absolute;
@@ -253,18 +255,6 @@
     justify-items:end;
     min-height:clamp(31rem,44vw,38rem);
     padding:7.2rem var(--gutter) clamp(2.25rem,5vw,4rem);
-  }
-  #studio-pricing .glass-landscape img { height: 100%; }
-  #studio-pricing .glass-laptop img {
-    width: 84%;
-    object-position: 44% 60%;
-    mask-image: linear-gradient(100deg, #000 69%, transparent);
-    -webkit-mask-image: linear-gradient(100deg, #000 69%, transparent);
-  }
-  #studio-pricing .glass-room img {
-    object-position: center;
-    mask-image: none;
-    -webkit-mask-image: none;
   }
   #studio-pricing .glass-pane { padding:clamp(1.6rem,2.6vw,2.4rem); }
   #studio-pricing .glass-details { width:min(calc(100% - 2 * var(--gutter,5vw)), 76rem); }
