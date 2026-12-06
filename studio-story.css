@@ -51,7 +51,7 @@
 @media (max-width: 700px) {
   .site-header .nav { gap: .4rem; min-height: 56px; }
   .site-header .navlinks { gap: .1rem; }
-  .site-header .navlinks a:is([href="#support"], [href="#plans"]) { display: inline-flex; min-height: 44px; align-items: center; font-size: .8rem; padding: .4rem; }
+  .site-header .navlinks a:is([href="#support"], .pricing-shortcut) { display: inline-flex; min-height: 44px; align-items: center; font-size: .8rem; padding: .4rem; }
   .site-header .navlinks a.navcta { font-size: .8rem; padding: .45rem .6rem; margin-left: 0; }
   .connection-scene { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; }
   .connection-scene > img { position: static; width: 100%; height: clamp(9rem, 25svh, 15rem); mask-image: linear-gradient(to bottom,#000 73%,transparent); }
@@ -66,10 +66,11 @@
   .support-art img { aspect-ratio: 1.35; object-fit: cover; object-position: 50% 53%; }
 }
 @media (max-width: 350px) {
-  .site-header .nav { padding-inline: .6rem; width: 100%; }
-  .site-header .logo { font-size:.9rem; gap:.25rem; }
-  .site-header .navlinks a.navcta { padding-inline:.4rem; white-space:nowrap; }
-  .site-header .navlinks a:is([href="#support"], [href="#plans"]) { padding-inline: .3rem; }
+  .site-header .nav { padding-inline: .4rem; width: 100%; gap: .2rem; }
+  .site-header .logo svg { width: 21px; height: 21px; }
+  .site-header .logo { font-size:.86rem; gap:.18rem; }
+  .site-header .navlinks a.navcta { padding-inline:.32rem; font-size:.75rem; white-space:nowrap; }
+  .site-header .navlinks a:is([href="#support"], .pricing-shortcut) { padding-inline: .22rem; font-size:.75rem; }
 }
 
 /* Light falls from the cream support set onto the same blue desk as the laptop. */
@@ -127,9 +128,6 @@
   height: 100%;
   object-fit: cover;
   mask-image: linear-gradient(90deg,transparent, #000 10%);
-}
-#plans #studio-pricing .studio-scene img {
-  mask-image: linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent);
 }
 #request {
   --ink: #f8f7f2;
