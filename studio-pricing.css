@@ -12,11 +12,14 @@
   background: #050b19;
 }
 #plans.studio-ready > #pricing-heading {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: .85rem clamp(.8rem,4vw,2rem) .45rem;
+  background-color: var(--pricing-ink);
+  color: #f6f8fc;
+  font: 540 clamp(1.25rem,4.9vw,1.65rem)/1.15 var(--font);
+  letter-spacing: -.045em;
 }
 #studio-pricing .glass-stage {
   --gutter: clamp(.8rem,4vw,2rem);
@@ -24,6 +27,16 @@
   position: relative;
   width: 100%;
   background: #0c1423;
+}
+/* Keep the top fade stationary as each plan photo slides beneath it. */
+#studio-pricing .glass-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(5rem,16vw,8.25rem);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--pricing-ink), rgb(8 18 36 / 76%) 27%, rgb(8 18 36 / 0%));
 }
 #studio-pricing .glass-rail {
   display: flex;
@@ -66,7 +79,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg,#050b1985 0%,transparent 19%,transparent 72%,#050b19d9 100%);
+  background: linear-gradient(180deg, transparent 72%, #050b19d9 100%);
 }
 #studio-pricing .glass-nav {
   position: absolute;
@@ -130,18 +143,10 @@
   width: min(100%, var(--sheet-width));
   min-width:0;
   padding: clamp(1.15rem,4.5vw,1.85rem);
-  background: #1e2a3c;
-  border: 1px solid rgb(239 245 255 / 46%);
   border-radius: clamp(1.35rem,5.5vw,2rem);
-  box-shadow: inset 0 1px 0 #ffffff29, inset 0 -1px 0 #ffffff0c, 0 14px 34px #01071735;
   color:var(--glass-ink);
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  #studio-pricing .glass-pane {
-    background: linear-gradient(125deg, rgb(221 232 255 / 16%), rgb(20 30 48 / 37%) 65%), rgb(16 23 38 / 34%);
-    -webkit-backdrop-filter: blur(14px) saturate(125%);
-    backdrop-filter: blur(14px) saturate(125%);
-  }
   #studio-pricing :is(.glass-tabs,.glass-prev,.glass-next) {
     background-color: rgb(19 29 48 / 54%);
     -webkit-backdrop-filter: blur(13px) saturate(120%);
@@ -204,6 +209,20 @@
 #studio-pricing .studio-disclosure a { display:inline-flex; align-items:center; min-height:44px; margin:0; color:#c4d6ff; }
 
 @media (min-width: 760px) {
+  #plans.studio-ready > #pricing-heading {
+    position: absolute;
+    inset-block-start: clamp(1.35rem,3vw,2.5rem);
+    inset-inline-start: max(5vw,calc((100vw - 76rem)/2));
+    max-inline-size: calc(100% - 2 * max(5vw,calc((100vw - 76rem)/2)) - clamp(22rem,37vw,29rem) - 1rem);
+    padding: .23rem 0;
+    background: transparent;
+    font-size: clamp(1.5rem,2.8vw,2.5rem);
+    pointer-events: none;
+  }
+  #studio-pricing .glass-stage::before {
+    height: 10.5rem;
+    background: linear-gradient(to bottom, var(--pricing-ink), rgb(8 18 36 / 86%) 43%, rgb(8 18 36 / 0%));
+  }
   #studio-pricing .glass-stage { --gutter: max(5vw,calc((100vw - 76rem)/2)); --sheet-width: clamp(22rem,37vw,29rem); }
   #studio-pricing .glass-nav { top: clamp(1.35rem,3vw,2.5rem); inset-inline:auto var(--gutter); width:var(--sheet-width); }
   #studio-pricing .glass-slide {
@@ -229,7 +248,7 @@
   #studio-pricing .studio-spec { grid-template-columns:1fr; gap:.2rem; }
 }
 @media (prefers-reduced-transparency:reduce) {
-  #studio-pricing :is(.glass-pane,.glass-tabs,.glass-prev,.glass-next) {
+  #studio-pricing :is(.glass-tabs,.glass-prev,.glass-next) {
     background:#1e2a3c;
     -webkit-backdrop-filter:none;
     backdrop-filter:none;

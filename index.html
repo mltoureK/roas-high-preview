@@ -432,27 +432,28 @@
 
   <section class="reasons" id="reasons" aria-labelledby="reasons-title">
     <h2 id="reasons-title" class="stage-reader-title">ROAS HIGH plans and support</h2>
-    <section class="connection-scene" id="infrastructure" aria-labelledby="connection-title">
-      <div class="connection-copy">
-        <h3 id="connection-title">Your dedicated connection.</h3>
-        <p>A US 5G mobile connection, already set up for your workspace.</p>
-      </div>
-      <img class="scene-art" src="assets/studio-connection.webp" width="1000" height="417" loading="lazy" decoding="async" alt="">
-    </section>
-
-    <section class="support-scene" id="support" aria-labelledby="support-title">
-      <div class="support-copy">
-        <h3 id="support-title">A direct line to support.</h3>
-        <p>Reach us by <a href="#request" data-contact-method="Email" aria-label="Choose email for your setup request">email</a> or <a href="#request" data-contact-method="WhatsApp" aria-label="Choose WhatsApp for your setup request">WhatsApp</a>.</p>
-      </div>
-      <picture class="support-art">
-        <source media="(max-width: 640px)" srcset="assets/studio-support-dusk-600.webp">
-        <img class="scene-art" src="assets/studio-support-dusk-1100.webp" loading="lazy" decoding="async" width="1100" height="1100" alt="WhatsApp and email symbols joined by a blue ribbon.">
+    <div class="feature-pair">
+      <picture class="feature-art">
+        <source media="(min-width: 760px)" srcset="assets/workspace-features-wide-1000.webp 1000w, assets/workspace-features-wide-1800.webp 1800w" sizes="100vw">
+        <img src="assets/workspace-features-mobile-600.webp" srcset="assets/workspace-features-mobile-600.webp 600w, assets/workspace-features-mobile-960.webp 960w" sizes="100vw" width="600" height="800" loading="lazy" decoding="async" alt="">
       </picture>
-    </section>
+      <section class="feature-scene connection-scene" id="infrastructure" aria-labelledby="connection-title">
+        <div class="feature-caption workspace-glass">
+          <h3 id="connection-title">Your dedicated connection.</h3>
+          <p>A US 5G mobile connection, already set up for your workspace.</p>
+        </div>
+      </section>
+
+      <section class="feature-scene support-scene" id="support" aria-labelledby="support-title">
+        <div class="feature-caption workspace-glass">
+          <h3 id="support-title">A direct line to support.</h3>
+          <p>Reach us by <a href="#request" data-contact-method="Email" aria-label="Choose email for your setup request">email</a> or <a href="#request" data-contact-method="WhatsApp" aria-label="Choose WhatsApp for your setup request">WhatsApp</a>.</p>
+        </div>
+      </section>
+    </div>
 
     <section class="reason-group pricing-stage" id="plans" aria-labelledby="pricing-heading">
-      <h3 id="pricing-heading">Plans</h3>
+      <h3 id="pricing-heading">Choose your workspace</h3>
       <div id="studio-pricing"></div>
       <div class="managed-plans" aria-label="Managed access plans">
         <article class="access-plan">
