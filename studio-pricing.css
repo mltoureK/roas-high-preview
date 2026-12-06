@@ -1,168 +1,240 @@
-/* The original pricing section stays usable until the plan picker has rendered. */
+/* The published HTML offer is also the fallback until the carousel is ready. */
 #plans.studio-ready {
-  --studio-background: #050b19;
-  --studio-text: #f8f7f2;
-  --studio-quiet: #bcc6d6;
-  --studio-photo-height: clamp(190px, 55vw, 225px);
-  position: relative;
-  isolation: isolate;
+  --glass-ink: #f7f9ff;
+  --glass-muted: #c8d2e2;
   display: block;
+  isolation: isolate;
+  position: relative;
   min-height: 0;
   padding: 0;
-  color: var(--studio-text);
-  background: var(--studio-background);
+  scroll-margin-top: 64px;
+  color: var(--glass-ink);
+  background: #050b19;
 }
 #plans.studio-ready > #pricing-heading {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-  white-space: nowrap;
 }
-#plans.studio-ready .managed-plans[hidden] { display: none; }
-#studio-pricing .studio-layout { position: relative; display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; }
-#studio-pricing .studio-scene {
-  grid-area: 1 / 1;
+#studio-pricing .glass-stage {
+  --gutter: clamp(.8rem,4vw,2rem);
+  --sheet-width: 27rem;
   position: relative;
-  display: block;
-  align-self: start;
-  overflow: hidden;
   width: 100%;
-  height: var(--studio-photo-height);
-  pointer-events: none;
+  background: #0c1423;
 }
-#studio-pricing .studio-scene img { display: block; width: min(100%, 430px); height: 100%; margin-inline: auto; object-fit: cover; object-position: center 7%; }
-#studio-pricing .studio-scene::after {
+#studio-pricing .glass-rail {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+#studio-pricing .glass-rail::-webkit-scrollbar { display:none; }
+#studio-pricing .glass-slide {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  min-height: clamp(27.5rem,60svh,32rem);
+  padding: clamp(10rem,26svh,14.5rem) var(--gutter) clamp(.9rem,3vw,1.5rem);
+  scroll-snap-align: start;
+}
+#studio-pricing .glass-backdrop,
+#studio-pricing .glass-backdrop img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#studio-pricing .glass-backdrop { z-index: -2; pointer-events: none; }
+#studio-pricing .glass-backdrop img { object-fit: cover; object-position: 35% 40%; }
+#studio-pricing .glass-growth .glass-backdrop img { object-position: 31% 55%; }
+#studio-pricing .glass-enterprise .glass-backdrop img { object-position: 40% 46%; }
+#studio-pricing .glass-slide::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(5,11,25,.35), transparent 36%, transparent 57%, var(--studio-background));
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg,#050b1985 0%,transparent 19%,transparent 72%,#050b19d9 100%);
 }
-#studio-pricing .studio-config {
-  grid-area: 2 / 1;
-  position: relative;
-  min-width: 0;
-  margin: 0 auto;
-  width: min(100%, 32rem);
-  padding: 0 clamp(1.15rem, 4.8vw, 2rem) 1.75rem;
-}
-#studio-pricing .studio-tabs {
-  display: flex;
-  justify-content: space-between;
-  align-items: stretch;
-  gap: .35rem;
-  margin: 0 0 1.15rem;
-}
-#studio-pricing .studio-tabs button {
-  position: relative;
-  padding: .2rem .1rem;
-  min-width: 44px;
-  min-height: 44px;
-  color: var(--studio-quiet);
-  border: 0;
-  background: transparent;
-  font: 550 clamp(.75rem, 3.4vw, .91rem)/1.18 var(--font, system-ui);
-  cursor: pointer;
-}
-#studio-pricing .studio-tabs button[aria-selected=true] { color: white; }
-#studio-pricing .studio-tabs button::after {
+#studio-pricing .glass-nav {
   position: absolute;
-  content: "";
-  height: 2px;
-  background: #6584ff;
-  inset: auto .05rem 0;
-  transform: scaleX(0);
-  transition: transform .18s ease;
+  z-index: 2;
+  top: var(--gutter);
+  inset-inline: var(--gutter);
+  width: min(calc(100% - 2 * var(--gutter)), var(--sheet-width));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr) 44px;
+  gap: .3rem;
+  align-items: center;
 }
-#studio-pricing .studio-tabs button[aria-selected=true]::after { transform: scaleX(1); }
-#studio-pricing :focus-visible { outline: 3px solid #9dc1ff; outline-offset: 4px; }
-#studio-pricing .studio-name {
-  margin: 0;
-  color: var(--studio-text);
-  font: 400 clamp(2.5rem, 11vw, 4.8rem)/1 Georgia, serif;
-  letter-spacing: -.058em;
-  text-wrap: balance;
+#studio-pricing :is(.glass-prev,.glass-next,.glass-tabs) {
+  border: 1px solid rgb(229 238 255 / 35%);
+  background-color: #152237;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), 0 3px 12px #02081733;
 }
-#studio-pricing .studio-rate {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  align-items: baseline;
-  margin: .45rem 0 .55rem;
-  color: var(--studio-text);
-}
-#studio-pricing .studio-rate strong { font: 400 clamp(2.2rem, 9vw, 3.65rem)/1.08 Georgia,serif; letter-spacing: -.045em; }
-#studio-pricing .studio-rate span { font-size: clamp(.82rem, 2.9vw, .98rem); }
-#studio-pricing .studio-invoice { font-size: .9rem; line-height: 1.4; margin: 0; color: var(--studio-quiet); }
-#studio-pricing .studio-fine { margin: .3rem 0 0; color: var(--studio-quiet); font-size: .82rem; line-height: 1.4; }
-#studio-pricing .studio-cta {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  padding: .8rem 1rem;
-  margin: 1.25rem 0 .3rem;
-  border: 1px solid #6787ff;
-  border-radius: 8px;
-  background: #2447df;
-  color: white;
-  font: 680 1rem/1.25 var(--font, system-ui);
+#studio-pricing :is(.glass-prev,.glass-next) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: #fff;
+  font: 500 1.35rem/1 var(--font);
   cursor: pointer;
 }
-#studio-pricing .studio-cta:hover { background: #3455e8; }
-#studio-pricing .studio-disclosure {
-  margin: 0;
-  padding: 0;
+#studio-pricing :is(.glass-prev,.glass-next)[disabled] { color: #b2bccc; opacity:.68; cursor: default; }
+#studio-pricing .glass-tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 3px;
+  border-radius: 999px;
+  min-width: 0;
+}
+#studio-pricing .glass-tab {
+  flex: 1 1 auto;
+  min-height: 38px;
+  min-width: 0;
+  padding: .25rem clamp(.2rem,1.1vw,.7rem);
   background: transparent;
-  color: var(--studio-quiet);
-  border: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #e6edf9;
+  font: 580 clamp(.75rem,3.3vw,.88rem)/1.15 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
 }
-#studio-pricing .studio-billing { border-top: 1px solid #ffffff26; border-radius: 0; }
-#studio-pricing .studio-disclosure summary { justify-content: flex-start; gap: .6rem; min-height:44px; padding: .55rem 0; color: var(--studio-text); font-size: .87rem; }
-#studio-pricing .studio-disclosure summary::after { content: none; }
-#studio-pricing .studio-disclosure summary::before { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
-#studio-pricing .studio-disclosure[open] summary::before { transform: translateY(2px) rotate(225deg); }
-#studio-pricing .studio-specs { margin: .1rem 0 1.2rem; }
-#studio-pricing .studio-spec {
-  display: grid;
-  grid-template-columns: minmax(5.4rem, .62fr) minmax(0, 1.75fr);
-  gap: clamp(.65rem, 2.4vw, 1.35rem);
-  padding: .85rem 0;
-  border-top: 1px solid #ffffff26;
-  line-height: 1.45;
+#studio-pricing .glass-tab[aria-selected=true] {
+  border-color: #ffffff48;
+  background: #e4eeff35;
+  box-shadow: inset 0 1px 0 #ffffff38,0 1px 4px #02081830;
+  color: white;
 }
-#studio-pricing .studio-spec:last-child { border-bottom: 1px solid #ffffff26; }
-#studio-pricing .studio-spec dt { color: var(--studio-quiet); font-size: .8rem; font-weight: 600; }
-#studio-pricing .studio-spec dd { margin: 0; font-size: .89rem; color: var(--studio-text); overflow-wrap: break-word; }
-@media (max-width: 340px) {
-  #studio-pricing .studio-spec { grid-template-columns: minmax(0,1fr); gap: .18rem; }
+#studio-pricing :focus-visible { outline: 2px solid #bad4ff; outline-offset: 3px; }
+#studio-pricing .glass-pane {
+  position:relative;
+  width: min(100%, var(--sheet-width));
+  min-width:0;
+  padding: clamp(1.15rem,4.5vw,1.85rem);
+  background: #1e2a3c;
+  border: 1px solid rgb(239 245 255 / 46%);
+  border-radius: clamp(1.35rem,5.5vw,2rem);
+  box-shadow: inset 0 1px 0 #ffffff29, inset 0 -1px 0 #ffffff0c, 0 14px 34px #01071735;
+  color:var(--glass-ink);
 }
-#studio-pricing .studio-disclosure h5 { margin: .9rem 0 .35rem; color: var(--studio-text); font-size: .88rem; }
-#studio-pricing .studio-disclosure p { margin: .3rem 0; color: var(--studio-quiet); font-size: .85rem; line-height: 1.45; }
-#studio-pricing .studio-disclosure a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: #c2d3ff; font-size: .88rem; }
-
-@media (max-width: 759.98px) {
-  /* Opening #plans aligns the selector with the bottom of the sticky header. */
-  #plans.studio-ready { scroll-margin-top: calc(70px - var(--studio-photo-height)); }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  #studio-pricing .glass-pane {
+    background: linear-gradient(125deg, rgb(221 232 255 / 16%), rgb(20 30 48 / 37%) 65%), rgb(16 23 38 / 34%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+  }
+  #studio-pricing :is(.glass-tabs,.glass-prev,.glass-next) {
+    background-color: rgb(19 29 48 / 54%);
+    -webkit-backdrop-filter: blur(13px) saturate(120%);
+    backdrop-filter: blur(13px) saturate(120%);
+  }
 }
+#studio-pricing .glass-name {
+  margin:0;
+  color: #fff;
+  font: 400 clamp(2.45rem,8.7vw,3.65rem)/1.04 Georgia,serif;
+  letter-spacing:-.055em;
+}
+#studio-pricing .glass-summary { color:#edf1f9; margin:.42rem 0 0; font-size:.92rem; line-height:1.38; }
+#studio-pricing .glass-badge {
+  display:inline-block;
+  margin-inline-start:.2rem;
+  padding:.13rem .4rem;
+  vertical-align:.08em;
+  border:1px solid #e0ecff59;
+  border-radius:2rem;
+  background:#dceaff15;
+  color:#edf4ff;
+  font-size:.64rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+#studio-pricing .glass-rate {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem;
+  margin:clamp(.85rem,2.2vh,1.3rem) 0 .2rem; color:#fff;
+}
+#studio-pricing .glass-rate strong { font:550 clamp(1.95rem,6.4vw,2.75rem)/1.1 var(--font); letter-spacing:-.055em; }
+#studio-pricing .glass-rate span { color:#e3eaf7; font-size:.86rem; }
+#studio-pricing .glass-invoice, #studio-pricing .glass-fine { color:#edf1fa; font-size:.87rem; line-height:1.45; margin:.15rem 0 0; }
+#studio-pricing .glass-fine { color:#d3ddec; font-size:.8rem; }
+#studio-pricing .glass-cta {
+  display:block; width:100%; min-height:46px; margin:1rem 0 0; padding:.7rem 1rem;
+  border:1px solid #ffffffd9; border-radius:999px;
+  background: #f0f4fc;
+  color:#142039;
+  box-shadow:0 3px 10px #07112329;
+  font:680 .95rem/1.25 var(--font); cursor:pointer;
+}
+#studio-pricing .glass-cta:hover { background:white; }
+#studio-pricing .glass-details {
+  margin-inline:auto;
+  width:min(calc(100% - 2rem), 46rem);
+  padding: .5rem 0 clamp(.8rem,3vw,2rem);
+}
+#studio-pricing .studio-disclosure {
+  margin:0; padding:0; border:0; border-bottom:1px solid #303b50; border-radius:0; background:transparent; color:#f7f9ff;
+}
+#studio-pricing .studio-disclosure summary { min-height:46px; padding:.72rem 0; font-size:.9rem; }
+#studio-pricing .studio-disclosure summary::after { color:#c1cfe5; }
+#studio-pricing .studio-specs { margin:0 0 1rem; }
+#studio-pricing .studio-spec { display:grid; grid-template-columns:minmax(5.4rem,.65fr) minmax(0,1.8fr); gap:.75rem; padding:.75rem 0; border-top:1px solid #29364c; }
+#studio-pricing .studio-spec dt { color:var(--glass-muted); font-size:.8rem; font-weight:650; }
+#studio-pricing .studio-spec dd { margin:0; color:var(--glass-ink); font-size:.9rem; line-height:1.45; }
+#studio-pricing .studio-disclosure p { margin:.45rem 0; color:var(--glass-muted); font-size:.86rem; line-height:1.5; }
+#studio-pricing .studio-disclosure h5 { margin:.95rem 0 .2rem; color:var(--glass-ink); font-size:.9rem; }
+#studio-pricing .studio-disclosure a { display:inline-flex; align-items:center; min-height:44px; margin:0; color:#c4d6ff; }
 
 @media (min-width: 760px) {
-  #studio-pricing .studio-layout { min-height: clamp(33rem, 51vw, 48rem); grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; }
-  #studio-pricing .studio-scene { position: relative; grid-area: 1 / 1; align-self: stretch; min-width: 0; width: 100%; height: auto; }
-  #studio-pricing .studio-scene img { position: absolute; inset: 0; width: 100%; object-position: 52% 50%; }
-  #studio-pricing .studio-scene::after { background: linear-gradient(90deg, transparent 68%, var(--studio-background) 100%); }
-  #studio-pricing .studio-config { grid-area: 1/2; width: min(100%, 34rem); padding: 3rem clamp(2rem,4.2vw,4.75rem) 3rem 1.4rem; margin: 0 auto; }
-  #studio-pricing .studio-tabs { margin: 0 0 2.2rem; padding: 0; gap: .5rem; border: 0; border-radius: 0; background: transparent; }
-  #studio-pricing .studio-tabs button { font-size: clamp(.82rem, 1.15vw, 1rem); }
-  #studio-pricing .studio-name { font-size: clamp(3.25rem, 5vw, 5.45rem); }
-  #studio-pricing .studio-rate { margin: .65rem 0 1rem; }
-  #studio-pricing .studio-rate strong { font-size: clamp(2.6rem, 4.3vw, 4.8rem); }
-  #studio-pricing .studio-cta { margin-top: 1.6rem; }
+  #studio-pricing .glass-stage { --gutter: max(5vw,calc((100vw - 76rem)/2)); --sheet-width: clamp(22rem,37vw,29rem); }
+  #studio-pricing .glass-nav { top: clamp(1.35rem,3vw,2.5rem); inset-inline:auto var(--gutter); width:var(--sheet-width); }
+  #studio-pricing .glass-slide {
+    justify-items:end;
+    min-height:clamp(31rem,44vw,38rem);
+    padding:7.2rem var(--gutter) clamp(2.25rem,5vw,4rem);
+  }
+  #studio-pricing .glass-backdrop img { object-position: center 43%; }
+  #studio-pricing .glass-growth .glass-backdrop img { object-position: center 54%; }
+  #studio-pricing .glass-enterprise .glass-backdrop img { object-position: center 47%; }
+  #studio-pricing .glass-pane { padding:clamp(1.6rem,2.6vw,2.4rem); }
+  #studio-pricing .glass-details { width:min(calc(100% - 2 * var(--gutter,5vw)), 76rem); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #studio-pricing .studio-offer { animation: studio-offer-enter .2s ease-out both; }
-  @keyframes studio-offer-enter { from { opacity: .45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  #plans.studio-ready { scroll-margin-top:56px; }
+  #studio-pricing .glass-tabs { padding:1px; }
+  #studio-pricing .glass-tab { min-height:44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #studio-pricing *, #studio-pricing *::before, #studio-pricing *::after { transition: none; animation: none; }
+@media (max-width: 350px) {
+  #studio-pricing .glass-stage { --gutter:.55rem; }
+  #studio-pricing .glass-nav { gap:.18rem; }
+  #studio-pricing .glass-tab { padding-inline:.1rem; font-size:.7rem; }
+  #studio-pricing .studio-spec { grid-template-columns:1fr; gap:.2rem; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  #studio-pricing :is(.glass-pane,.glass-tabs,.glass-prev,.glass-next) {
+    background:#1e2a3c;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #studio-pricing .glass-rail { scroll-behavior:auto; }
 }
