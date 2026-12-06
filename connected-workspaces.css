@@ -5,6 +5,9 @@
   background: var(--desk-sky);
   container-type: inline-size;
 }
+@media (max-width: 400px) and (max-resolution: 2dppx) {
+  #studio-pricing .glass-stage { --desk: url('assets/connected-panorama-2400.webp'); }
+}
 #studio-pricing .glass-landscape {
   background: linear-gradient(var(--desk-sky), #050b19);
 }
