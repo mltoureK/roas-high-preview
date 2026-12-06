@@ -159,9 +159,13 @@ function StudioPricing({offer, section, source}) {
         onPointerDown={useNativeScroll} onWheel={useNativeScroll}>
         <div className="glass-track" style={{'--plan-count': plans.length}}>
           <div className="glass-landscape" aria-hidden="true">
-            <picture className="glass-path">
-              <source media="(min-width: 760px)" srcSet="assets/blue-path-3300.webp" />
-              <img src="assets/blue-path-1800.webp" width="1800" height="513" alt="" loading="lazy" decoding="async" />
+            <picture className="glass-laptop">
+              <source media="(min-width: 760px)" srcSet="assets/studio-laptop-1100.webp" />
+              <img src="assets/studio-laptop-600.webp" alt="" loading="lazy" decoding="async" />
+            </picture>
+            <picture className="glass-room">
+              <source media="(min-width: 760px)" srcSet="assets/workspace-panorama-2172.webp" />
+              <img src="assets/workspace-panorama-1600.webp" alt="" loading="lazy" decoding="async" />
             </picture>
           </div>
           {plans.map((item, i) => (
