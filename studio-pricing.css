@@ -1,0 +1,168 @@
+/* The original pricing section stays usable until the plan picker has rendered. */
+#plans.studio-ready {
+  --studio-background: #050b19;
+  --studio-text: #f8f7f2;
+  --studio-quiet: #bcc6d6;
+  --studio-photo-height: clamp(190px, 55vw, 225px);
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  color: var(--studio-text);
+  background: var(--studio-background);
+}
+#plans.studio-ready > #pricing-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#plans.studio-ready .managed-plans[hidden] { display: none; }
+#studio-pricing .studio-layout { position: relative; display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; }
+#studio-pricing .studio-scene {
+  grid-area: 1 / 1;
+  position: relative;
+  display: block;
+  align-self: start;
+  overflow: hidden;
+  width: 100%;
+  height: var(--studio-photo-height);
+  pointer-events: none;
+}
+#studio-pricing .studio-scene img { display: block; width: min(100%, 430px); height: 100%; margin-inline: auto; object-fit: cover; object-position: center 7%; }
+#studio-pricing .studio-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(5,11,25,.35), transparent 36%, transparent 57%, var(--studio-background));
+}
+#studio-pricing .studio-config {
+  grid-area: 2 / 1;
+  position: relative;
+  min-width: 0;
+  margin: 0 auto;
+  width: min(100%, 32rem);
+  padding: 0 clamp(1.15rem, 4.8vw, 2rem) 1.75rem;
+}
+#studio-pricing .studio-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: .35rem;
+  margin: 0 0 1.15rem;
+}
+#studio-pricing .studio-tabs button {
+  position: relative;
+  padding: .2rem .1rem;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--studio-quiet);
+  border: 0;
+  background: transparent;
+  font: 550 clamp(.75rem, 3.4vw, .91rem)/1.18 var(--font, system-ui);
+  cursor: pointer;
+}
+#studio-pricing .studio-tabs button[aria-selected=true] { color: white; }
+#studio-pricing .studio-tabs button::after {
+  position: absolute;
+  content: "";
+  height: 2px;
+  background: #6584ff;
+  inset: auto .05rem 0;
+  transform: scaleX(0);
+  transition: transform .18s ease;
+}
+#studio-pricing .studio-tabs button[aria-selected=true]::after { transform: scaleX(1); }
+#studio-pricing :focus-visible { outline: 3px solid #9dc1ff; outline-offset: 4px; }
+#studio-pricing .studio-name {
+  margin: 0;
+  color: var(--studio-text);
+  font: 400 clamp(2.5rem, 11vw, 4.8rem)/1 Georgia, serif;
+  letter-spacing: -.058em;
+  text-wrap: balance;
+}
+#studio-pricing .studio-rate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: baseline;
+  margin: .45rem 0 .55rem;
+  color: var(--studio-text);
+}
+#studio-pricing .studio-rate strong { font: 400 clamp(2.2rem, 9vw, 3.65rem)/1.08 Georgia,serif; letter-spacing: -.045em; }
+#studio-pricing .studio-rate span { font-size: clamp(.82rem, 2.9vw, .98rem); }
+#studio-pricing .studio-invoice { font-size: .9rem; line-height: 1.4; margin: 0; color: var(--studio-quiet); }
+#studio-pricing .studio-fine { margin: .3rem 0 0; color: var(--studio-quiet); font-size: .82rem; line-height: 1.4; }
+#studio-pricing .studio-cta {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: .8rem 1rem;
+  margin: 1.25rem 0 .3rem;
+  border: 1px solid #6787ff;
+  border-radius: 8px;
+  background: #2447df;
+  color: white;
+  font: 680 1rem/1.25 var(--font, system-ui);
+  cursor: pointer;
+}
+#studio-pricing .studio-cta:hover { background: #3455e8; }
+#studio-pricing .studio-disclosure {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--studio-quiet);
+  border: 0;
+}
+#studio-pricing .studio-billing { border-top: 1px solid #ffffff26; border-radius: 0; }
+#studio-pricing .studio-disclosure summary { justify-content: flex-start; gap: .6rem; min-height:44px; padding: .55rem 0; color: var(--studio-text); font-size: .87rem; }
+#studio-pricing .studio-disclosure summary::after { content: none; }
+#studio-pricing .studio-disclosure summary::before { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+#studio-pricing .studio-disclosure[open] summary::before { transform: translateY(2px) rotate(225deg); }
+#studio-pricing .studio-specs { margin: .1rem 0 1.2rem; }
+#studio-pricing .studio-spec {
+  display: grid;
+  grid-template-columns: minmax(5.4rem, .62fr) minmax(0, 1.75fr);
+  gap: clamp(.65rem, 2.4vw, 1.35rem);
+  padding: .85rem 0;
+  border-top: 1px solid #ffffff26;
+  line-height: 1.45;
+}
+#studio-pricing .studio-spec:last-child { border-bottom: 1px solid #ffffff26; }
+#studio-pricing .studio-spec dt { color: var(--studio-quiet); font-size: .8rem; font-weight: 600; }
+#studio-pricing .studio-spec dd { margin: 0; font-size: .89rem; color: var(--studio-text); overflow-wrap: break-word; }
+@media (max-width: 340px) {
+  #studio-pricing .studio-spec { grid-template-columns: minmax(0,1fr); gap: .18rem; }
+}
+#studio-pricing .studio-disclosure h5 { margin: .9rem 0 .35rem; color: var(--studio-text); font-size: .88rem; }
+#studio-pricing .studio-disclosure p { margin: .3rem 0; color: var(--studio-quiet); font-size: .85rem; line-height: 1.45; }
+#studio-pricing .studio-disclosure a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: #c2d3ff; font-size: .88rem; }
+
+@media (max-width: 759.98px) {
+  /* Opening #plans aligns the selector with the bottom of the sticky header. */
+  #plans.studio-ready { scroll-margin-top: calc(70px - var(--studio-photo-height)); }
+}
+
+@media (min-width: 760px) {
+  #studio-pricing .studio-layout { min-height: clamp(33rem, 51vw, 48rem); grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; }
+  #studio-pricing .studio-scene { position: relative; grid-area: 1 / 1; align-self: stretch; min-width: 0; width: 100%; height: auto; }
+  #studio-pricing .studio-scene img { position: absolute; inset: 0; width: 100%; object-position: 52% 50%; }
+  #studio-pricing .studio-scene::after { background: linear-gradient(90deg, transparent 68%, var(--studio-background) 100%); }
+  #studio-pricing .studio-config { grid-area: 1/2; width: min(100%, 34rem); padding: 3rem clamp(2rem,4.2vw,4.75rem) 3rem 1.4rem; margin: 0 auto; }
+  #studio-pricing .studio-tabs { margin: 0 0 2.2rem; padding: 0; gap: .5rem; border: 0; border-radius: 0; background: transparent; }
+  #studio-pricing .studio-tabs button { font-size: clamp(.82rem, 1.15vw, 1rem); }
+  #studio-pricing .studio-name { font-size: clamp(3.25rem, 5vw, 5.45rem); }
+  #studio-pricing .studio-rate { margin: .65rem 0 1rem; }
+  #studio-pricing .studio-rate strong { font-size: clamp(2.6rem, 4.3vw, 4.8rem); }
+  #studio-pricing .studio-cta { margin-top: 1.6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #studio-pricing .studio-offer { animation: studio-offer-enter .2s ease-out both; }
+  @keyframes studio-offer-enter { from { opacity: .45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #studio-pricing *, #studio-pricing *::before, #studio-pricing *::after { transition: none; animation: none; }
+}

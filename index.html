@@ -6,6 +6,8 @@
 <meta name="description" content="Explore ROAS HIGH ad infrastructure and request setup details by email or WhatsApp.">
 <title>ROAS HIGH — Managed Meta Ads Workspace</title>
 <link rel="stylesheet" href="styles.css?v=draft-first-billing">
+<link rel="stylesheet" href="studio-story.css">
+<link rel="stylesheet" href="studio-pricing.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +25,7 @@
     <div class="navlinks">
       <a href="#demo">Demo</a>
       <a href="#plans">Pricing</a>
-      <a href="#how">Support</a>
+      <a href="#support">Support</a>
       <a class="navcta" href="#request">Setup details</a>
     </div>
   </nav>
@@ -430,28 +432,28 @@
 
   <section class="reasons" id="reasons" aria-labelledby="reasons-title">
     <h2 id="reasons-title" class="stage-reader-title">ROAS HIGH plans and support</h2>
-    <section class="reason-group">
-      <div class="stage-lead"><h3>Your first launch</h3>
-        <p>We prepare it. You press play.</p>
-        <ol class="buy-reasons" aria-label="Reasons 1 through 4">
-          <li><strong>Checked before handoff</strong></li>
-          <li><strong>One click to launch</strong></li>
-          <li><strong>Guided setup by message</strong></li>
-          <li><strong>Proxy included</strong></li>
-        </ol></div>
-    <article class="handoff-preview" aria-label="Sample handoff email">
-      <header><span class="sender-mark" aria-hidden="true">RH</span><strong>ROAS HIGH</strong><small>Sample handoff email</small></header>
-      <div id="handoff-email" class="mail-letter">
-        <h4>Your Studio North workspace is ready</h4>
-        <p>Your profile is ready.</p>
-        <p>Open <strong>Studio North</strong> and press ▶ beside the profile in your invitation.</p>
-        <p>Need help? Reply here.</p>
+    <section class="connection-scene" id="infrastructure" aria-labelledby="connection-title">
+      <div class="connection-copy">
+        <h3 id="connection-title">Your dedicated connection.</h3>
+        <p>A US 5G mobile connection, already set up for your workspace.</p>
       </div>
-    </article>
-
+      <img class="scene-art" src="assets/studio-connection.webp" width="1000" height="417" loading="lazy" decoding="async" alt="">
     </section>
+
+    <section class="support-scene" id="support" aria-labelledby="support-title">
+      <div class="support-copy">
+        <h3 id="support-title">A direct line to support.</h3>
+        <p>Reach us by <a href="#request" data-contact-method="Email" aria-label="Choose email for your setup request">email</a> or <a href="#request" data-contact-method="WhatsApp" aria-label="Choose WhatsApp for your setup request">WhatsApp</a>.</p>
+      </div>
+      <picture class="support-art">
+        <source media="(max-width: 640px)" srcset="assets/studio-support-dusk-600.webp">
+        <img class="scene-art" src="assets/studio-support-dusk-1100.webp" loading="lazy" decoding="async" width="1100" height="1100" alt="WhatsApp and email symbols joined by a blue ribbon.">
+      </picture>
+    </section>
+
     <section class="reason-group pricing-stage" id="plans" aria-labelledby="pricing-heading">
       <h3 id="pricing-heading">Plans</h3>
+      <div id="studio-pricing"></div>
       <div class="managed-plans" aria-label="Managed access plans">
         <article class="access-plan">
           <h4>Solo</h4>
@@ -505,28 +507,6 @@
           <a class="purchase-preview-link" href="purchase-tracking/">Preview WooCommerce purchase tracking <span aria-hidden="true">→</span></a>
         </section>
       </div>
-      <div class="setup-comparison">
-        <table>
-          <caption>Compare your setup options</caption>
-          <thead><tr><td></td><th scope="col">ROAS HIGH</th><th scope="col">DIY setup</th><th scope="col">Other providers</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Browser profile</th><td>Prepared for you</td><td>Set it up yourself</td><td>Ask if it comes ready to use</td></tr>
-            <tr><th scope="row">Proxy</th><td>Included</td><td>Source and configure it yourself</td><td>Check if it’s included</td></tr>
-            <tr><th scope="row">Setup support</th><td>Email or WhatsApp</td><td>Use the tools’ help resources</td><td>Check support channels</td></tr>
-            <tr><th scope="row">How you pay</th><td>Flat monthly fee. Ad spend is separate.</td><td>Pay for the tools you choose</td><td>Check setup, monthly and spend-based fees</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <section class="reason-group">
-      <div class="stage-lead"><h3>Your workspace. Our support.</h3>
-        <details class="stage-message"><summary>See a support reply</summary>
-          <p><strong>You</strong>Which profile do I open?</p><p><strong>ROAS HIGH</strong>Open the Studio North folder. Press ▶ beside the profile named in your handoff email.</p></details></div>
-      <ol class="buy-reasons" start="5" aria-label="Reasons 5 through 7">
-        <li><strong>Your business assets stay yours</strong><span>Workspace and proxy access follow your subscription.</span></li>
-        <li><strong>Room to grow</strong><span>Growth Partner adds a second Meta Business Manager. Enterprise adds TikTok and Google.</span></li>
-        <li><strong>Direct written support</strong><span>Email or WhatsApp. No call to book.</span></li>
-      </ol>
     </section>
   </section>
 
@@ -648,6 +628,7 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=draft-first-billing" defer></script>
+<script src="demo.js?v=studio-support" defer></script>
+<script src="studio-pricing.bundle.js" defer></script>
 </body>
 </html>
