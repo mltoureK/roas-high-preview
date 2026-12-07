@@ -183,28 +183,12 @@
   font: 400 clamp(2.45rem,8.7vw,3.65rem)/1.04 Georgia,serif;
   letter-spacing:-.055em;
 }
-#studio-pricing .glass-summary { color:#edf1f9; margin:.42rem 0 0; font-size:.92rem; line-height:1.38; }
-#studio-pricing .glass-badge {
-  display:inline-block;
-  margin-inline-start:.2rem;
-  padding:.13rem .4rem;
-  vertical-align:.08em;
-  border:1px solid #e0ecff59;
-  border-radius:2rem;
-  background:#dceaff15;
-  color:#edf4ff;
-  font-size:.64rem;
-  font-weight:600;
-  white-space:nowrap;
-}
 #studio-pricing .glass-rate {
   display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem;
   margin:clamp(.85rem,2.2vh,1.3rem) 0 .2rem; color:#fff;
 }
 #studio-pricing .glass-rate strong { font:550 clamp(1.95rem,6.4vw,2.75rem)/1.1 var(--font); letter-spacing:-.055em; }
 #studio-pricing .glass-rate span { color:#e3eaf7; font-size:.86rem; }
-#studio-pricing .glass-invoice, #studio-pricing .glass-fine { color:#edf1fa; font-size:.87rem; line-height:1.45; margin:.15rem 0 0; }
-#studio-pricing .glass-fine { color:#d3ddec; font-size:.8rem; }
 #studio-pricing .glass-cta {
   display:block; width:100%; min-height:46px; margin:1rem 0 0; padding:.7rem 1rem;
   border:1px solid #ffffffd9; border-radius:999px;
@@ -216,18 +200,46 @@
 #studio-pricing .glass-cta:hover { background:white; }
 #studio-pricing .glass-details {
   margin-inline:auto;
-  width:min(calc(100% - 2rem), 46rem);
-  padding: .5rem 0 clamp(.8rem,3vw,2rem);
+  width: min(calc(100% - 2 * clamp(.8rem,4vw,2rem)), 32rem);
+  padding: .4rem 0 clamp(.8rem,3vw,2rem);
 }
 #studio-pricing .studio-disclosure {
   margin:0; padding:0; border:0; border-bottom:1px solid #303b50; border-radius:0; background:transparent; color:#f7f9ff;
 }
 #studio-pricing .studio-disclosure summary { min-height:46px; padding:.72rem 0; font-size:.9rem; }
 #studio-pricing .studio-disclosure summary::after { color:#c1cfe5; }
-#studio-pricing .studio-specs { margin:0 0 1rem; }
-#studio-pricing .studio-spec { display:grid; grid-template-columns:minmax(5.4rem,.65fr) minmax(0,1.8fr); gap:.75rem; padding:.75rem 0; border-top:1px solid #29364c; }
-#studio-pricing .studio-spec dt { color:var(--glass-muted); font-size:.8rem; font-weight:650; }
-#studio-pricing .studio-spec dd { margin:0; color:var(--glass-ink); font-size:.9rem; line-height:1.45; }
+#studio-pricing .glass-included {
+  padding-block: .4rem .2rem;
+}
+#studio-pricing .glass-included-heading {
+  margin: 0 0 .75rem;
+  color: var(--glass-ink);
+  font: 400 clamp(1.5rem,5.1vw,2rem)/1.16 Georgia,serif;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+#studio-pricing .studio-specs { margin: 0; }
+#studio-pricing .studio-spec {
+  display: grid;
+  grid-template-columns: minmax(5.5rem,.7fr) minmax(0,1.9fr);
+  gap: .75rem;
+  padding: .75rem 0;
+  border-top: 1px solid #29364c;
+}
+#studio-pricing .studio-spec:first-child { border-color: #526889; }
+#studio-pricing .studio-spec dt {
+  color: #bdcff0;
+  font: 600 .82rem/1.48 var(--font);
+  overflow-wrap: anywhere;
+}
+#studio-pricing .studio-spec dd {
+  margin: 0;
+  color: var(--glass-ink);
+  font-size: .92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#studio-pricing .glass-included + .studio-billing { border-top: 1px solid #33415a; }
 #studio-pricing .studio-disclosure p { margin:.45rem 0; color:var(--glass-muted); font-size:.86rem; line-height:1.5; }
 #studio-pricing .studio-disclosure h5 { margin:.95rem 0 .2rem; color:var(--glass-ink); font-size:.9rem; }
 #studio-pricing .studio-disclosure a { display:inline-flex; align-items:center; min-height:44px; margin:0; color:#c4d6ff; }
@@ -267,7 +279,17 @@
     -webkit-mask-image: none;
   }
   #studio-pricing .glass-pane { padding:clamp(1.6rem,2.6vw,2.4rem); }
-  #studio-pricing .glass-details { width:min(calc(100% - 2 * var(--gutter,5vw)), 76rem); }
+  #studio-pricing .glass-details { width: min(90%, 76rem); }
+  #studio-pricing .glass-included {
+    display: grid;
+    grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr);
+    align-items: start;
+    gap: clamp(2rem,5vw,5rem);
+    padding-block: 1.75rem 1.25rem;
+    border-top: 1px solid #33415a;
+  }
+  #studio-pricing .glass-included-heading { font-size: clamp(1.9rem,3.2vw,2.7rem); }
+  #studio-pricing .studio-spec:first-child { border-top: 0; padding-top: .15rem; }
 }
 @media (max-width: 700px) {
   #plans.studio-ready { scroll-margin-top:56px; }
@@ -278,7 +300,11 @@
   #studio-pricing .glass-stage { --gutter:.55rem; }
   #studio-pricing .glass-nav { gap:.18rem; }
   #studio-pricing .glass-tab { padding-inline:.1rem; font-size:.7rem; }
-  #studio-pricing .studio-spec { grid-template-columns:1fr; gap:.2rem; }
+
+}
+/* Give enlarged text room to wrap without compressing the feature description. */
+@media (max-width: 23em) {
+  #studio-pricing .studio-spec { grid-template-columns: 1fr; gap: .2rem; }
 }
 @media (prefers-reduced-transparency:reduce) {
   #studio-pricing :is(.glass-tabs,.glass-prev,.glass-next) {
@@ -335,87 +361,3 @@
 }
 #studio-pricing .glass-facts + .glass-rate { margin-top: .7rem; }
 #studio-pricing .glass-facts .fact-word { font-size: 1.02rem; line-height: 1.47; }
-
-#studio-pricing .glass-fit-actions {
-  display: grid;
-  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
-  gap: .55rem;
-  margin-top: 1rem;
-}
-#studio-pricing .glass-fit-actions button { min-height: 44px; margin: 0; padding: .62rem .48rem; }
-#studio-pricing .glass-inclusions, #studio-pricing .glass-benefits-close {
-  border: 1px solid #72829d;
-  border-radius: 999px;
-  background: #263449;
-  color: #f4f7ff;
-  font: 620 .875rem/1.25 var(--font);
-  cursor: pointer;
-}
-#studio-pricing :is(.glass-inclusions,.glass-benefits-close):hover { background: #344660; }
-html.workspace-benefits-open, html.workspace-benefits-open body {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-#studio-pricing .glass-benefits-dialog {
-  position: fixed;
-  inset: auto 0 0;
-  width: min(100%,35rem);
-  max-width: 100%;
-  max-height: 90vh;
-  max-height: min(90dvh,43rem);
-  margin: 0 auto;
-  padding: 0;
-  border: 1px solid #65748d;
-  border-bottom: 0;
-  border-radius: 1.5rem 1.5rem 0 0;
-  background: linear-gradient(155deg,#1c2a41,#101b2d 62%);
-  color: #f7f9ff;
-  box-shadow: 0 -12px 60px #02061666;
-  overflow: hidden;
-}
-#studio-pricing .glass-benefits-dialog[open] { display: flex; flex-direction: column; }
-#studio-pricing .glass-benefits-dialog::backdrop { background: #030915a6; backdrop-filter: blur(3px); }
-#studio-pricing .glass-benefits-header {
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: 1rem clamp(.9rem,4vw,1.5rem) .8rem;
-  border-bottom: 1px solid #52627a;
-}
-#studio-pricing .glass-benefits-header h3 {
-  flex: 1 1 9rem;
-  min-width: 0;
-  margin: 0;
-  color: #f7f9ff;
-  font: 400 clamp(1.5rem,5.5vw,2rem)/1.12 Georgia,serif;
-  letter-spacing: -.035em;
-  overflow-wrap: anywhere;
-}
-#studio-pricing .glass-benefits-close {
-  min-height: 44px;
-  flex: none;
-  padding: .5rem .9rem;
-}
-#studio-pricing .glass-benefits-body {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: .1rem clamp(.9rem,4vw,1.5rem) max(.8rem,env(safe-area-inset-bottom));
-}
-#studio-pricing .glass-benefits-body:focus-visible { outline-offset: -3px; }
-#studio-pricing .glass-benefits-body .studio-specs { margin: 0; }
-#studio-pricing .glass-benefits-body .studio-spec { border-color: #3e4d64; }
-#studio-pricing .glass-benefits-body .studio-spec:first-child { border: 0; }
-#studio-pricing .glass-benefits-body dt { color: #b4cfff; }
-#studio-pricing .glass-benefits-body dd { color: #f7f9ff; }
-@media (min-width: 760px) {
-  #studio-pricing .glass-benefits-dialog {
-    inset: 0;
-    margin: auto;
-    border-bottom: 1px solid #65748d;
-    border-radius: 1.5rem;
-  }
-}
