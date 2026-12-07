@@ -55,46 +55,6 @@
   position: relative;
   isolation: isolate;
 }
-#studio-pricing .glass-landscape {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background: #0c172b;
-}
-#studio-pricing .glass-landscape::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 72%, #050b19d9 100%);
-}
-#studio-pricing .glass-landscape picture {
-  position: absolute;
-  inset-block: 0;
-}
-#studio-pricing .glass-landscape img {
-  display: block;
-  width: 100%;
-  height: 70%;
-  object-fit: cover;
-  mask-image: linear-gradient(180deg, #000 73%, transparent);
-  -webkit-mask-image: linear-gradient(180deg, #000 73%, transparent);
-}
-#studio-pricing .glass-laptop {
-  inset-inline-start: 0;
-  width: var(--one-plan);
-  mask-image: linear-gradient(90deg, #000 94%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent);
-}
-#studio-pricing .glass-laptop img { object-position: 50% 56%; }
-/* Both larger plans look onto the same desk. Only its left edge blends into Solo. */
-#studio-pricing .glass-room {
-  inset-inline: calc(var(--one-plan) * .94) 0;
-  mask-image: linear-gradient(90deg, transparent, #000 7%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%);
-}
-#studio-pricing .glass-room img { object-position: 35% 50%; }
 #studio-pricing .glass-slide {
   position: relative;
   min-width: 0;
@@ -208,8 +168,13 @@
 }
 #studio-pricing .studio-disclosure summary { min-height:46px; padding:.72rem 0; font-size:.9rem; }
 #studio-pricing .studio-disclosure summary::after { color:#c1cfe5; }
+/* One open benefit at a time. The outer grid animates; its inner track clips the description. */
 #studio-pricing .glass-included {
-  padding-block: .4rem .2rem;
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 2 * var(--gutter)), var(--sheet-width));
+  margin: 0 auto;
+  padding: .4rem 0 1rem;
 }
 #studio-pricing .glass-included-heading {
   margin: 0 0 .75rem;
@@ -217,29 +182,76 @@
   font: 400 clamp(1.5rem,5.1vw,2rem)/1.16 Georgia,serif;
   letter-spacing: -.035em;
   overflow-wrap: anywhere;
+  text-shadow: 0 1px 8px #030811;
 }
-#studio-pricing .studio-specs { margin: 0; }
-#studio-pricing .studio-spec {
+#studio-pricing .glass-accordion { display: grid; gap: 8px; }
+#studio-pricing .glass-benefit {
+  min-width: 0;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-top-color: rgb(255 255 255 / 22%);
+  border-radius: 12px;
+  background: #121a2b;
+  color: #f8faff;
+  box-shadow: 0 3px 10px rgb(2 7 16 / 15%);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+#studio-pricing .glass-benefit[data-open="true"] {
+  background-color: #162640;
+  border-color: rgb(59 130 246 / 55%);
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  #studio-pricing .glass-benefit {
+    background-color: rgba(13,19,34,.65);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  #studio-pricing .glass-benefit[data-open="true"] { background-color: rgba(20,32,60,.78); }
+}
+#studio-pricing .glass-benefit-heading { margin: 0; }
+#studio-pricing .glass-benefit-trigger {
+  width: 100%;
+  min-height: 50px;
   display: grid;
-  grid-template-columns: minmax(5.5rem,.7fr) minmax(0,1.9fr);
-  gap: .75rem;
-  padding: .75rem 0;
-  border-top: 1px solid #29364c;
+  grid-template-columns: 1.15rem minmax(0,1fr) auto .8rem;
+  gap: clamp(.3rem,1.7cqw,.68rem);
+  align-items: center;
+  padding: .5rem clamp(.5rem,2.55cqw,1rem);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 11px;
+  font: 620 clamp(.85rem,3.6cqw,.98rem)/1.23 var(--font);
+  text-align: left;
+  cursor: pointer;
 }
-#studio-pricing .studio-spec:first-child { border-color: #526889; }
-#studio-pricing .studio-spec dt {
-  color: #bdcff0;
-  font: 600 .82rem/1.48 var(--font);
-  overflow-wrap: anywhere;
+#studio-pricing .glass-benefit-icon { width: 100%; height: auto; color: #85b4ff; }
+#studio-pricing .glass-benefit-title { min-width: 0; overflow-wrap: anywhere; letter-spacing: -.02em; }
+#studio-pricing .glass-benefit-tag {
+  white-space: nowrap;
+  padding: .25em .55em;
+  border: 1px solid rgb(166 196 241 / 29%);
+  border-radius: 999px;
+  background: rgb(10 20 39 / 66%);
+  color: #d2e2ff;
+  font: 650 .68rem/1.1 var(--font);
+  letter-spacing: .035em;
 }
-#studio-pricing .studio-spec dd {
+#studio-pricing .glass-benefit-toggle {
+  color: #dce9ff;
+  text-align: center;
+  font: 450 1.1rem/1 var(--font);
+  transition: transform 180ms ease;
+}
+#studio-pricing .glass-benefit[data-open="true"] .glass-benefit-toggle { transform: rotate(45deg); }
+#studio-pricing .glass-benefit-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 210ms ease; }
+#studio-pricing .glass-benefit[data-open="true"] .glass-benefit-panel { grid-template-rows: 1fr; }
+#studio-pricing .glass-benefit-inner { min-height: 0; overflow: hidden; }
+#studio-pricing .glass-benefit-inner p {
   margin: 0;
-  color: var(--glass-ink);
-  font-size: .92rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
+  padding: 0 .85rem .8rem;
+  color: #e2eafa;
+  font: 450 .94rem/1.45 var(--font);
 }
-#studio-pricing .glass-included + .studio-billing { border-top: 1px solid #33415a; }
 #studio-pricing .studio-disclosure p { margin:.45rem 0; color:var(--glass-muted); font-size:.86rem; line-height:1.5; }
 #studio-pricing .studio-disclosure h5 { margin:.95rem 0 .2rem; color:var(--glass-ink); font-size:.9rem; }
 #studio-pricing .studio-disclosure a { display:inline-flex; align-items:center; min-height:44px; margin:0; color:#c4d6ff; }
@@ -266,30 +278,13 @@
     min-height:clamp(31rem,44vw,38rem);
     padding:7.2rem var(--gutter) clamp(2.25rem,5vw,4rem);
   }
-  #studio-pricing .glass-landscape img { height: 100%; }
-  #studio-pricing .glass-laptop img {
-    width: 84%;
-    object-position: 44% 60%;
-    mask-image: linear-gradient(100deg, #000 69%, transparent);
-    -webkit-mask-image: linear-gradient(100deg, #000 69%, transparent);
-  }
-  #studio-pricing .glass-room img {
-    object-position: center;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
   #studio-pricing .glass-pane { padding:clamp(1.6rem,2.6vw,2.4rem); }
   #studio-pricing .glass-details { width: min(90%, 76rem); }
   #studio-pricing .glass-included {
-    display: grid;
-    grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr);
-    align-items: start;
-    gap: clamp(2rem,5vw,5rem);
-    padding-block: 1.75rem 1.25rem;
-    border-top: 1px solid #33415a;
+    margin-inline: auto var(--gutter);
+    padding-block: .5rem clamp(1rem,2vw,2rem);
   }
-  #studio-pricing .glass-included-heading { font-size: clamp(1.9rem,3.2vw,2.7rem); }
-  #studio-pricing .studio-spec:first-child { border-top: 0; padding-top: .15rem; }
+  #studio-pricing .glass-included-heading { font-size: clamp(1.65rem,2.3vw,2.2rem); }
 }
 @media (max-width: 700px) {
   #plans.studio-ready { scroll-margin-top:56px; }
@@ -299,15 +294,21 @@
 @media (max-width: 350px) {
   #studio-pricing .glass-stage { --gutter:.55rem; }
   #studio-pricing .glass-nav { gap:.18rem; }
+  #studio-pricing .glass-benefit-trigger {
+    grid-template-columns: 1rem minmax(0,1fr) auto .65rem;
+    gap: .2rem;
+    padding-inline: .4rem;
+  }
   #studio-pricing .glass-tab { padding-inline:.1rem; font-size:.7rem; }
 
 }
-/* Give enlarged text room to wrap without compressing the feature description. */
-@media (max-width: 23em) {
-  #studio-pricing .studio-spec { grid-template-columns: 1fr; gap: .2rem; }
+@media (max-width:700px) {
+  .site-header .nav { flex-wrap: wrap; row-gap: 0; }
+  .site-header .navlinks { flex-wrap: wrap; margin-inline-start: auto; max-width: 100%; }
+  .site-header .navlinks .navcta { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 }
 @media (prefers-reduced-transparency:reduce) {
-  #studio-pricing :is(.glass-tabs,.glass-prev,.glass-next) {
+  #studio-pricing :is(.glass-tabs,.glass-prev,.glass-next,.glass-benefit,.glass-benefit[data-open="true"]) {
     background:#1e2a3c;
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
@@ -315,6 +316,7 @@
 }
 @media (prefers-reduced-motion:reduce) {
   #studio-pricing .glass-rail { scroll-behavior:auto; }
+  #studio-pricing :is(.glass-benefit,.glass-benefit-toggle,.glass-benefit-panel) { transition: none; }
 }
 
 /* This line follows the cable on the desk. Each stop belongs to its own tier panel. */

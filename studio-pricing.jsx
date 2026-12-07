@@ -2,6 +2,33 @@ import React, {useLayoutEffect, useRef, useState} from 'react';
 import {flushSync} from 'react-dom';
 import {createRoot} from 'react-dom/client';
 
+const benefitIcons = {
+  budget: 'M3 7h16a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2V7Zm0 0V6a2 2 0 0 1 2-2h11v3m5 4h-5v4h5',
+  accounts: 'M3 21h18M5 21V4h10v17m0-12h4v12M8 8h1m2 0h1M8 12h1m2 0h1m-4 9v-5h4v5',
+  connection: 'M2.5 8a15.5 15.5 0 0 1 19 0M5.5 12a10.5 10.5 0 0 1 13 0m-10 4a5.7 5.7 0 0 1 7 0M12 20h.01',
+  tracking: 'M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M8 14l3-4 3 2 3-5',
+  swaps: 'M4 9a8 8 0 0 1 14-3l2 3m0-5v5h-5M20 15a8 8 0 0 1-14 3l-2-3m0 5v-5h5',
+  bonus: 'M3 6.5c3.1-1.3 6.3-1 9 1.1 2.7-2.1 5.9-2.4 9-1.1v12c-3.2-1.1-6-1-9 1.2-3-2.2-5.8-2.3-9-1.2Zm9 1.1v12.1'
+};
+
+function readFeature(row) {
+  const topic = row.dataset.topic;
+  const value = row.querySelector('[data-spec]')?.textContent.trim();
+  const tags = {
+    budget: value && value + ' FEE',
+    accounts: value && value + (value === '1' ? ' BM' : ' BMs'),
+    connection: value && value + (value === '1' ? ' LINE' : ' LINES'),
+    tracking: 'NATIVE',
+    swaps: value?.toUpperCase(),
+    bonus: 'BONUS'
+  };
+  return {
+    topic, tag: tags[topic],
+    title: row.querySelector('summary')?.textContent.trim(),
+    description: row.querySelector('p')?.textContent.trim()
+  };
+}
+
 // The same HTML supplies the no-JavaScript offer and the interactive plan picker.
 function readOffer(source) {
   const plans = Array.from(source.querySelectorAll('.access-plan'), article => {
@@ -11,7 +38,7 @@ function readOffer(source) {
       name: button.dataset.plan,
       price: rate.querySelector('strong').textContent.trim(),
       invoice: rate.nextElementSibling.textContent.trim(),
-      features: Array.from(article.querySelectorAll('.plan-features li'), li => li.textContent.trim()),
+      features: Array.from(article.querySelectorAll('.plan-features li'), readFeature),
       benefits: {
         workspaces: Array.from(article.querySelectorAll('[data-benefit="workspaces"]'), el => Number(el.textContent)),
         connections: article.querySelector('[data-benefit="connections"]')?.textContent,
@@ -33,22 +60,6 @@ function readOffer(source) {
   };
 }
 
-// The published text stays intact; these short row labels help people scan it.
-const featureLabels = [
-  [/top-up fees/i, 'Ad spend'],
-  [/verified US Meta Business Manager|isolated US Meta Business Managers/i, 'Accounts'],
-  [/dedicated US 5G modem/i, 'Connection'],
-  [/own Meta Pixel|own Pixel|Native pixel/i, 'Tracking'],
-  [/Pre-warmed US profile/i, 'Launch'],
-  [/standby Business Managers?/i, 'Continuity'],
-  [/free replacements|priority replacements|same-day replacements/i, 'Replacements'],
-  [/team seats/i, 'Team access']
-];
-
-function labelFeature(feature) {
-  return featureLabels.find(([pattern]) => pattern.test(feature))?.[1] || 'Included';
-}
-
 function BenefitStrip({plan}) {
   const {workspaces, connections, seats} = plan.benefits;
   const total = workspaces.reduce((sum, count) => sum + count, 0);
@@ -61,23 +72,36 @@ function BenefitStrip({plan}) {
   </dl>;
 }
 
-// Lead with the reason to pick this tier. Keep each published inclusion and qualifier together.
-const firstBenefits = {
-  Solo: ['Accounts', 'Connection', 'Launch'],
-  'Growth Partner': ['Continuity', 'Accounts', 'Connection'],
-  Enterprise: ['Accounts', 'Team access', 'Continuity']
-};
-
-function FeatureList({plan}) {
-  const rows = plan.features.map(text => ({text, label: labelFeature(text)}));
-  const order = firstBenefits[plan.name] ?? [];
-  const rank = row => order.includes(row.label) ? order.indexOf(row.label) : order.length;
-  rows.sort((a, b) => rank(a) - rank(b));
-  return <dl className="studio-specs">
-    {rows.map(({text, label}) => <div className="studio-spec" key={text}>
-      <dt>{label}</dt><dd>{text}</dd>
-    </div>)}
-  </dl>;
+function IncludedBenefits({plan}) {
+  const [openTopic, setOpenTopic] = useState(null);
+  return <section className="glass-included" aria-labelledby="glass-included-title">
+    <h3 className="glass-included-heading" id="glass-included-title">Included with {plan.name}</h3>
+    <div className="glass-accordion">
+      {plan.features.map(({topic, title, tag, description}) => {
+        const isOpen = openTopic === topic;
+        const id = 'glass-benefit-' + topic;
+        return <div key={topic} className="glass-benefit" data-open={isOpen}>
+          <h4 className="glass-benefit-heading">
+            <button className="glass-benefit-trigger" id={id + '-trigger'} type="button"
+              aria-expanded={isOpen} aria-controls={id + '-panel'}
+              onClick={() => setOpenTopic(isOpen ? null : topic)}>
+              <svg className="glass-benefit-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={benefitIcons[topic]} />
+              </svg>
+              <span className="glass-benefit-title">{title}</span>
+              <span className="glass-benefit-tag">{tag}</span>
+              <span className="glass-benefit-toggle" aria-hidden="true">+</span>
+            </button>
+          </h4>
+          <div className="glass-benefit-panel" id={id + '-panel'} role="region"
+            aria-labelledby={id + '-trigger'} aria-hidden={!isOpen} inert={!isOpen}>
+            <div className="glass-benefit-inner"><p>{description}</p></div>
+          </div>
+        </div>;
+      })}
+    </div>
+  </section>;
 }
 
 function initialSelection(plans) {
@@ -111,9 +135,7 @@ function StudioPricing({offer, section, source}) {
     if (!rail?.clientWidth) return;
     const last = plans.length - 1;
     const position = Math.max(0, Math.min(last, rail.scrollLeft / rail.clientWidth));
-    if (window.matchMedia('(min-width: 760px)').matches) {
-      section.style.setProperty('--desktop-desk-pan', (last ? position / last * 100 : 0) + '%');
-    }
+    section.style.setProperty('--desk-pan', (last ? position / last * 100 : 0) + '%');
     const nearest = Math.round(position);
     if (scrollEvent && nearest !== selected) {
       // Paint the new tab and details in the same frame the next panel becomes dominant.
@@ -195,16 +217,6 @@ function StudioPricing({offer, section, source}) {
       <div className="glass-rail" id="glass-plan-rail" ref={railRef} onScroll={syncFromRail}
         onPointerDown={() => setDestination(null)} onWheel={() => setDestination(null)}>
         <div className="glass-track" style={{'--plan-count': plans.length}}>
-          <div className="glass-landscape" aria-hidden="true">
-            <picture className="glass-laptop">
-              <source media="(min-width: 760px)" srcSet="assets/studio-laptop-1100.webp" />
-              <img src="assets/studio-laptop-600.webp" alt="" loading="lazy" decoding="async" />
-            </picture>
-            <picture className="glass-room">
-              <source media="(min-width: 760px)" srcSet="assets/workspace-panorama-2172.webp" />
-              <img src="assets/workspace-panorama-1600.webp" alt="" loading="lazy" decoding="async" />
-            </picture>
-          </div>
           {plans.map((item, i) => (
             <section key={item.name} className="glass-slide" role="tabpanel"
               id={`glass-panel-${i}`} aria-labelledby={`glass-tab-${i}`} aria-hidden={i !== selected} inert={i !== selected}>
@@ -218,12 +230,9 @@ function StudioPricing({offer, section, source}) {
           ))}
         </div>
       </div>
+      <IncludedBenefits key={plan.name} plan={plan} />
     </div>
     <div className="glass-details">
-      <section className="glass-included" aria-labelledby="glass-included-title">
-        <h3 className="glass-included-heading" id="glass-included-title">Included with {plan.name}</h3>
-        <FeatureList plan={plan} />
-      </section>
       <details className="studio-disclosure studio-billing">
         <summary>{offer.billingHeading}</summary>
         <p>{plan.invoice}</p>
@@ -241,5 +250,12 @@ const section = mount?.closest('#plans');
 const source = section?.querySelector('.managed-plans');
 if (mount && source) {
   const offer = readOffer(source);
-  if (offer.plans.length && offer.plans.every(plan => plan.benefits.workspaces.length && plan.benefits.connections && plan.benefits.seats)) createRoot(mount).render(<StudioPricing offer={offer} section={section} source={source} />);
+  const complete = offer.plans.every(({benefits, features}) =>
+    benefits.workspaces.length && benefits.connections && benefits.seats &&
+    features.length === Object.keys(benefitIcons).length &&
+    features.every(feature => feature.title && feature.description && feature.tag)
+  );
+  if (offer.plans.length && complete) {
+    createRoot(mount).render(<StudioPricing offer={offer} section={section} source={source} />);
+  }
 }

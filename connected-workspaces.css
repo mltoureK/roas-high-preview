@@ -1,32 +1,32 @@
-/* Three square views of one continuous desk photograph. */
+/* A single photograph stays in view as the offer passes over it. Its horizontal
+   position follows the native scroll rail, including the space between tiers. */
 #studio-pricing .glass-stage {
-  --desk: url('assets/connected-panorama.webp');
-  --desk-sky: #070d19;
-  background: var(--desk-sky);
+  --desk: url('assets/glass-desk-panorama.webp');
+  display: grid;
+  grid-template: auto auto / minmax(0,1fr);
+  isolation: isolate;
   container-type: inline-size;
+  background: #070d19;
 }
 @media (max-width: 400px) and (max-resolution: 2dppx) {
-  #studio-pricing .glass-stage { --desk: url('assets/connected-panorama-2400.webp'); }
+  #studio-pricing .glass-stage { --desk: url('assets/glass-desk-panorama-2400.webp'); }
 }
-#studio-pricing .glass-landscape {
-  background: linear-gradient(var(--desk-sky), #050b19);
-}
-#studio-pricing .glass-landscape picture {
-  display: none;
-}
-#studio-pricing .glass-landscape::before {
+#studio-pricing .glass-stage::after {
   content: "";
-  position: absolute;
-  inset: clamp(24px, 7cqw, 48px) 0 auto;
-  aspect-ratio: 3;
-  background: var(--desk) center / 100% 100% no-repeat;
-  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 86%, transparent);
+  position: sticky;
+  top: 3.5rem;
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: start;
+  z-index: -1;
+  width: 100%;
+  height: 108cqw;
+  pointer-events: none;
+  background: var(--desk) var(--desk-pan,0%) 100% / 300% auto no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
 }
-#studio-pricing .glass-landscape::after { display: none; }
-#studio-pricing .glass-stage::before {
-  height: 3.75rem;
-  background: linear-gradient(var(--pricing-ink), rgb(8 18 36 / 0%));
-}
+#studio-pricing .glass-rail { grid-area: 1 / 1; }
+#studio-pricing .glass-included { grid-area: 2 / 1; }
+#studio-pricing .glass-stage::before { height: 3.75rem; }
 /* On short phones, give up space above the panel before reducing its contents. */
 @media (max-width: 759px) {
   #plans.studio-ready > #pricing-heading { padding-block: .5rem .25rem; }
@@ -36,7 +36,6 @@
   }
   #studio-pricing .glass-pane { padding: clamp(.85rem, 4vw, 1.25rem); }
   #studio-pricing .glass-nav { top: .35rem; }
-  #studio-pricing .glass-landscape::before { inset-block-start: 1.15rem; }
 }
 @media (min-width: 520px) and (max-width: 759px) {
   #studio-pricing .glass-stage {
@@ -51,31 +50,16 @@
   #studio-pricing .glass-cta { margin-top: .65rem; }
 }
 @media (min-width: 760px) {
-  #studio-pricing .glass-stage {
-    isolation: isolate;
-    background: radial-gradient(ellipse at 45% 53%,#13223a 0%,#0b1425 50%,#070e1d 100%);
-  }
   #studio-pricing .glass-stage::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    inset-block: 0;
-    left: max(0px, calc((100% - 83rem) / 2));
-    width: min(59%, 48rem, calc(100% - var(--sheet-width) - var(--gutter) - .75rem));
-    background-image: var(--desk);
-    background-repeat: no-repeat;
-    background-size: 300% auto;
-    background-position: var(--desktop-desk-pan, 0%) 48%;
-    mask-image: linear-gradient(to right, transparent, #000 4%, #000 83%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 89%, transparent);
+    top: 4rem;
+    width: min(100%,max(72%,calc(100svh + 7rem)),76rem);
+    margin-inline: auto;
+    height: min(82svh,80cqw,56rem);
+    background-position-y: 30%;
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent), linear-gradient(to bottom, transparent, black 9%, black 84%, transparent);
     mask-composite: intersect;
   }
-  #studio-pricing .glass-stage::before {
-    height: 8rem;
-    background: linear-gradient(to bottom,#081224 0%,rgb(8 18 36 / 70%) 45%,transparent);
-  }
-  #studio-pricing .glass-rail { position: relative; z-index: 0; }
-  #studio-pricing .glass-landscape { display: none; }
+  #studio-pricing .glass-stage::before { height: 8rem; }
   #studio-pricing .glass-slide {
     min-height: clamp(29rem, 48vw, 40rem);
     align-items: center;

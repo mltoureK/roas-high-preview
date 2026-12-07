@@ -7,10 +7,10 @@
 <title>ROAS HIGH — Connected workspace preview</title>
 <link rel="stylesheet" href="styles.css?v=draft-first-billing">
 <link rel="stylesheet" href="studio-story.css">
-<link rel="stylesheet" href="studio-pricing.css?v=inline-benefits">
-<link rel="preload" as="image" href="assets/connected-panorama-2400.webp" media="(max-width: 400px) and (max-resolution: 2dppx)">
-<link rel="preload" as="image" href="assets/connected-panorama.webp" media="not all and (max-width: 400px) and (max-resolution: 2dppx)">
-<link rel="stylesheet" href="connected-workspaces.css?v=inline-benefits">
+<link rel="stylesheet" href="studio-pricing.css?v=glass-accordions">
+<link rel="preload" as="image" href="assets/glass-desk-panorama-2400.webp" media="(max-width: 400px) and (max-resolution: 2dppx)">
+<link rel="preload" as="image" href="assets/glass-desk-panorama.webp" media="not all and (max-width: 400px) and (max-resolution: 2dppx)">
+<link rel="stylesheet" href="connected-workspaces.css?v=glass-accordions">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -464,12 +464,30 @@
           <p class="rate"><strong>$999</strong> / month</p>
           <p>$0 setup · <strong>$999 due today</strong></p>
           <ul class="plan-features" role="list">
-            <li>0% top-up fees. Pay Meta directly.</li>
-            <li><span data-benefit="workspaces">1</span> verified US Meta Business Manager, 1 ad account, and 1 aged US Page</li>
-            <li><span data-benefit="connections">1</span> dedicated US 5G modem with a static session</li>
-            <li>Your own Meta Pixel, native Dataset, and Conversions API (CAPI)</li>
-            <li>Pre-warmed US profile and a first 72-hour scaling guide</li>
-            <li>Up to 2 free replacements per month with 24-hour turnaround and <span data-benefit="seats">1</span> starter seat</li>
+            <li data-topic="budget"><details name="solo-benefits">
+              <summary>Keep 100% of your ad budget</summary>
+              <p>Pay Meta with your own card. <span data-spec>0%</span> top-up fees. Keep any cashback your card earns.</p>
+            </details></li>
+            <li data-topic="accounts"><details name="solo-benefits">
+              <summary>Isolated US Business Managers</summary>
+              <p><span data-benefit="workspaces" data-spec>1</span> verified US Business Manager, 1 ad account and 1 aged US Page. Includes <span data-benefit="seats">1</span> starter seat.</p>
+            </details></li>
+            <li data-topic="connection"><details name="solo-benefits">
+              <summary>Dedicated US 5G mobile lines</summary>
+              <p><span data-benefit="connections" data-spec>1</span> dedicated US 5G modem with a static session, ready in Multilogin.</p>
+            </details></li>
+            <li data-topic="tracking"><details name="solo-benefits">
+              <summary>Full Pixel &amp; CAPI ownership</summary>
+              <p>Own your Meta Pixel, native Dataset and Conversions API inside your workspace.</p>
+            </details></li>
+            <li data-topic="swaps"><details name="solo-benefits">
+              <summary>Workspace swap protection</summary>
+              <p>Up to 2 free replacements per month, with a <span data-spec>24h</span> turnaround.</p>
+            </details></li>
+            <li data-topic="bonus"><details name="solo-benefits">
+              <summary>72-hour launch guide</summary>
+              <p>Start with a pre-warmed US profile and a guide to your first 72 hours of scaling.</p>
+            </details></li>
           </ul>
           <button type="button" class="btn-ghost" data-plan="Solo">Choose Solo</button>
         </article>
@@ -478,13 +496,30 @@
           <p class="rate"><strong>$1,999</strong> / month</p>
           <p>$0 setup · <strong>$1,999 due today</strong></p>
           <ul class="plan-features" role="list">
-            <li>0% top-up fees</li>
-            <li><span data-benefit="workspaces">2</span> isolated US Meta Business Managers, 2 ad accounts total, and 2 aged US Pages</li>
-            <li><span data-benefit="connections">2</span> dedicated US 5G modems to run both Business Managers at once</li>
-            <li>Your own Pixel with separate Datasets and CAPI for each Business Manager</li>
-            <li>1 live standby Business Manager and pre-launch URL audits</li>
-            <li>Unlimited same-day replacements with under 2-hour priority turnaround</li>
-            <li><span data-benefit="seats">2</span> team seats and a Slack or Telegram support channel</li>
+            <li data-topic="budget"><details name="growth-partner-benefits">
+              <summary>Keep 100% of your ad budget</summary>
+              <p>Pay Meta with your own card. <span data-spec>0%</span> top-up fees. Keep any cashback your card earns.</p>
+            </details></li>
+            <li data-topic="accounts"><details name="growth-partner-benefits">
+              <summary>Isolated US Business Managers</summary>
+              <p><span data-benefit="workspaces" data-spec>2</span> isolated US Business Managers, 2 ad accounts and 2 aged US Pages. Includes <span data-benefit="seats">2</span> team seats.</p>
+            </details></li>
+            <li data-topic="connection"><details name="growth-partner-benefits">
+              <summary>Dedicated US 5G mobile lines</summary>
+              <p><span data-benefit="connections" data-spec>2</span> dedicated US 5G modems, ready in Multilogin so you can run both workspaces at once.</p>
+            </details></li>
+            <li data-topic="tracking"><details name="growth-partner-benefits">
+              <summary>Full Pixel &amp; CAPI ownership</summary>
+              <p>Own your Pixel, with separate Datasets and Conversions API connections for each Business Manager.</p>
+            </details></li>
+            <li data-topic="swaps"><details name="growth-partner-benefits">
+              <summary>Workspace swap protection</summary>
+              <p>Unlimited same-day replacements with <span data-spec>&lt;2h</span> priority turnaround. Support via Slack or Telegram.</p>
+            </details></li>
+            <li data-topic="bonus"><details name="growth-partner-benefits">
+              <summary>Backup &amp; launch support</summary>
+              <p>1 live standby Business Manager and pre-launch URL audits.</p>
+            </details></li>
           </ul>
           <button type="button" class="btn" data-plan="Growth Partner">Choose Growth Partner</button>
         </article>
@@ -493,13 +528,30 @@
           <p class="rate"><strong>$4,999</strong> / month</p>
           <p>$0 setup · <strong>$4,999 due today</strong></p>
           <ul class="plan-features" role="list">
-            <li>0% top-up fees with unlimited multi-channel spend</li>
-            <li><span data-benefit="workspaces">3</span> isolated US Meta Business Managers and <span data-benefit="workspaces">1</span> US workspace for TikTok and Google</li>
-            <li><span data-benefit="connections">4</span> dedicated US 5G modems with no IP overlap across channels</li>
-            <li>Native pixel and data ownership across platforms</li>
-            <li>2 live standby Business Managers, compliance reviews, and custom landing page setup</li>
-            <li>Unlimited priority replacements with under 1-hour turnaround</li>
-            <li><span data-benefit="seats">Unlimited</span> team seats and a dedicated support channel</li>
+            <li data-topic="budget"><details name="enterprise-benefits">
+              <summary>Keep 100% of your ad budget</summary>
+              <p><span data-spec>0%</span> top-up fees and unlimited multi-channel spend. Pay Meta directly and keep any cashback your card earns.</p>
+            </details></li>
+            <li data-topic="accounts"><details name="enterprise-benefits">
+              <summary>Isolated US Business Managers</summary>
+              <p><span data-benefit="workspaces" data-spec>3</span> isolated US Business Managers and <span data-benefit="workspaces">1</span> US workspace for TikTok and Google. <span data-benefit="seats">Unlimited</span> team seats.</p>
+            </details></li>
+            <li data-topic="connection"><details name="enterprise-benefits">
+              <summary>Dedicated US 5G mobile lines</summary>
+              <p><span data-benefit="connections" data-spec>4</span> dedicated US 5G modems, ready in Multilogin with no IP overlap across channels.</p>
+            </details></li>
+            <li data-topic="tracking"><details name="enterprise-benefits">
+              <summary>Full Pixel &amp; CAPI ownership</summary>
+              <p>Own your native Pixel and data across platforms. Manage Meta Conversions API inside your workspace.</p>
+            </details></li>
+            <li data-topic="swaps"><details name="enterprise-benefits">
+              <summary>Workspace swap protection</summary>
+              <p>Unlimited priority replacements with <span data-spec>&lt;1h</span> turnaround and a dedicated support channel.</p>
+            </details></li>
+            <li data-topic="bonus"><details name="enterprise-benefits">
+              <summary>Backup &amp; launch support</summary>
+              <p>2 live standby Business Managers, compliance reviews and custom landing page setup.</p>
+            </details></li>
           </ul>
           <button type="button" class="btn-ghost" data-plan="Enterprise">Choose Enterprise</button>
         </article>
@@ -633,6 +685,6 @@
 </dialog>
 
 <script src="demo.js?v=studio-support" defer></script>
-<script src="studio-pricing.bundle.js?v=inline-benefits" defer></script>
+<script src="studio-pricing.bundle.js?v=glass-accordions" defer></script>
 </body>
 </html>
