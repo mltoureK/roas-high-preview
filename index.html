@@ -7,10 +7,10 @@
 <title>ROAS HIGH — Connected workspace preview</title>
 <link rel="stylesheet" href="styles.css?v=draft-first-billing">
 <link rel="stylesheet" href="studio-story.css">
-<link rel="stylesheet" href="studio-pricing.css?v=workspace-panorama">
+<link rel="stylesheet" href="studio-pricing.css?v=benefits-sheet">
 <link rel="preload" as="image" href="assets/connected-panorama-2400.webp" media="(max-width: 400px) and (max-resolution: 2dppx)">
 <link rel="preload" as="image" href="assets/connected-panorama.webp" media="not all and (max-width: 400px) and (max-resolution: 2dppx)">
-<link rel="stylesheet" href="connected-workspaces.css">
+<link rel="stylesheet" href="connected-workspaces.css?v=benefits-sheet">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -465,11 +465,11 @@
           <p>$0 setup · <strong>$999 due today</strong></p>
           <ul class="plan-features" role="list">
             <li>0% top-up fees. Pay Meta directly.</li>
-            <li>1 verified US Meta Business Manager, 1 ad account, and 1 aged US Page</li>
-            <li>1 dedicated US 5G modem with a static session</li>
+            <li><span data-benefit="workspaces">1</span> verified US Meta Business Manager, 1 ad account, and 1 aged US Page</li>
+            <li><span data-benefit="connections">1</span> dedicated US 5G modem with a static session</li>
             <li>Your own Meta Pixel, native Dataset, and Conversions API (CAPI)</li>
             <li>Pre-warmed US profile and a first 72-hour scaling guide</li>
-            <li>Up to 2 free replacements per month with 24-hour turnaround and 1 starter seat</li>
+            <li>Up to 2 free replacements per month with 24-hour turnaround and <span data-benefit="seats">1</span> starter seat</li>
           </ul>
           <button type="button" class="btn-ghost" data-plan="Solo">Choose Solo</button>
         </article>
@@ -479,12 +479,12 @@
           <p>$0 setup · <strong>$1,999 due today</strong></p>
           <ul class="plan-features" role="list">
             <li>0% top-up fees</li>
-            <li>2 isolated US Meta Business Managers, 2 ad accounts total, and 2 aged US Pages</li>
-            <li>2 dedicated US 5G modems to run both Business Managers at once</li>
+            <li><span data-benefit="workspaces">2</span> isolated US Meta Business Managers, 2 ad accounts total, and 2 aged US Pages</li>
+            <li><span data-benefit="connections">2</span> dedicated US 5G modems to run both Business Managers at once</li>
             <li>Your own Pixel with separate Datasets and CAPI for each Business Manager</li>
             <li>1 live standby Business Manager and pre-launch URL audits</li>
             <li>Unlimited same-day replacements with under 2-hour priority turnaround</li>
-            <li>2 team seats and a Slack or Telegram support channel</li>
+            <li><span data-benefit="seats">2</span> team seats and a Slack or Telegram support channel</li>
           </ul>
           <button type="button" class="btn" data-plan="Growth Partner">Choose Growth Partner</button>
         </article>
@@ -494,12 +494,12 @@
           <p>$0 setup · <strong>$4,999 due today</strong></p>
           <ul class="plan-features" role="list">
             <li>0% top-up fees with unlimited multi-channel spend</li>
-            <li>3 isolated US Meta Business Managers and 1 US workspace for TikTok and Google</li>
-            <li>4 dedicated US 5G modems with no IP overlap across channels</li>
+            <li><span data-benefit="workspaces">3</span> isolated US Meta Business Managers and <span data-benefit="workspaces">1</span> US workspace for TikTok and Google</li>
+            <li><span data-benefit="connections">4</span> dedicated US 5G modems with no IP overlap across channels</li>
             <li>Native pixel and data ownership across platforms</li>
             <li>2 live standby Business Managers, compliance reviews, and custom landing page setup</li>
             <li>Unlimited priority replacements with under 1-hour turnaround</li>
-            <li>Unlimited team seats and a dedicated support channel</li>
+            <li><span data-benefit="seats">Unlimited</span> team seats and a dedicated support channel</li>
           </ul>
           <button type="button" class="btn-ghost" data-plan="Enterprise">Choose Enterprise</button>
         </article>
@@ -633,6 +633,6 @@
 </dialog>
 
 <script src="demo.js?v=studio-support" defer></script>
-<script src="studio-pricing.bundle.js?v=rail-sync" defer></script>
+<script src="studio-pricing.bundle.js?v=benefits-sheet" defer></script>
 </body>
 </html>

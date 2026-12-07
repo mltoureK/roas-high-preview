@@ -78,3 +78,62 @@
     padding-bottom: 1.5rem;
   }
 }
+
+/* Let the space above the sheet give way first on a short phone. The intrinsic
+   height of the sheet still wins when someone increases their text size. */
+@media (max-width: 759px) {
+  #plans.has-visible-benefits > #pricing-heading {
+    padding-block: .5rem .25rem;
+  }
+  #plans.has-visible-benefits .glass-slide {
+    min-block-size: min(calc(100svh - 7rem - env(safe-area-inset-bottom, 0px)), calc(66cqw + 20rem));
+    padding-block: 6rem max(.7rem, env(safe-area-inset-bottom, 0px));
+  }
+  #plans.has-visible-benefits .glass-pane {
+    padding: clamp(.85rem, 3.8cqw, 1.25rem);
+  }
+  #plans.has-visible-benefits .glass-fit-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: stretch;
+    gap: .4rem;
+    margin-top: .7rem;
+  }
+  #plans.has-visible-benefits .glass-fit-actions > button {
+    margin: 0;
+    min-inline-size: 0;
+    min-height: 44px;
+    padding-inline: .2rem;
+    line-height: 1.2;
+  }
+  #plans.has-visible-benefits .glass-inclusions { font-size: .82rem; }
+  #plans.has-visible-benefits .glass-cta { font-size: .9rem; }
+  #plans.has-visible-benefits .glass-nav { top: .35rem; }
+  #plans.has-visible-benefits .glass-landscape::before { inset-block-start: 1.15rem; }
+}
+
+@media (max-width: 759px) and (max-height: 680px) {
+  #plans.has-visible-benefits .glass-pane { padding-block: .75rem; }
+  #plans.has-visible-benefits .glass-name { font-size: 2rem; }
+  #plans.has-visible-benefits .glass-summary { margin-top: .28rem; }
+  #plans.has-visible-benefits .glass-facts { margin-block: .48rem .26rem; }
+  #plans.has-visible-benefits .glass-facts > div { padding-top: .3rem; }
+  #plans.has-visible-benefits .glass-rate { margin-block: .32rem .12rem; }
+  #plans.has-visible-benefits .glass-fit-actions { margin-top: .46rem; }
+}
+
+/* A text-relative breakpoint also responds to larger reading sizes. */
+@container (max-width: 18rem) {
+  #plans.has-visible-benefits .glass-nav { grid-template-columns: minmax(0,1fr); }
+  #plans.has-visible-benefits :is(.glass-prev, .glass-next) { display: none; }
+  #plans.has-visible-benefits .glass-tab { white-space: normal; overflow-wrap: anywhere; }
+  #plans.has-visible-benefits :is(.glass-name, .glass-summary) { overflow-wrap: anywhere; }
+  #plans.has-visible-benefits :is(.glass-fit-actions, .glass-facts) { grid-template-columns: minmax(0,1fr); }
+  #plans.has-visible-benefits .glass-facts > div {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: .45rem;
+    padding-block: .25rem;
+  }
+}

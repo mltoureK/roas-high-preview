@@ -13,6 +13,11 @@ function readOffer(source) {
       price: rate.querySelector('strong').textContent.trim(),
       invoice: rate.nextElementSibling.textContent.trim(),
       features: Array.from(article.querySelectorAll('.plan-features li'), li => li.textContent.trim()),
+      benefits: {
+        workspaces: Array.from(article.querySelectorAll('[data-benefit="workspaces"]'), el => Number(el.textContent)),
+        connections: article.querySelector('[data-benefit="connections"]')?.textContent,
+        seats: article.querySelector('[data-benefit="seats"]')?.textContent
+      },
       button
     };
   });
@@ -51,6 +56,48 @@ const planSummaries = {
   Enterprise: 'Workspaces for Meta, TikTok and Google.'
 };
 
+const previewBenefits = new URLSearchParams(window.location.search).get('benefits') === '1';
+
+function benefitOutcome({name, benefits}) {
+  if (name === 'Solo') return 'Launch from a prepared workspace and pay Meta directly.';
+  if (name === 'Growth Partner') return 'Run two workspaces at once, with a standby Business Manager ready.';
+  const [meta, shared] = benefits.workspaces;
+  return `Use ${meta} workspaces for Meta and ${shared} for both TikTok and Google.`;
+}
+
+function BenefitStrip({plan}) {
+  const {workspaces, connections, seats} = plan.benefits;
+  const total = workspaces.reduce((sum, count) => sum + count, 0);
+  return <dl className="glass-facts" aria-label={plan.name + ' workspace benefits'}>
+    <div><dt>{total === 1 ? 'Workspace' : 'Workspaces'}</dt><dd>{total}</dd></div>
+    <div><dt>5G connections</dt><dd>{connections}</dd></div>
+    <div><dt>{plan.name === 'Solo' ? 'Starter seat' : 'Team seats'}</dt>
+      <dd className={seats === 'Unlimited' ? 'fact-word' : undefined}>{seats}</dd>
+    </div>
+  </dl>;
+}
+
+// Lead with the reason to pick this tier. Keep each published inclusion and qualifier together.
+const firstBenefits = {
+  Solo: ['Accounts', 'Connection', 'Launch'],
+  'Growth Partner': ['Continuity', 'Accounts', 'Connection'],
+  Enterprise: ['Accounts', 'Team access', 'Continuity']
+};
+
+function FeatureList({plan, prioritized = false}) {
+  const rows = plan.features.map(text => ({text, label: labelFeature(text)}));
+  if (prioritized) {
+    const order = firstBenefits[plan.name];
+    const rank = row => order.includes(row.label) ? order.indexOf(row.label) : order.length;
+    rows.sort((a, b) => rank(a) - rank(b));
+  }
+  return <dl className="studio-specs">
+    {rows.map(({text, label}) => <div className="studio-spec" key={text}>
+      <dt>{label}</dt><dd>{text}</dd>
+    </div>)}
+  </dl>;
+}
+
 function initialSelection(plans) {
   const aliases = {
     '#solo': 'Solo', '#growth-partner': 'Growth Partner',
@@ -74,7 +121,33 @@ function StudioPricing({offer, section, source}) {
   const resizeIndex = useRef(navigationIndex);
   const railRef = useRef(null);
   const tabsRef = useRef(null);
+  const benefitsRef = useRef(null);
+  const benefitsBodyRef = useRef(null);
+  const openerRef = useRef(null);
+  const [sheetPlan, setSheetPlan] = useState(null);
   const plan = plans[selected];
+  const useBenefitsSheet = previewBenefits && typeof window.HTMLDialogElement?.prototype.showModal === 'function';
+
+  function openBenefits(item, button) {
+    openerRef.current = button;
+    setSheetPlan(item);
+  }
+
+  useLayoutEffect(() => {
+    if (!sheetPlan) return;
+    const dialog = benefitsRef.current;
+    dialog.showModal();
+    benefitsBodyRef.current.scrollTop = 0;
+    document.documentElement.classList.add('workspace-benefits-open');
+    return () => document.documentElement.classList.remove('workspace-benefits-open');
+  }, [sheetPlan]);
+
+  function restoreFocus() {
+    setSheetPlan(null);
+    const trigger = openerRef.current;
+    const target = trigger?.closest('[inert]') ? tabsRef.current.children[selected] : trigger;
+    target?.focus({preventScroll: true});
+  }
 
   // Tabs, details and desktop artwork follow the displayed position, including mid-swipe.
   function syncFromRail(scrollEvent) {
@@ -112,6 +185,7 @@ function StudioPricing({offer, section, source}) {
   useLayoutEffect(() => {
     source.hidden = true;
     section.classList.add('studio-ready');
+    section.classList.toggle('has-visible-benefits', previewBenefits);
     const rail = railRef.current;
     scrollSlide(rail, resizeIndex.current, 'instant');
     syncFromRail();
@@ -131,7 +205,7 @@ function StudioPricing({offer, section, source}) {
       observer?.disconnect();
       window.removeEventListener('resize', resizeRail);
       source.hidden = false;
-      section.classList.remove('studio-ready');
+      section.classList.remove('studio-ready', 'has-visible-benefits');
     };
   }, [plans, section, source]);
 
@@ -181,11 +255,16 @@ function StudioPricing({offer, section, source}) {
               id={`glass-panel-${i}`} aria-labelledby={`glass-tab-${i}`} aria-hidden={i !== selected} inert={i !== selected}>
               <div className="glass-pane">
                 <h3 className="glass-name">{item.name}</h3>
-                <p className="glass-summary">{planSummaries[item.name]}{item.badge && <> <span className="glass-badge">{item.badge}</span></>}</p>
+                <p className="glass-summary">{previewBenefits ? benefitOutcome(item) : planSummaries[item.name]}{item.badge && <> <span className="glass-badge">{item.badge}</span></>}</p>
+                {previewBenefits && <BenefitStrip plan={item} />}
                 <p className="glass-rate"><strong>{item.price}</strong><span>USD / month</span></p>
                 <p className="glass-invoice">{item.invoice}</p>
                 <p className="glass-fine">Before tax. Ad spend is separate.</p>
-                <button className="glass-cta" type="button" onClick={() => item.button.click()}>Get My Workspace</button>
+                {useBenefitsSheet ? <div className="glass-fit-actions">
+                  <button type="button" className="glass-inclusions" aria-haspopup="dialog" aria-controls="glass-inclusions-dialog"
+                    onClick={event => openBenefits(item, event.currentTarget)}>See all {item.features.length} benefits</button>
+                  <button className="glass-cta" type="button" onClick={() => item.button.click()}>Get My Workspace</button>
+                </div> : <button className="glass-cta" type="button" onClick={() => item.button.click()}>Get My Workspace</button>}
               </div>
             </section>
           ))}
@@ -193,14 +272,10 @@ function StudioPricing({offer, section, source}) {
       </div>
     </div>
     <div className="glass-details">
-      <details className="studio-disclosure">
+      {!useBenefitsSheet && <details className="studio-disclosure">
         <summary>Included with {plan.name}</summary>
-        <dl className="studio-specs">
-          {plan.features.map(feature => <div key={feature} className="studio-spec">
-            <dt>{labelFeature(feature)}</dt><dd>{feature}</dd>
-          </div>)}
-        </dl>
-      </details>
+        <FeatureList plan={plan} />
+      </details>}
       <details className="studio-disclosure studio-billing">
         <summary>{offer.billingHeading}</summary>
         <p>{offer.terms} {offer.billingText}</p>
@@ -209,6 +284,16 @@ function StudioPricing({offer, section, source}) {
         <a href={offer.addonHref}>{offer.addonText}</a>
       </details>
     </div>
+    {useBenefitsSheet && <dialog id="glass-inclusions-dialog" ref={benefitsRef} className="glass-benefits-dialog"
+      aria-labelledby="glass-inclusions-title" onClose={restoreFocus}>
+      <div className="glass-benefits-header">
+        <h3 id="glass-inclusions-title">Included with {(sheetPlan ?? plan).name}</h3>
+        <button className="glass-benefits-close" type="button" onClick={() => benefitsRef.current.close()}>Close</button>
+      </div>
+      <div className="glass-benefits-body" ref={benefitsBodyRef} tabIndex={0} role="region" aria-label="Plan benefits">
+        <FeatureList plan={sheetPlan ?? plan} prioritized />
+      </div>
+    </dialog>}
   </>;
 }
 
