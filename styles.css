@@ -1385,6 +1385,13 @@ details.handoff-checklist summary::after { color:#a9caff; }
   padding-inline: var(--entry-gutter);
   margin-bottom: clamp(.65rem, 1.8vw, 1.2rem);
 }
+#demo .entry-title p {
+  margin: 0 0 .15rem;
+  color: #c5d4e6;
+  font-size: .8125rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
 #demo .entry-heading h2 {
   margin: 0;
   color: #f6f7fa;
@@ -1498,6 +1505,10 @@ details.handoff-checklist summary::after { color:#a9caff; }
 }
 #demo .entry-invitation:hover { color: #fff; text-decoration: underline; text-underline-offset: .2rem; }
 #demo .entry-layout button:focus-visible { outline: 3px solid #c9e0ff; outline-offset: 3px; }
+@media (max-width: 719px) {
+  #demo .entry-layout { padding-top: .5rem; }
+  #demo .entry-heading { margin-bottom: .4rem; }
+}
 @media (max-width: 360px) {
   #demo .entry-layout { --cue-width: 62px; }
   #demo .entry-heading h2 { font-size: 2.65rem; }

@@ -123,9 +123,8 @@
   }
 }
 @media (max-width: 759px) {
-  .support-scene { align-items:start; justify-items:end; }
+  .support-scene { justify-items:end; }
   .support-scene .feature-caption {
-    top:calc(0px - var(--scene-inset) - 3.75rem);
     padding:.5rem clamp(.75rem,3.2vw,1.4rem) .375rem;
   }
   .support-scene .feature-caption h3 { font-size:clamp(1.4rem,6.2vw,2.45rem); }
