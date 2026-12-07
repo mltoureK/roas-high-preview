@@ -148,30 +148,29 @@
 }
 
 #request {
-  --ink: #172537;
-  color-scheme: light;
-  border-top: 1px solid var(--line);
+  --ink: #f8f7f2;
+  --ink-2: #ced6e3;
+  --ink-3: #acb8cc;
+  --surface: #182338;
+  --bg: #111b2e;
+  --line: #384359;
+  --line-strong: #536076;
+  --accent: #afc2ff;
+  color-scheme: dark;
+  border: 0;
   width: 100%;
-  padding: clamp(2.4rem,6.5vw,6.5rem) max(1.25rem,calc((100% - 70rem)/2));
+  padding: clamp(2.8rem,7vw,7rem) max(1.25rem,calc((100% - 70rem)/2));
   color: var(--ink);
-  background: linear-gradient(150deg, #fbf9f4, var(--bg) 55%);
+  background: linear-gradient(#050b19, #0d1526);
 }
-#request .two-col { gap: clamp(2.5rem, 8vw, 7rem); }
-#request :is(.form-card,.faq-col,.field) { min-width: 0; }
+#request .two-col { gap: clamp(2.5rem, 8vw, 7rem); padding-top: clamp(2rem, 4vw, 4rem); border-top: 1px solid var(--line); }
 #request .form-card { padding: 0; border: 0; background: transparent; }
 #request .form-card h2, #request .faq-col h3 { font: 400 clamp(2rem,3.6vw,3.4rem)/1.05 Georgia,serif; letter-spacing: -.05em; }
-#request .field :is(input,select) {
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  background: var(--surface);
-  border-color: #888d91;
-}
-#request .field input::placeholder { color: #666b72; opacity: 1; }
-#request .field :is(input,select):focus { border-color: var(--accent); }
-#request .field input:user-invalid { border-color: #9a3a30; }
-#request .btn { min-height: 46px; }
-#request .plan-chip { color: #253e69; background: #e3eaf2; }
+#request .field input, #request .field select { min-height: 46px; }
+#request .field input::placeholder { color: #a3afc2; }
+#request .btn { min-height: 46px; background:#2447df; color: white; }
+#request .btn:hover { background:#3455e8; }
+#request .plan-chip { color:#dce4ff; background:#263455; }
 #request .faq-col .stack { gap:0; }
 #request .faq-col details { border: 0; border-bottom: 1px solid var(--line); background:transparent; border-radius:0; padding-inline:0; }
-.site-footer.wrap { background:var(--bg); color:var(--ink-2); width:100%; border-color:var(--line); padding-inline:max(1.25rem,calc((100% - 70rem)/2)); }
+.site-footer.wrap { background:#0d1526; color:#b8c4d7; width:100%; border-color:#384359; padding-inline:max(1.25rem,calc((100% - 70rem)/2)); }
