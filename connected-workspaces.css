@@ -1,7 +1,7 @@
 /* A single photograph stays in view as the offer passes over it. Its horizontal
    position follows the native scroll rail, including the space between tiers. */
 #studio-pricing .glass-stage {
-  --desk: url('assets/glass-desk-panorama.webp');
+  --desk: url('assets/connected-panorama.webp');
   display: grid;
   grid-template: auto auto / minmax(0,1fr);
   isolation: isolate;
@@ -9,7 +9,7 @@
   background: #070d19;
 }
 @media (max-width: 400px) and (max-resolution: 2dppx) {
-  #studio-pricing .glass-stage { --desk: url('assets/glass-desk-panorama-2400.webp'); }
+  #studio-pricing .glass-stage { --desk: url('assets/connected-panorama-2400.webp'); }
 }
 #studio-pricing .glass-stage::after {
   content: "";
