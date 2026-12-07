@@ -1372,11 +1372,18 @@ details.handoff-checklist summary::after { color:#a9caff; }
 #demo [data-screen=workspace] { max-width: none; background: transparent; color: inherit; }
 #demo .entry-layout {
   --entry-gutter: max(clamp(1rem, 4.8vw, 3rem), calc((100% - 70rem) / 2));
-  padding-block: clamp(1.5rem, 4.5vw, 3.8rem) clamp(.75rem, 2.5vw, 1.8rem);
+  --play-center: clamp(58px, 19vw, 110px);
+  --play-size: clamp(48px, 14vw, 60px);
+  --cue-width: clamp(70px, 22vw, 104px);
+  padding-block: clamp(.9rem, 2.8vw, 2rem) .5rem;
 }
 #demo .entry-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
   padding-inline: var(--entry-gutter);
-  margin-bottom: clamp(1.2rem, 3vw, 2.4rem);
+  margin-bottom: clamp(.65rem, 1.8vw, 1.2rem);
 }
 #demo .entry-heading h2 {
   margin: 0;
@@ -1384,23 +1391,24 @@ details.handoff-checklist summary::after { color:#a9caff; }
   font: 400 clamp(3.25rem, 9.8vw, 6.3rem)/1 Georgia, "Times New Roman", serif;
   letter-spacing: -.065em;
 }
-#demo .entry-console { width: 100%; min-width: 0; }
 #demo .entry-row {
   position: relative;
-  isolation: isolate;
+  height: calc(var(--play-size) + 16px);
+}
+#demo .entry-clip {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  height: clamp(205px, 28svh, 260px);
   border-block: 1px solid #536078;
   background: #232323;
 }
 #demo .entry-canvas {
   --play-x: 26.9%;
   --play-y: 24.35%;
-  --play-size: 60px;
   position: absolute;
-  left: clamp(79px, 20vw, 110px);
-  top: 54%;
-  width: max(clamp(1460px, 375vw, 1610px), 130%);
+  left: calc(var(--play-center) + 4px);
+  top: 50%;
+  width: max(clamp(1180px, 375vw, 1610px), 130%);
   transform: translate(calc(0% - var(--play-x)), calc(0% - var(--play-y)));
 }
 #demo .entry-canvas img {
@@ -1448,9 +1456,10 @@ details.handoff-checklist summary::after { color:#a9caff; }
 #demo .entry-row .entry-play:hover { background: #3264a4; }
 #demo .entry-play-cue {
   position: absolute;
-  left: calc(var(--play-x) + var(--play-size) / 2 - 9px);
-  top: calc(var(--play-y) + var(--play-size) / 2 - 4px);
-  width: clamp(93px, 28vw, 120px);
+  z-index: 1;
+  left: calc(var(--play-center) + var(--play-size) / 2 - 9px);
+  top: calc(50% + var(--play-size) / 2 - 5px);
+  width: var(--cue-width);
   height: auto;
   color: #87b8ff;
   pointer-events: none;
@@ -1466,10 +1475,7 @@ details.handoff-checklist summary::after { color:#a9caff; }
   cursor: pointer;
 }
 #demo .entry-expand {
-  position: absolute;
-  z-index: 1;
-  top: .35rem;
-  right: .5rem;
+  flex: 0 0 44px;
   width: 44px;
   padding: 0;
   border: 1px solid #7889a2;
@@ -1479,8 +1485,11 @@ details.handoff-checklist summary::after { color:#a9caff; }
 #demo .entry-expand svg { width: 1.15rem; height: 1.15rem; }
 #demo .entry-expand:hover { color: white; background: #263a54; }
 #demo .entry-invitation {
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - var(--play-center) - var(--play-size) / 2 - var(--cue-width) - var(--entry-gutter));
   gap: .55rem;
-  margin: .2rem var(--entry-gutter) 0;
+  margin: 0 var(--entry-gutter) 0 calc(var(--play-center) + var(--play-size) / 2 + var(--cue-width));
   padding: .55rem 0;
   border: 0;
   background: transparent;
@@ -1489,14 +1498,16 @@ details.handoff-checklist summary::after { color:#a9caff; }
 }
 #demo .entry-invitation:hover { color: #fff; text-decoration: underline; text-underline-offset: .2rem; }
 #demo .entry-layout button:focus-visible { outline: 3px solid #c9e0ff; outline-offset: 3px; }
+@media (max-width: 360px) {
+  #demo .entry-layout { --cue-width: 62px; }
+  #demo .entry-heading h2 { font-size: 2.65rem; }
+  #demo .entry-invitation { font-size: .825rem; gap: .3rem; }
+}
 @media (min-width: 720px) {
-  #demo .entry-row { height: clamp(250px, 26vw, 340px); }
-  #demo .entry-canvas {
-    --play-size: 66px;
-    left: max(112px, 9.1vw);
-    top: clamp(138px, 11.3vw, 60%);
+  #demo .entry-layout {
+    --play-size: 62px;
+    --play-center: max(112px, 9.1vw);
   }
-  #demo .entry-expand { top: .8rem; right: max(1rem, 2vw); }
 }
 
 @media (max-width:700px) {
