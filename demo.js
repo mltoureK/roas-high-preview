@@ -374,7 +374,7 @@ function openScreenshot(source, title, showPlay = false) {
   setScreenshotZoom(false);
   fullAppDialog.classList.toggle('show-play', showPlay);
   document.getElementById('full-app-title').textContent = title;
-  fullImage.src = source.src;
+  fullImage.src = source.dataset.fullSrc || source.currentSrc || source.src;
   fullImage.alt = source.alt;
   fullImage.removeAttribute('width');
   fullImage.removeAttribute('height');
@@ -382,7 +382,7 @@ function openScreenshot(source, title, showPlay = false) {
 }
 zoomButton.onclick = () => setScreenshotZoom(!fullAppDialog.classList.contains('zoomed'));
 document.getElementById('view-full-app').onclick = () => openScreenshot(
-  guided.querySelector('.profile-canvas img'), 'Where to find Play', true
+  document.getElementById('entry-profile-shot'), 'Where to find Play', true
 );
 for (const shot of document.querySelectorAll('[data-expand-shot]')) {
   const button = document.createElement('button');
