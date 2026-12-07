@@ -122,6 +122,16 @@
     }
   }
 }
+@media (max-width: 759px) {
+  .support-scene { align-items:start; justify-items:end; }
+  .support-scene .feature-caption {
+    top:calc(0px - var(--scene-inset) - 3.75rem);
+    padding:.5rem clamp(.75rem,3.2vw,1.4rem) .375rem;
+  }
+  .support-scene .feature-caption h3 { font-size:clamp(1.4rem,6.2vw,2.45rem); }
+  .support-scene .feature-caption p { margin-top:.2rem; font-size:clamp(.8125rem,3.4vw,1rem); }
+  .support-scene .feature-caption a { margin-block:-.75rem; }
+}
 @media (min-width: 760px) {
   .feature-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .feature-scene {
