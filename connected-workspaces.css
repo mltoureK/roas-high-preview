@@ -1,12 +1,13 @@
 /* A single photograph stays in view as the offer passes over it. Its horizontal
    position follows the native scroll rail, including the space between tiers. */
+#reasons { --pricing-ink: #cfdadf; }
 #studio-pricing .glass-stage {
   --desk: url('assets/glass-desk-panorama.webp');
   display: grid;
   grid-template: auto auto / minmax(0,1fr);
   isolation: isolate;
   container-type: inline-size;
-  background: #070d19;
+  background: linear-gradient(162deg, #cfdadf, #95a7b6 35%, #becbd3 68%, #e6e9e8);
 }
 @media (max-width: 400px) and (max-resolution: 2dppx) {
   #studio-pricing .glass-stage { --desk: url('assets/glass-desk-panorama-2400.webp'); }
@@ -21,8 +22,11 @@
   width: 100%;
   height: 108cqw;
   pointer-events: none;
-  background: var(--desk) var(--desk-pan,0%) 100% / 300% auto no-repeat;
-  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  background:
+    linear-gradient(135deg, rgb(244 242 232 / 50%), rgb(222 231 237 / 17%) 52%, rgb(204 215 225 / 5%)),
+    #07101b var(--desk) var(--desk-pan,0%) 100% / 300% auto no-repeat;
+  filter: brightness(1.22) contrast(.87) saturate(.82);
+  mask-image: linear-gradient(to bottom, transparent, black 24%, black 85%, transparent);
 }
 #studio-pricing .glass-rail { grid-area: 1 / 1; }
 #studio-pricing .glass-included { grid-area: 2 / 1; }
@@ -55,8 +59,8 @@
     width: min(100%,max(72%,calc(100svh + 7rem)),76rem);
     margin-inline: auto;
     height: min(82svh,80cqw,56rem);
-    background-position-y: 30%;
-    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent), linear-gradient(to bottom, transparent, black 9%, black 84%, transparent);
+    background-position-y: center, 30%;
+    mask-image: radial-gradient(ellipse 65% 76% at 50% 47%, black 56%, transparent), linear-gradient(to right, transparent, black 18%, black 82%, transparent), linear-gradient(to bottom, transparent, black 16%, black 77%, transparent);
     mask-composite: intersect;
   }
   #studio-pricing .glass-stage::before { height: 8rem; }
