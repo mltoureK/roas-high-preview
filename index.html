@@ -11,11 +11,14 @@
 <link rel="preload" as="image" href="assets/connected-panorama-2400.webp" media="(max-width: 400px) and (max-resolution: 2dppx)">
 <link rel="preload" as="image" href="assets/connected-panorama.webp" media="not all and (max-width: 400px) and (max-resolution: 2dppx)">
 <link rel="stylesheet" href="connected-workspaces.css?v=original-desk">
+<link rel="stylesheet" href="navbar.css?v=hero-top">
+<script defer src="navbar.js?v=hero-top"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
+  <span class="opening-material" aria-hidden="true"></span>
   <nav class="nav wrap" aria-label="Main navigation">
     <a class="logo" href="#" aria-label="ROAS HIGH home">
       <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -30,6 +33,17 @@
       <a href="#plans">Pricing</a>
       <a href="#support">Support</a>
       <a class="navcta" href="#request">Setup details</a>
+    </div>
+    <div class="phone-nav">
+      <a class="phone-pricing" href="#plans">Pricing</a>
+      <details class="nav-disclosure">
+        <summary>Menu<svg width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="m1.25 1.5 4.25 4 4.25-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-popover">
+          <a href="#demo">Demo</a>
+          <a href="#support">Support</a>
+          <a href="#request">Setup details</a>
+        </div>
+      </details>
     </div>
   </nav>
 </header>
