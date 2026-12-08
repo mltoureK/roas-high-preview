@@ -122,17 +122,20 @@
     }
   }
 }
-/* Keep both captions in view on entry. The rows can grow with their text. */
-@media (max-width: 719px) {
+@media (max-width: 759px) {
+  /* Match the portrait artwork; leave room for the captions to grow with text zoom. */
   .feature-pair {
-    --art-height: calc(clamp(13.6rem, 59vw, 17rem) + clamp(16rem, 70vw, 20rem));
-    min-height: min(var(--art-height), calc(100svh - 22rem - env(safe-area-inset-bottom, 0px)));
-    align-content: space-between;
+    aspect-ratio: 3 / 4;
+    /* Center support in the artwork. Reserve more space below it on short phones
+       to allow for the header, Play hero and bottom safe area on first load. */
+    --space-below-support: max(0px, calc(100% + 22rem - 100svh + env(safe-area-inset-bottom, 0px)));
+    grid-template-rows: 1fr auto minmax(var(--space-below-support), 1fr);
   }
   .feature-pair .feature-scene { min-height: auto; }
-}
-@media (max-width: 759px) {
-  .support-scene { justify-items:end; }
+  .feature-art img { object-fit: contain; }
+  .connection-scene { grid-row: 1; }
+  .connection-scene .feature-caption { max-width: min(78%, 20rem); }
+  .support-scene { grid-row: 2; justify-items: end; }
   .support-scene .feature-caption {
     padding:.5rem clamp(.75rem,3.2vw,1.4rem) .375rem;
   }
