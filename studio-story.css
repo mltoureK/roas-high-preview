@@ -5,6 +5,37 @@
   text-wrap: balance;
 }
 
+/* The opening and the top of the feature photo share the same reflected light. */
+#main {
+  --studio-reflection: linear-gradient(90deg, #514649 0%, #2c3347 31%, #182a49 67%, #1b315d 100%);
+}
+#demo .entry-layout {
+  position: relative;
+  isolation: isolate;
+  background: var(--studio-reflection);
+}
+#demo .entry-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #101b2d;
+  background-image:
+    linear-gradient(105deg, rgb(7 15 28 / 63%), rgb(8 18 36 / 64%) 62%, rgb(8 18 36 / 51%)),
+    var(--hero-glass, url("assets/hero-glass-768.webp"));
+  background-size: cover;
+  background-position: 62% 47%;
+  -webkit-mask-image: linear-gradient(#000 65%, transparent);
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+#demo .entry-subheadline { color: #edf1f7; }
+@media (min-width: 760px) {
+  #demo .entry-layout {
+    --hero-glass: url("assets/hero-glass-1536.webp");
+  }
+}
+
 #reasons { --pricing-ink: #081224; background: #050b19; }
 #reasons .workspace-glass, #reasons .glass-pane {
   background: #1e2a3c;
@@ -51,6 +82,20 @@
   pointer-events: none;
   z-index: -1;
   background: linear-gradient(to bottom, #101b24 0%, transparent 9%, transparent 76%, var(--pricing-ink) 100%);
+}
+#demo:has([data-screen=workspace]:not([hidden])) + #reasons .feature-pair::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(3.25rem, 10vw, 6rem);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--studio-reflection);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+#demo:has([data-screen=workspace]:not([hidden])) + #reasons .feature-pair::after {
+  background: linear-gradient(to bottom, transparent 76%, var(--pricing-ink) 100%);
 }
 .feature-scene {
   --scene-inset: clamp(.75rem,3.7vw,1.35rem);
