@@ -126,7 +126,13 @@ function renderStep(step) {
   if (step === 'payment-tab' && current !== 'payment-card') {
     billingReturn = current === 'complete' ? 'complete' : 'workspace';
   }
-  if (step === 'campaign-list' && current === 'workspace') resetAdAccountPreview();
+  if (step === 'campaign-list' && current === 'workspace') {
+    // Stop the active cue before hiding the workspace so WebKit cannot resume it on return.
+    const playCue = guided.querySelector('.entry-play-cue');
+    for (const animation of playCue.getAnimations()) animation.cancel();
+    guided.classList.add('demo-played');
+    resetAdAccountPreview();
+  }
   if (step === 'payment-card' && current === 'payment-tab') setExampleCardFilled(false);
   if (step === 'workspace' && current === 'complete') returning = true;
   if (step === 'campaign-objective' && current === 'campaign-list') {

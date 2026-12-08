@@ -1449,6 +1449,14 @@ details.handoff-checklist summary::after { color:#a9caff; }
   #demo .entry-play:not(:hover):not(:focus-visible)::after {
     animation: entry-play-glow 2.8s ease-in-out infinite;
   }
+  #guided:not(.demo-played) .entry-play-cue {
+    animation: point-to-play 1s ease-in-out infinite;
+  }
+  @keyframes point-to-play {
+    0%, 100% { transform: translate(0, 0); }
+    45% { transform: translate(8px, 4px); }
+    78% { transform: translate(-2px, -2px); }
+  }
   @keyframes entry-play-glow {
     0%, 100% { opacity: .32; transform: scale(1); }
     50% { opacity: .84; transform: scale(1.08); }
@@ -1510,7 +1518,7 @@ details.handoff-checklist summary::after { color:#a9caff; }
   font-size: .88rem;
   cursor: pointer;
 }
-#demo .entry-play-prompt { font-style: italic; }
+#demo .entry-play-prompt { font-style: italic; font-weight: 600; color: #e3efff; }
 #demo .entry-play-prompt:hover { color: white; }
 #demo .entry-invitation { gap: .55rem; }
 #demo .entry-invitation:hover { color: #fff; text-decoration: underline; text-underline-offset: .2rem; }
@@ -1566,9 +1574,9 @@ details.handoff-checklist summary::after { color:#a9caff; }
     color: #60a5fa;
   }
   #demo .entry-play-cue {
-    left: calc(.65rem + 44px - 1px);
-    top: calc(50% + 21px);
-    width: 42px;
+    left: calc(.65rem + 44px - 3px);
+    top: calc(50% + 19px);
+    width: clamp(70px, 19vw, 84px);
   }
   #demo .entry-actions {
     padding-inline: var(--entry-gutter);
