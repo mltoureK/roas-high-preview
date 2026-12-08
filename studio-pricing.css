@@ -363,3 +363,20 @@
 }
 #studio-pricing .glass-facts + .glass-rate { margin-top: .7rem; }
 #studio-pricing .glass-facts .fact-word { font-size: 1.02rem; line-height: 1.47; }
+
+#studio-pricing .glass-top-up-fee { display: none; }
+
+@media (max-width: 719px) {
+  #studio-pricing .glass-top-up-fee {
+    display: inline-block;
+    color: var(--glass-muted);
+    font-size: .78rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  #plans.pricing-stage {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}

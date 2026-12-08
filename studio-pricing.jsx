@@ -38,6 +38,7 @@ function readOffer(source) {
       name: button.dataset.plan,
       price: rate.querySelector('strong').textContent.trim(),
       invoice: rate.nextElementSibling.textContent.trim(),
+      topUpFee: article.querySelector('[data-topic="budget"] [data-spec]')?.textContent.trim(),
       features: Array.from(article.querySelectorAll('.plan-features li'), readFeature),
       benefits: {
         workspaces: Array.from(article.querySelectorAll('[data-benefit="workspaces"]'), el => Number(el.textContent)),
@@ -223,7 +224,9 @@ function StudioPricing({offer, section, source}) {
               <div className="glass-pane">
                 <h3 className="glass-name">{item.name}</h3>
                 <BenefitStrip plan={item} />
-                <p className="glass-rate"><strong>{item.price}</strong><span>USD / month</span></p>
+                <p className="glass-rate"><strong>{item.price}</strong><span>USD / month</span>
+                  {item.topUpFee && <small className="glass-top-up-fee">{item.topUpFee} top-up fees</small>}
+                </p>
                 <button className="glass-cta" type="button" onClick={() => item.button.click()}>Get My Workspace</button>
               </div>
             </section>

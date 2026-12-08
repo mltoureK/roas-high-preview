@@ -122,6 +122,15 @@
     }
   }
 }
+/* Keep both captions in view on entry. The rows can grow with their text. */
+@media (max-width: 719px) {
+  .feature-pair {
+    --art-height: calc(clamp(13.6rem, 59vw, 17rem) + clamp(16rem, 70vw, 20rem));
+    min-height: min(var(--art-height), calc(100svh - 22rem - env(safe-area-inset-bottom, 0px)));
+    align-content: space-between;
+  }
+  .feature-pair .feature-scene { min-height: auto; }
+}
 @media (max-width: 759px) {
   .support-scene { justify-items:end; }
   .support-scene .feature-caption {
