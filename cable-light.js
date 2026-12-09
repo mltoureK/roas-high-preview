@@ -8,16 +8,27 @@
     portrait: {
       size: "0 0 600 800",
       fit: "xMidYMid meet",
-      path: "M 444 263 C 447 275 449 280 460 286 C 485 298 519 308 535 326 C 549 342 536 350 514 358 C 494 365 468 371 441 378 C 397 390 350 405 314 423",
+      runs: [
+        "M 444 263 C 445 281 456 290 481 301 S 542 322 539 345 C 537 371 496 379 453 389 S 361 414 312 432",
+        "M 295 347 C 303 312 280 291 246 286 C 205 278 166 289 135 310 C 98 334 76 368 76 398 C 72 431 93 451 130 462",
+        "M 174 471 C 196 475 224 473 249 469",
+        "M 416 444 C 455 445 480 460 479 483 C 478 518 428 540 377 553 C 320 568 278 566 226 574 C 143 583 86 603 40 648 L -14 693",
+      ],
+      // Between visible runs the wire passes behind the two support icons.
+      joins: ["Q 302 398 295 347", "L 174 471", "Q 335 439 416 444"],
       x: 340.5, y: 272,
-      bounds: [285, 240, 290, 208],
     },
     wide: {
       size: "0 0 1000 334",
       fit: "xMidYMid slice",
-      path: "M 299 246 C 300 254 311 256 325 260 C 348 267 373 270 395 263 C 436 254 456 226 497 205 C 532 186 562 184 586 188 C 611 191 637 199 666 207",
+      runs: [
+        "M 299 246 C 302 263 334 270 360 274 C 402 279 429 262 461 240 S 516 196 554 195 C 613 187 666 222 713 224 C 768 231 834 211 868 184 C 893 164 897 136 877 120 C 852 103 805 111 763 126",
+        "M 751 70 C 760 45 741 30 713 28 C 677 24 646 37 622 53 C 594 73 582 102 594 128 C 600 140 616 149 633 154",
+        "M 668 158 Q 693 161 718 157",
+        "M 889 196 C 928 191 964 172 1010 141",
+      ],
+      joins: ["Q 749 106 751 70", "L 668 158", "Q 811 200 889 196"],
       x: 224.5, y: 254.5,
-      bounds: [272, 160, 422, 137],
     },
   };
 
@@ -40,10 +51,12 @@
     svg.setAttribute("focusable", "false");
     svg.setAttribute("viewBox", art.size);
     svg.setAttribute("preserveAspectRatio", art.fit);
-    const [x, y, width, height] = art.bounds;
+    const travel = art.runs.reduce((path, run, i) =>
+      i === 0 ? run : path + " " + art.joins[i - 1] + run.replace(/^M [\d.]+ [\d.]+/, ""), "");
+    const [, , width, height] = art.size.split(" ");
     svg.innerHTML = `
       <defs>
-        <path id="cable-light-route" d="${art.path}"/>
+        <path id="cable-light-route" d="${art.runs.join(" ")}"/>
         <radialGradient id="cable-light-window">
           <stop offset="0" stop-color="white"/>
           <stop offset=".24" stop-color="white" stop-opacity=".93"/>
@@ -58,16 +71,16 @@
           <stop offset="1" stop-color="#1971ff" stop-opacity="0"/>
         </radialGradient>
         <mask id="cable-light-sweep" maskUnits="userSpaceOnUse"
-            x="${x}" y="${y}" width="${width}" height="${height}">
-          <circle r="29" fill="url(#cable-light-window)">
-            <animateMotion dur="4.4s" begin="-1.62s" repeatCount="indefinite" path="${art.path}"
-                calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".24 .12 .73 .95"/>
+            x="0" y="0" width="${width}" height="${height}">
+          <circle r="47" fill="url(#cable-light-window)">
+            <animateMotion dur="6.3s" begin="-1.85s" repeatCount="indefinite" path="${travel}"
+                calcMode="paced"/>
           </circle>
         </mask>
       </defs>
       <g class="cable-flow" mask="url(#cable-light-sweep)" fill="none" stroke-linecap="round">
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.87;1"
-            dur="4.4s" begin="-1.62s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.035;.96;1"
+            dur="6.3s" begin="-1.85s" repeatCount="indefinite"/>
         <use href="#cable-light-route" stroke="#266dff" stroke-width="12" stroke-opacity=".18"/>
         <use href="#cable-light-route" stroke="#589dff" stroke-width="6.2" stroke-opacity=".47"/>
         <use href="#cable-light-route" stroke="#a0d4ff" stroke-width="3.1" stroke-opacity=".86"/>
