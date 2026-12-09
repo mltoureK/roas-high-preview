@@ -1,0 +1,15 @@
+.signal-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.signal-art > .feature-art { z-index: 0; }
+.signal-art > .edge-reflection {
+  transform-origin: 50% 0;
+  transform: scaleY(-1);
+  clip-path: inset(0 0 max(0px, calc(100% - 100px)) 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-art > .edge-reflection { display: none; }
+}

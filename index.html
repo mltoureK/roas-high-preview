@@ -13,7 +13,10 @@
 <link rel="stylesheet" href="connected-workspaces.css?v=original-desk">
 <link rel="stylesheet" href="navbar.css?v=hero-top">
 <script defer src="navbar.js?v=hero-top"></script>
+<link rel="stylesheet" href="hero-motion.css">
+<link rel="stylesheet" href="cable-light.css">
 <script defer src="hero-motion.js"></script>
+<script defer src="cable-light.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -457,10 +460,12 @@
   <section class="reasons" id="reasons" aria-labelledby="reasons-title">
     <h2 id="reasons-title" class="stage-reader-title">ROAS HIGH plans and support</h2>
     <div class="feature-pair">
-      <picture class="feature-art">
-        <source media="(min-width: 760px)" srcset="assets/workspace-features-wide-1000.webp 1000w, assets/workspace-features-wide-1800.webp 1800w" sizes="100vw">
-        <img src="assets/workspace-features-mobile-600.webp" srcset="assets/workspace-features-mobile-600.webp 600w, assets/workspace-features-mobile-960.webp 960w" sizes="100vw" width="600" height="800" loading="lazy" decoding="async" alt="">
-      </picture>
+      <div class="signal-art" aria-hidden="true">
+        <picture class="feature-art">
+          <source media="(min-width: 760px)" srcset="assets/workspace-features-wide-1000.webp 1000w, assets/workspace-features-wide-1800.webp 1800w" sizes="100vw">
+          <img src="assets/workspace-features-mobile-600.webp" srcset="assets/workspace-features-mobile-600.webp 600w, assets/workspace-features-mobile-960.webp 960w" sizes="100vw" width="600" height="800" loading="lazy" decoding="async" alt="">
+        </picture>
+      </div>
       <section class="feature-scene connection-scene" id="infrastructure" aria-labelledby="connection-title">
         <div class="feature-caption workspace-glass">
           <h3 id="connection-title">Dedicated Mobile IP</h3>
